@@ -1,10 +1,27 @@
+import { useState, useEffect } from "react";
 import ScrollReveal from "@/components/ScrollReveal";
 
 const AlexFreeBook = () => {
+  const [showFooter, setShowFooter] = useState(false);
+
   const handleCTAClick = () => {
-    // Add your CTA action here (form, link, etc.)
-    console.log("CTA clicked");
+    window.location.href = "https://secure.cardcom.solutions/e/FXbGEeoQGEeuctlxDmv2Mw";
   };
+
+  useEffect(() => {
+    const handleScroll = () => {
+      // Get the section 2 element position
+      const section2 = document.querySelector('section:nth-of-type(2)');
+      if (section2) {
+        const section2Bottom = section2.getBoundingClientRect().bottom;
+        // Show footer when scrolled past section 2
+        setShowFooter(section2Bottom < 0);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
     <div className="min-h-screen bg-black text-white">
@@ -620,6 +637,30 @@ const AlexFreeBook = () => {
 
         </div>
       </section>
+
+      {/* Sticky Footer - Shows after Section 2 */}
+      {showFooter && (
+        <div className="fixed bottom-0 left-0 right-0 bg-gradient-to-r from-red-800 to-red-900 border-t-4 border-red-600 shadow-2xl z-50 animate-in slide-in-from-bottom duration-300" dir="rtl">
+          <div className="container mx-auto px-4 py-4">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+              <div className="text-center md:text-right">
+                <p className="text-xl md:text-2xl font-black text-white">
+                  קבל את הספר בחינם! שלם רק עלות משלוח
+                </p>
+                <p className="text-sm md:text-base text-red-200">
+                  נשארו עוד 167 עותקים בלבד
+                </p>
+              </div>
+              <button
+                onClick={handleCTAClick}
+                className="bg-white hover:bg-gray-100 text-red-800 px-8 py-4 rounded-xl text-xl md:text-2xl font-bold transition-all duration-300 shadow-xl whitespace-nowrap"
+              >
+                אני רוצה את הספר!
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
     </div>
   );
