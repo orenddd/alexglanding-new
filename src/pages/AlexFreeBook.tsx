@@ -1,0 +1,628 @@
+import ScrollReveal from "@/components/ScrollReveal";
+
+const AlexFreeBook = () => {
+  const handleCTAClick = () => {
+    // Add your CTA action here (form, link, etc.)
+    console.log("CTA clicked");
+  };
+
+  return (
+    <div className="min-h-screen bg-black text-white">
+      {/* Header */}
+      <header className="bg-red-600 py-4 text-center shadow-lg" dir="rtl">
+        <h1 className="text-3xl md:text-5xl font-black text-white">
+          מבצע מיוחד לזמן מוגבל!
+        </h1>
+      </header>
+
+      {/* Hero Section with Curved Background */}
+      <section className="relative py-16 px-4 overflow-hidden" dir="rtl">
+        {/* Curved Background Element */}
+        <div className="absolute top-0 left-0 w-full h-64 bg-gradient-to-b from-gray-800/30 to-transparent"></div>
+        <div 
+          className="absolute top-0 left-0 w-full h-96"
+          style={{
+            background: 'radial-gradient(ellipse at top, rgba(75, 75, 75, 0.3) 0%, transparent 70%)'
+          }}
+        ></div>
+
+        <div className="container mx-auto max-w-5xl relative z-10">
+          {/* Main Heading - Centered */}
+          <ScrollReveal delay={100}>
+            <div className="text-center mb-12">
+              <h2 className="text-5xl md:text-6xl font-bold leading-tight mb-8">
+                איך הפכתי מילד חסר ביטחון שאף אחד לא האמין בו<br />
+                לאיש עסקים <span className="text-red-600 font-extrabold">שמגלגל מיליוני שקלים בשנה?</span>
+              </h2>
+            </div>
+          </ScrollReveal>
+
+          {/* Hero Content with Image and Text */}
+          <div className="grid md:grid-cols-2 gap-12 items-start mb-12">
+            {/* Text Content - Right Side */}
+            <ScrollReveal delay={200}>
+              <div className="space-y-8 text-right md:order-2">
+                <div>
+                  {/* Animated line above */}
+                  <div className="w-full h-1 bg-gradient-to-r from-transparent via-red-600 to-transparent animate-pulse mb-8"></div>
+                  
+                  <p className="text-4xl md:text-5xl mb-10 leading-relaxed">
+                    לזמן מוגבל בלבד:<br />
+                    <span className="text-red-600">שלמו רק עלות משלוח</span><br />
+                    <span className="text-red-600 font-black underline">וקבלו את הספר בחינם לגמרי!</span>
+                  </p>
+                  
+                  {/* Animated underline */}
+                  <div className="w-full h-1 bg-gradient-to-r from-transparent via-red-600 to-transparent animate-pulse mb-8"></div>
+
+                  {/* Red border badge (no background) */}
+                  <div className="border-4 border-red-600 rounded-2xl p-6 shadow-2xl">
+                    <p className="text-xl md:text-2xl font-bold leading-relaxed text-white">
+                      בספר <span className="font-black text-red-600">אלכס גורבצ׳וב</span> חושף איך גם אתה יכול<br />
+                      להכניס <span className="font-black">עשרות אלפי שקלים בחודש</span><br />
+                      גם אם לא עשית ״תואר״ או ״תעודה״
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </ScrollReveal>
+
+            {/* Book Image with Quote - Left Side */}
+            <ScrollReveal delay={200}>
+              <div className="flex flex-col items-center md:order-1 gap-4">
+                <img 
+                  src="/lovable-uploads/הספר-עותק.png" 
+                  alt="ספר מצאתי מפת הזהב" 
+                  className="max-w-full h-auto rounded-lg shadow-2xl"
+                />
+                <p className="text-lg md:text-xl font-medium text-gray-300 italic text-center leading-relaxed -rotate-2">
+                  "מילד שאף אחד לא האמין בו,<br />למומחה שעזר לאלפי אנשים<br />להרוויח עשרות אלפי שקלים"
+                </p>
+              </div>
+            </ScrollReveal>
+          </div>
+
+          {/* CTA Button */}
+          <ScrollReveal delay={300}>
+            <div className="flex flex-col items-center gap-4">
+              <button
+                onClick={handleCTAClick}
+                className="bg-gradient-to-r from-red-800 to-red-900 hover:from-red-700 hover:to-red-800 text-white px-16 py-8 rounded-2xl text-3xl md:text-4xl font-bold transition-all duration-300 shadow-2xl border-2 border-red-700"
+              >
+                אלכס אני רוצה את הספר בחינם!
+              </button>
+              <p className="text-xl md:text-2xl font-semibold text-red-500">
+                (נשארו עוד 167 עותקים בלבד)
+              </p>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* Section 2 - Success Story */}
+      <section 
+        className="py-16 px-4 bg-white bg-cover bg-center bg-no-repeat" 
+        style={{ backgroundImage: "url('/lovable-uploads/Untitled-design-47.webp')" }}
+        dir="rtl"
+      >
+        <div className="container mx-auto max-w-5xl">
+          <ScrollReveal delay={100}>
+            <h2 className="text-4xl md:text-5xl font-black text-center mb-12 leading-tight text-black">
+              בספר תגלו איך הצלחתי
+            </h2>
+          </ScrollReveal>
+
+          <ScrollReveal delay={200}>
+            <div className="border-2 border-red-600 rounded-3xl p-8 md:p-12 mb-12 shadow-2xl">
+              <div className="space-y-6 text-right">
+                <div className="flex items-start gap-4">
+                  <span className="text-4xl">👈</span>
+                  <p className="text-2xl md:text-3xl font-bold text-black">
+                    לקנות בית בלי משכנתא,
+                  </p>
+                </div>
+                <div className="flex items-start gap-4">
+                  <span className="text-4xl">👈</span>
+                  <p className="text-2xl md:text-3xl font-bold text-black">
+                    להוציא את אמא שלי לפנסיה מוקדמת
+                  </p>
+                </div>
+                <div className="flex items-start gap-4">
+                  <span className="text-4xl">👈</span>
+                  <p className="text-2xl md:text-3xl font-bold text-black">
+                    ולהפוך מילד חסר ביטחון לאיש עסקים שמגלגל מיליוני שקלים
+                  </p>
+                </div>
+              </div>
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal delay={300}>
+            <h3 className="text-3xl md:text-4xl font-black text-center mb-10 text-red-600">
+              ולהפוך למנטור היחיד בארץ ש:
+            </h3>
+          </ScrollReveal>
+
+          <ScrollReveal delay={400}>
+            <div className="border-2 border-red-600 rounded-3xl p-8 md:p-12 mb-12 shadow-2xl">
+              <div className="space-y-6 text-right">
+                <div className="flex items-start gap-4">
+                  <span className="text-4xl">✅</span>
+                  <p className="text-2xl md:text-3xl font-bold text-black">
+                    מילא אולמות של 500 איש בהרצאה בתחום המכירות
+                  </p>
+                </div>
+                <div className="flex items-start gap-4">
+                  <span className="text-4xl">✅</span>
+                  <p className="text-2xl md:text-3xl font-bold text-black">
+                    לימד מעל 11,752 בוגרים שכבר משתמשים בשיטה
+                  </p>
+                </div>
+                <div className="flex items-start gap-4">
+                  <span className="text-4xl">✅</span>
+                  <p className="text-2xl md:text-3xl font-bold text-black">
+                    כל חודש ממלא 2 הכשרות של 60 אנשים באופן קבוע
+                  </p>
+                </div>
+              </div>
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal delay={500}>
+            <p className="text-3xl md:text-4xl font-bold text-center mb-12 leading-relaxed text-black">
+              והיום? <span className="text-red-600">הדרך שלי יכולה להיות ההשראה שלך.</span>
+            </p>
+          </ScrollReveal>
+
+          {/* CTA Button 2 */}
+          <ScrollReveal delay={600}>
+            <div className="flex flex-col items-center gap-4">
+              <button
+                onClick={handleCTAClick}
+                className="bg-gradient-to-r from-red-800 to-red-900 hover:from-red-700 hover:to-red-800 text-white px-16 py-8 rounded-2xl text-3xl md:text-4xl font-bold transition-all duration-300 shadow-2xl border-2 border-red-700"
+              >
+                תשלח לי את הספר דחוף!
+              </button>
+              <p className="text-xl md:text-2xl font-semibold text-red-500">
+                (נשארו עוד 167 עותקים בלבד)
+              </p>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* Highlighted Success Rate Section */}
+      <section className="py-20 px-4 bg-gradient-to-b from-black to-red-950" dir="rtl">
+        <div className="container mx-auto max-w-5xl">
+          <ScrollReveal delay={100}>
+            <div className="bg-gradient-to-br from-red-800 to-red-900 border-4 border-red-500 rounded-3xl p-12 md:p-16 shadow-2xl">
+              <h2 className="text-5xl md:text-7xl font-black text-center leading-tight text-white">
+                מעל ל89% הצלחה לשיטת המכירות שמכניסה<br />
+                לבעלי עסקים ולאנשי מכירות עשרות אלפי שקלים בחודש!
+              </h2>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* New Section with Background Image */}
+      <section 
+        className="relative py-20 px-4 bg-black"
+        dir="rtl"
+      >
+        <div 
+          className="container mx-auto max-w-6xl bg-cover bg-center bg-no-repeat rounded-3xl border-4 border-white/30 p-8 md:p-12"
+          style={{ 
+            backgroundImage: "linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('https://alexgorbachov.co.il/wp-content/uploads/2023/11/WhatsApp-Image-2023-11-22-at-17.44.52.webp')"
+          }}
+        >
+          {/* Logo */}
+          <ScrollReveal delay={100}>
+            <div className="text-center mb-12">
+              <div className="flex justify-center mb-8">
+                <img 
+                  src="/lovable-uploads/LOGO.webp" 
+                  alt="אלכס גורבצ'וב לוגו" 
+                  className="h-20 md:h-24"
+                />
+              </div>
+              
+              <h3 className="text-3xl md:text-4xl font-bold text-white mb-4">
+                תגיד, שאלת את עצמך פעם:
+              </h3>
+              <p className="text-4xl md:text-5xl font-black text-red-600 leading-tight">
+                "למה הרבה אנשים מוכשרים לא מצליחים להגיע לאן<br />
+                שהם באמת יכולים להגיע?"
+              </p>
+            </div>
+          </ScrollReveal>
+
+          {/* Main Content */}
+          <ScrollReveal delay={200}>
+            <div className="mb-8">
+              <p className="text-2xl md:text-3xl text-white font-bold mb-8 leading-relaxed">
+                "אני רואה את זה כל יום.<br />
+                שני סוגים של אנשים שתקועים במקום שהם לא אמורים להיות בו:
+              </p>
+
+              <div className="mb-8">
+                <h4 className="text-3xl md:text-4xl font-black text-red-600 mb-6">מצד אחד:</h4>
+                <ul className="space-y-4 text-xl md:text-2xl text-white mb-8">
+                  <li className="flex items-start gap-3">
+                    <span className="text-red-600 text-2xl">•</span>
+                    <span>בעלי עסקים ואנשי מכירות שיודעים שהם מעולים במה שהם עושים, אבל לא מצליחים לייצר כסף.</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-red-600 text-2xl">•</span>
+                    <span>מומחים בתחומם שנאבקים להסביר את הערך שלהם ומתפשרים על מחירים נמוכים או הנחות מוגזמות.</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-red-600 text-2xl">•</span>
+                    <span>אנשי מקצוע שרוצים לפרוץ קדימה אבל תקועים בעסקאות קטנות.</span>
+                  </li>
+                </ul>
+
+                <h4 className="text-3xl md:text-4xl font-black text-red-600 mb-6">ומצד שני:</h4>
+                <ul className="space-y-4 text-xl md:text-2xl text-white">
+                  <li className="flex items-start gap-3">
+                    <span className="text-red-600 text-2xl">•</span>
+                    <span>אנשים צעירים עם פוטנציאל אדיר, שפשוט לא יודעים איך להתחיל</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-red-600 text-2xl">•</span>
+                    <span>שכירים שחולמים על עצמאות אבל חוששים לעשות את הצעד</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-red-600 text-2xl">•</span>
+                    <span>אנשים שיודעים שיש בהם יותר, אבל לא בטוחים איך לממש את זה</span>
+                  </li>
+                </ul>
+              </div>
+
+              {/* Frustration Section */}
+              <div className="border-t-2 border-red-600 pt-8">
+                <p className="text-2xl md:text-3xl text-white font-bold mb-4">
+                  והתסכול? הוא תמיד אותו תסכול:
+                </p>
+                <p className="text-xl md:text-2xl text-white leading-relaxed mb-2">
+                  אתה יודע שיש בך יותר.
+                </p>
+                <p className="text-xl md:text-2xl text-white leading-relaxed mb-2">
+                  אתה רואה אחרים מצליחים.
+                </p>
+                <p className="text-xl md:text-2xl text-white leading-relaxed mb-2">
+                  אתה מרגיש שאתה יכול להגיע רחוק – אבל משהו תוקע אותך.
+                </p>
+                <p className="text-xl md:text-2xl text-red-600 font-bold leading-relaxed">
+                  ואתה לא באמת יודע מה זה…
+                </p>
+              </div>
+            </div>
+          </ScrollReveal>
+
+          {/* Why Section */}
+          <ScrollReveal delay={300}>
+            <div className="bg-black/70 rounded-3xl p-8 md:p-12 border-2 border-red-600">
+              <h3 className="text-4xl md:text-5xl font-black text-white mb-6 text-center">
+                למה זה קורה?
+              </h3>
+              <p className="text-2xl md:text-3xl text-white font-bold leading-relaxed mb-6">
+                כי אף אחד לא לימד אותנו את הדבר החשוב ביותר להצלחה:
+              </p>
+              <ul className="space-y-4 text-xl md:text-2xl text-white">
+                <li className="flex items-start gap-3">
+                  <span className="text-yellow-400 text-2xl">✓</span>
+                  <span>איך לתקשר, לשכנע ולהשפיע.</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="text-yellow-400 text-2xl">✓</span>
+                  <span>איך להבין באמת איך אנשים חושבים ומחליטים.</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="text-yellow-400 text-2xl">✓</span>
+                  <span>איך לקחת את הכישרון שלנו ולהפוך אותו להצלחה אמיתית.</span>
+                </li>
+              </ul>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* Section 3 - The Painful Truth & Vision */}
+      <section className="py-20 px-4 bg-black" dir="rtl">
+        <div className="container mx-auto max-w-5xl">
+          
+          {/* Centered Top Section */}
+          <ScrollReveal delay={100}>
+            <div className="mb-12 text-center max-w-3xl mx-auto">
+              <h3 className="text-3xl md:text-4xl font-bold text-red-600 mb-6">
+                והאמת הכואבת?
+              </h3>
+              <div className="space-y-4 text-xl md:text-2xl text-white leading-relaxed">
+                <p>זה לא משנה כמה אתה מוכשר.</p>
+                <p>זה לא משנה כמה ידע יש לך.</p>
+                <p>אם אתה לא יודע איך לתקשר את הערך שלך – אתה תישאר תקוע במקום.</p>
+                <p className="text-red-600 font-bold">אבל יש דרך אחרת…</p>
+              </div>
+            </div>
+          </ScrollReveal>
+
+          {/* WhatsApp Collage Image */}
+          <ScrollReveal delay={150}>
+            <div className="flex justify-center mb-12">
+              <img 
+                src="https://alexgorbachov.co.il/wp-content/uploads/2023/05/%D7%A7%D7%95%D7%9C%D7%90%D7%96-%D7%95%D7%95%D7%98%D7%A1%D7%90%D7%A4.png"
+                alt="קולאז' המלצות"
+                className="max-w-full h-auto rounded-2xl shadow-2xl"
+              />
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal delay={200}>
+            <div className="mb-12 text-center max-w-3xl mx-auto">
+              <p className="text-2xl md:text-3xl font-bold text-white mb-8 leading-relaxed">
+                תאר לעצמך איך החיים שלך יראו כשאתה באמת תשלוט בתקשורת ובהשפעה ושכנוע...
+              </p>
+              
+              <div className="space-y-4 text-xl md:text-2xl text-white leading-relaxed mb-8">
+                <p>אתה מתעורר בבוקר עם ביטחון מוחלט ביכולות שלך</p>
+                <p>כל שיחה היא הזדמנות – כי אתה יודע בדיוק איך להעביר את המסר שלך</p>
+                <p>אתה רואה הזדמנויות עסקיות בכל מקום – ויודע איך לייצר מהם אשכרה כסף בכיס!</p>
+              </div>
+            </div>
+          </ScrollReveal>
+
+          {/* Two Cards Side by Side */}
+          <ScrollReveal delay={300}>
+            <div className="grid md:grid-cols-2 gap-8 mb-12">
+              {/* Card 1 - Business Owners */}
+              <div className="bg-gray-900 border-2 border-red-600 rounded-2xl p-8 shadow-2xl">
+                <h4 className="text-2xl md:text-3xl font-bold text-red-600 mb-6">
+                  אם אתה כבר בעל עסק או איש מכירות:
+                </h4>
+                <div className="space-y-4 text-lg md:text-xl text-white leading-relaxed">
+                  <p>אתה יודע בדיוק מה להגיד ומה לעשות במהלך השיחה בלי לאבד את הלקוח ובלי שהלקוח מאבד אותך</p>
+                  <p>ובסוף השיחה אתה סוגר עסקאות של 5 ספרות בקלות ובביטחון ואפילו בוואן שואט!</p>
+                  <p>בלי פולואפ ובלי חארטות של תן לי לחשוב על זה</p>
+                  <p>הלקוחות רואים בך חבר שמאמינים בו וסומכים עליו ומתרגשים לצאת לדרך ביחד</p>
+                  <p className="font-bold">והכי חשוב - אתה בוחר עם מי לעבוד, במקום לקחת כל לקוח שלא מתאים לעסק שלך</p>
+                </div>
+              </div>
+
+              {/* Card 2 - Beginners */}
+              <div className="bg-gray-900 border-2 border-red-600 rounded-2xl p-8 shadow-2xl">
+                <h4 className="text-2xl md:text-3xl font-bold text-red-600 mb-6">
+                  אם עדיין לא התחלת:
+                </h4>
+                <div className="space-y-4 text-lg md:text-xl text-white leading-relaxed">
+                  <p>יש לך את הכלים איך לדבר עם כל בן אדם ולהשפיע עליו לעשות כל מה שאתה רוצה שהוא יעשה</p>
+                  <p>אם זה הבוס בעבודה שיתן לך העלאה במשכורת או תנאים טובים יותר</p>
+                  <p>ואם זאת הבחורה שאתה מפחד להתחיל איתה תדע בדיוק מה להגיד כדי שהיא תרצה רק אותך</p>
+                  <p>אתה מוצא דרכים והזדמנויות שהיו לך כל הזמן מול העיניים לעשות הרבה יותר כסף בהרבה פחות עבודה</p>
+                  <p>אתה מרגיש ביטחון מלא להציג את עצמך בכל מקום ובכל זמן לא רק במקום שנוח לך</p>
+                </div>
+              </div>
+            </div>
+          </ScrollReveal>
+
+          {/* Centered Bottom Section */}
+          <ScrollReveal delay={400}>
+            <div className="mb-12 text-center max-w-3xl mx-auto">
+              <div className="space-y-4 text-xl md:text-2xl text-white leading-relaxed mb-6">
+                <p>כי כשאתה באמת מבין איך אנשים חושבים ומחליטים…</p>
+                <p>כשאתה יודע איך לגעת ברגש הנכון ולהוביל לפעולה…</p>
+                <p>כשיש לך שיטה מדויקת שעובדת בכל מצב…</p>
+              </div>
+              <p className="text-3xl md:text-4xl font-black text-red-600 mb-8">
+                המשחק משתנה לגמרי.
+              </p>
+              <div className="space-y-4 text-xl md:text-2xl text-white leading-relaxed">
+                <p>זה לא רק מכירות – זה לקחת שליטה ואחריות על החיים שלך.</p>
+                <p>זה על להפסיק לחכות שמישהו ייתן לך הזדמנות.</p>
+                <p>וזה להפוך את החלומות שלך למציאות – בדרך שלך.</p>
+              </div>
+            </div>
+          </ScrollReveal>
+
+        </div>
+      </section>
+
+      {/* Large Final Message Section with Alex Background */}
+      <section 
+        className="relative py-32 px-4 bg-cover bg-center bg-no-repeat"
+        style={{ 
+          backgroundImage: "linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url('https://alexgorbachov.co.il/wp-content/uploads/2025/01/Alex-Pic2-1-1.jpg')"
+        }}
+        dir="rtl"
+      >
+        <div className="container mx-auto max-w-6xl">
+          <ScrollReveal delay={100}>
+            <div className="text-center py-16">
+              <p className="text-5xl md:text-7xl font-black text-white leading-tight mb-12">
+                כי בינינו <span className="text-red-600">זה החיים שלך<br />והעתיד שלך</span>
+              </p>
+              <p className="text-4xl md:text-5xl text-white font-bold leading-tight mb-10">
+                ואם אתה לא תדאג היום לחיים שלך
+              </p>
+              <p className="text-5xl md:text-7xl font-black text-red-600 leading-tight">
+                אף אחד לא יעשה את זה במקומך
+              </p>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* New Section - Book Content */}
+      <section className="py-20 px-4 bg-white" dir="rtl">
+        <div className="container mx-auto max-w-6xl">
+          
+          {/* Top Section with Image and Text Side by Side */}
+          <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
+            
+            {/* Book Image - Left Side */}
+            <ScrollReveal delay={100}>
+              <div className="flex justify-center md:order-1">
+                <img 
+                  src="/lovable-uploads/הספר-עותק.png" 
+                  alt="ספר מצאתי מפת הזהב" 
+                  className="max-w-full h-auto"
+                />
+              </div>
+            </ScrollReveal>
+
+            {/* Text and CTA - Right Side */}
+            <ScrollReveal delay={150}>
+              <div className="text-center md:text-right md:order-2">
+                <h2 className="text-4xl md:text-5xl font-black text-black mb-8 leading-tight">
+                  אז כדי לעזור לך לעשות את הצעד הראשון (וכנראה הכי חשוב!)
+                </h2>
+                <p className="text-3xl md:text-4xl font-bold text-black mb-4 leading-relaxed">
+                  החלטתי שאין לך יותר תירוצים -
+                </p>
+                <p className="text-4xl md:text-5xl font-black text-red-600 mb-4">
+                  כי את הספר אתה מקבל ממני בחינם לגמרי.
+                </p>
+                <p className="text-3xl md:text-4xl font-bold text-black line-through mb-8">
+                  במקום 247 ש״ח
+                </p>
+                
+                {/* CTA Button */}
+                <div className="flex flex-col items-center md:items-end gap-4">
+                  <button
+                    onClick={handleCTAClick}
+                    className="bg-gradient-to-r from-red-800 to-red-900 hover:from-red-700 hover:to-red-800 text-white px-16 py-8 rounded-2xl text-3xl md:text-4xl font-bold transition-all duration-300 shadow-2xl border-2 border-red-700"
+                  >
+                    אני רוצה את הספר בחינם!
+                  </button>
+                  <p className="text-xl md:text-2xl font-semibold text-red-500">
+                    (נשארו עוד 167 עותקים בלבד)
+                  </p>
+                </div>
+              </div>
+            </ScrollReveal>
+          </div>
+
+          {/* Content Title */}
+          <ScrollReveal delay={200}>
+            <div className="mb-12">
+              <h3 className="text-3xl md:text-4xl font-black text-black text-center">
+                מה שתגלה בספר "הזאב מפתח תקווה"<br />
+                הולך לשנות לך את הגישה לחיים:
+              </h3>
+            </div>
+          </ScrollReveal>
+
+          {/* Three Cards for Book Content */}
+          <ScrollReveal delay={300}>
+            <div className="grid md:grid-cols-3 gap-8 mb-16">
+              
+              {/* Card 1 */}
+              <div className="bg-gray-50 border-2 border-red-600 rounded-2xl p-6 shadow-xl">
+                <h4 className="text-2xl md:text-3xl font-bold text-red-600 mb-6 text-center">
+                  אומנות השכנוע וההשפעה
+                </h4>
+                <ul className="space-y-4 text-base md:text-lg text-black">
+                  <li className="flex items-start gap-3">
+                    <span className="text-red-600 mt-1">•</span>
+                    <span>הדרך המדויקת לשכנוע והשפעה בכל תחום הנוסחה שגורמת לאנשים להגיד "כן" – בכל פעם</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-red-600 mt-1">•</span>
+                    <span>שלושת המשפטים שהופכים כל שיחה להזדמנות</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-red-600 mt-1">•</span>
+                    <span>הטריגר הפסיכולוגי שגורם לאנשים לרצות ללכת איתך דרך</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-red-600 mt-1">•</span>
+                    <span>טכניקת המראה הרגשית שגורמת לאנשים להתאהב בך תוך 3 דקות</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-red-600 mt-1">•</span>
+                    <span>הדרך לגרום לכל אדם להרגיש שאתה מבין אותו טוב יותר מכולם</span>
+                  </li>
+                </ul>
+              </div>
+
+              {/* Card 2 */}
+              <div className="bg-gray-50 border-2 border-red-600 rounded-2xl p-6 shadow-xl">
+                <h4 className="text-2xl md:text-3xl font-bold text-red-600 mb-6 text-center">
+                  ביטחון עצמי וכריזמה
+                </h4>
+                <ul className="space-y-4 text-base md:text-lg text-black">
+                  <li className="flex items-start gap-3">
+                    <span className="text-red-600 mt-1">•</span>
+                    <span>איך להפוך כל פחד לכוח מניע</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-red-600 mt-1">•</span>
+                    <span>הסוד להקרין ביטחון וכריזמה שאי אפשר להתעלם ממנה</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-red-600 mt-1">•</span>
+                    <span>הדרך להפוך דחייה להזדמנות – בכל פעם</span>
+                  </li>
+                </ul>
+              </div>
+
+              {/* Card 3 */}
+              <div className="bg-gray-50 border-2 border-red-600 rounded-2xl p-6 shadow-xl">
+                <h4 className="text-2xl md:text-3xl font-bold text-red-600 mb-6 text-center">
+                  מכירות שמייצרות הכנסה אמיתית
+                </h4>
+                <ul className="space-y-4 text-base md:text-lg text-black">
+                  <li className="flex items-start gap-3">
+                    <span className="text-red-600 mt-1">•</span>
+                    <span>המודל המדעי למכירות של 6 ספרות</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-red-600 mt-1">•</span>
+                    <span>איך לגרום לאנשים להתחנן לשלם לך יותר</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-red-600 mt-1">•</span>
+                    <span>הנוסחה הסודית שהופכת כל שירות למוצר פרימיום</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-red-600 mt-1">•</span>
+                    <span>הדרך לסגור עסקאות של אלפי שקלים בשיחה אחת</span>
+                  </li>
+                </ul>
+              </div>
+
+            </div>
+          </ScrollReveal>
+
+          {/* Restored structure */}
+          <div className="grid md:grid-cols-2 gap-12 items-start mb-16">
+            <div></div>
+            <ScrollReveal delay={250}>
+              <div>
+              </div>
+            </ScrollReveal>
+          </div>
+
+          {/* CTA Button 2 */}
+          <ScrollReveal delay={300}>
+            <div className="flex flex-col items-center gap-4">
+              <button
+                onClick={handleCTAClick}
+                className="bg-gradient-to-r from-red-800 to-red-900 hover:from-red-700 hover:to-red-800 text-white px-16 py-8 rounded-2xl text-3xl md:text-4xl font-bold transition-all duration-300 shadow-2xl border-2 border-red-700"
+              >
+                כן! אני רוצה את הספר עכשיו!
+              </button>
+              <p className="text-xl md:text-2xl font-semibold text-red-500">
+                (נשארו עוד 167 עותקים בלבד)
+              </p>
+            </div>
+          </ScrollReveal>
+
+        </div>
+      </section>
+
+    </div>
+  );
+};
+
+export default AlexFreeBook;
