@@ -27,7 +27,7 @@ const AlexFreeBook = () => {
     <div className="min-h-screen bg-black text-white">
       {/* Header */}
       <header className="bg-red-600 py-4 text-center shadow-lg" dir="rtl">
-        <h1 className="text-3xl md:text-5xl font-black text-white">
+        <h1 className="text-2xl md:text-5xl font-black text-white">
           מבצע מיוחד לזמן מוגבל!
         </h1>
       </header>
@@ -47,8 +47,8 @@ const AlexFreeBook = () => {
           {/* Main Heading - Centered */}
           <ScrollReveal delay={100}>
             <div className="text-center mb-12">
-              <h2 className="text-5xl md:text-6xl font-bold leading-tight mb-8">
-                איך הפכתי מילד חסר ביטחון שאף אחד לא האמין בו<br />
+              <h2 className="text-3xl md:text-6xl font-bold leading-tight mb-8">
+                איך הפכתי מילד חסר ביטחון שאף אחד לא האמין בו
                 לאיש עסקים <span className="text-red-600 font-extrabold">שמגלגל מיליוני שקלים בשנה?</span>
               </h2>
             </div>
@@ -58,14 +58,14 @@ const AlexFreeBook = () => {
           <div className="grid md:grid-cols-2 gap-12 items-start mb-12">
             {/* Text Content - Right Side */}
             <ScrollReveal delay={200}>
-              <div className="space-y-8 text-right md:order-2">
+              <div className="space-y-8 text-center md:text-right md:order-2">
                 <div>
                   {/* Animated line above */}
                   <div className="w-full h-1 bg-gradient-to-r from-transparent via-red-600 to-transparent animate-pulse mb-8"></div>
                   
-                  <p className="text-4xl md:text-5xl mb-10 leading-relaxed">
-                    לזמן מוגבל בלבד:<br />
-                    <span className="text-red-600">שלמו רק עלות משלוח</span><br />
+                  <p className="text-2xl md:text-5xl mb-10 leading-relaxed">
+                    לזמן מוגבל בלבד:<br className="md:hidden" />
+                    <span className="text-red-600"> שלמו רק עלות משלוח </span>
                     <span className="text-red-600 font-black underline">וקבלו את הספר בחינם לגמרי!</span>
                   </p>
                   
@@ -74,7 +74,7 @@ const AlexFreeBook = () => {
 
                   {/* Red border badge (no background) */}
                   <div className="border-4 border-red-600 rounded-2xl p-6 shadow-2xl">
-                    <p className="text-xl md:text-2xl font-bold leading-relaxed text-white">
+                    <p className="text-xl md:text-2xl font-bold leading-relaxed text-white text-center md:text-right">
                       בספר <span className="font-black text-red-600">אלכס גורבצ׳וב</span> חושף איך גם אתה יכול<br />
                       להכניס <span className="font-black">עשרות אלפי שקלים בחודש</span><br />
                       גם אם לא עשית ״תואר״ או ״תעודה״
@@ -104,7 +104,7 @@ const AlexFreeBook = () => {
             <div className="flex flex-col items-center gap-4">
               <button
                 onClick={handleCTAClick}
-                className="bg-gradient-to-r from-red-800 to-red-900 hover:from-red-700 hover:to-red-800 text-white px-16 py-8 rounded-2xl text-3xl md:text-4xl font-bold transition-all duration-300 shadow-2xl border-2 border-red-700"
+                className="bg-gradient-to-r from-red-800 to-red-900 hover:from-red-700 hover:to-red-800 text-white px-8 py-6 md:px-16 md:py-8 rounded-2xl text-xl md:text-4xl font-bold transition-all duration-300 shadow-2xl border-2 border-red-700"
               >
                 אלכס אני רוצה את הספר בחינם!
               </button>
@@ -124,7 +124,7 @@ const AlexFreeBook = () => {
       >
         <div className="container mx-auto max-w-5xl">
           <ScrollReveal delay={100}>
-            <h2 className="text-4xl md:text-5xl font-black text-center mb-12 leading-tight text-black">
+            <h2 className="text-3xl md:text-5xl font-black text-center mb-12 leading-tight text-black">
               בספר תגלו איך הצלחתי
             </h2>
           </ScrollReveal>
@@ -196,7 +196,7 @@ const AlexFreeBook = () => {
             <div className="flex flex-col items-center gap-4">
               <button
                 onClick={handleCTAClick}
-                className="bg-gradient-to-r from-red-800 to-red-900 hover:from-red-700 hover:to-red-800 text-white px-16 py-8 rounded-2xl text-3xl md:text-4xl font-bold transition-all duration-300 shadow-2xl border-2 border-red-700"
+                className="bg-gradient-to-r from-red-800 to-red-900 hover:from-red-700 hover:to-red-800 text-white px-8 py-6 md:px-16 md:py-8 rounded-2xl text-xl md:text-4xl font-bold transition-all duration-300 shadow-2xl border-2 border-red-700"
               >
                 תשלח לי את הספר דחוף!
               </button>
@@ -212,9 +212,9 @@ const AlexFreeBook = () => {
       <section className="py-20 px-4 bg-gradient-to-b from-black to-red-950" dir="rtl">
         <div className="container mx-auto max-w-5xl">
           <ScrollReveal delay={100}>
-            <div className="bg-gradient-to-br from-red-800 to-red-900 border-4 border-red-500 rounded-3xl p-12 md:p-16 shadow-2xl">
-              <h2 className="text-5xl md:text-7xl font-black text-center leading-tight text-white">
-                מעל ל89% הצלחה לשיטת המכירות שמכניסה<br />
+            <div className="bg-gradient-to-br from-red-800 to-red-900 border-4 border-red-500 rounded-3xl p-8 md:p-16 shadow-2xl">
+              <h2 className="text-2xl md:text-7xl font-black text-center leading-tight text-white">
+                מעל ל89% הצלחה לשיטת המכירות שמכניסה
                 לבעלי עסקים ולאנשי מכירות עשרות אלפי שקלים בחודש!
               </h2>
             </div>
@@ -455,13 +455,13 @@ const AlexFreeBook = () => {
         <div className="container mx-auto max-w-6xl">
           <ScrollReveal delay={100}>
             <div className="text-center py-16">
-              <p className="text-5xl md:text-7xl font-black text-white leading-tight mb-12">
-                כי בינינו <span className="text-red-600">זה החיים שלך<br />והעתיד שלך</span>
+              <p className="text-3xl md:text-7xl font-black text-white leading-tight mb-12">
+                כי בינינו <span className="text-red-600">זה החיים שלך והעתיד שלך</span>
               </p>
-              <p className="text-4xl md:text-5xl text-white font-bold leading-tight mb-10">
+              <p className="text-2xl md:text-5xl text-white font-bold leading-tight mb-10">
                 ואם אתה לא תדאג היום לחיים שלך
               </p>
-              <p className="text-5xl md:text-7xl font-black text-red-600 leading-tight">
+              <p className="text-3xl md:text-7xl font-black text-red-600 leading-tight">
                 אף אחד לא יעשה את זה במקומך
               </p>
             </div>
@@ -490,16 +490,16 @@ const AlexFreeBook = () => {
             {/* Text and CTA - Right Side */}
             <ScrollReveal delay={150}>
               <div className="text-center md:text-right md:order-2">
-                <h2 className="text-4xl md:text-5xl font-black text-black mb-8 leading-tight">
+                <h2 className="text-2xl md:text-5xl font-black text-black mb-8 leading-tight">
                   אז כדי לעזור לך לעשות את הצעד הראשון (וכנראה הכי חשוב!)
                 </h2>
-                <p className="text-3xl md:text-4xl font-bold text-black mb-4 leading-relaxed">
+                <p className="text-xl md:text-4xl font-bold text-black mb-4 leading-relaxed">
                   החלטתי שאין לך יותר תירוצים -
                 </p>
-                <p className="text-4xl md:text-5xl font-black text-red-600 mb-4">
+                <p className="text-2xl md:text-5xl font-black text-red-600 mb-4">
                   כי את הספר אתה מקבל ממני בחינם לגמרי.
                 </p>
-                <p className="text-3xl md:text-4xl font-bold text-black line-through mb-8">
+                <p className="text-xl md:text-4xl font-bold text-black line-through mb-8">
                   במקום 247 ש״ח
                 </p>
                 
@@ -507,7 +507,7 @@ const AlexFreeBook = () => {
                 <div className="flex flex-col items-center md:items-end gap-4">
                   <button
                     onClick={handleCTAClick}
-                    className="bg-gradient-to-r from-red-800 to-red-900 hover:from-red-700 hover:to-red-800 text-white px-16 py-8 rounded-2xl text-3xl md:text-4xl font-bold transition-all duration-300 shadow-2xl border-2 border-red-700"
+                    className="bg-gradient-to-r from-red-800 to-red-900 hover:from-red-700 hover:to-red-800 text-white px-8 py-6 md:px-16 md:py-8 rounded-2xl text-xl md:text-4xl font-bold transition-all duration-300 shadow-2xl border-2 border-red-700"
                   >
                     אני רוצה את הספר בחינם!
                   </button>
@@ -625,7 +625,7 @@ const AlexFreeBook = () => {
             <div className="flex flex-col items-center gap-4">
               <button
                 onClick={handleCTAClick}
-                className="bg-gradient-to-r from-red-800 to-red-900 hover:from-red-700 hover:to-red-800 text-white px-16 py-8 rounded-2xl text-3xl md:text-4xl font-bold transition-all duration-300 shadow-2xl border-2 border-red-700"
+                className="bg-gradient-to-r from-red-800 to-red-900 hover:from-red-700 hover:to-red-800 text-white px-8 py-6 md:px-16 md:py-8 rounded-2xl text-xl md:text-4xl font-bold transition-all duration-300 shadow-2xl border-2 border-red-700"
               >
                 כן! אני רוצה את הספר עכשיו!
               </button>
@@ -635,6 +635,220 @@ const AlexFreeBook = () => {
             </div>
           </ScrollReveal>
 
+        </div>
+      </section>
+
+      {/* Testimonials Section */}
+      <section className="py-20 px-4 bg-black" dir="rtl">
+        <div className="container mx-auto max-w-7xl">
+          
+          {/* Title */}
+          <ScrollReveal delay={100}>
+            <h2 className="text-2xl md:text-5xl font-black text-center text-white mb-12 leading-tight">
+              אל תאמין לי - תקשיב למי שכבר שינה את החיים שלו עם השיטה
+            </h2>
+          </ScrollReveal>
+
+          {/* Aviv Tomer Quote */}
+          <ScrollReveal delay={150}>
+            <div className="bg-gradient-to-br from-red-900 to-red-950 border-4 border-red-600 rounded-3xl p-8 md:p-12 mb-16 shadow-2xl">
+              <p className="text-xl md:text-2xl text-white leading-relaxed mb-6 text-center">
+                "הקמתי הרבה עסקים בחיי, ביניהם 2 חברות בע״מ.<br />
+                לקח לי יותר מ-8 שנים להבין איפה לשים את הפוקוס שלי ואיך להכיל<br />
+                אנשים, עסקים, מכירות והצלחה.<br />
+                <span className="font-black text-red-400">אלכס אשף המכירות הכי גדול בישראל,</span><br />
+                <span className="font-black text-red-400">ללא כל צל של ספק,</span><br />
+                <span className="font-black text-red-400">הוא מס׳ 1 בתחומו והספר שהוא כתב הוא יצירת אומנות</span><br />
+                שתחסוך לכם את כל השנים האלה"
+              </p>
+              <p className="text-lg md:text-xl text-red-300 font-bold text-center">
+                אביב תומר - סמנכ״ל ויועץ שיווק
+              </p>
+            </div>
+          </ScrollReveal>
+
+          {/* Video Grid - First Row */}
+          <ScrollReveal delay={200}>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+              
+              {/* Video 1 - דין */}
+              <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-xl">
+                <div className="text-white text-base md:text-lg text-center p-4 bg-red-900 h-24 flex items-center justify-center">
+                  <p>דין:<br />"אני שנים בעולם המכירות, ורק כאן הכפלתי ושילשתי את המכירות שלי"</p>
+                </div>
+                <div style={{ aspectRatio: "9/16" }}>
+                  <iframe
+                    src="https://player.vimeo.com/video/921996875?title=0&byline=0&portrait=0"
+                    className="w-full h-full"
+                    frameBorder="0"
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    allowFullScreen
+                  ></iframe>
+                </div>
+              </div>
+
+              {/* Video 2 - רותם */}
+              <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-xl">
+                <div className="text-white text-base md:text-lg text-center p-4 bg-red-900 h-24 flex items-center justify-center">
+                  <p>רותם:<br />"הכי פשוט שיש, 15,000 בשבוע משיחות של 20 דק' בטלפון"</p>
+                </div>
+                <div style={{ aspectRatio: "9/16" }}>
+                  <iframe
+                    src="https://player.vimeo.com/video/921997024?title=0&byline=0&portrait=0"
+                    className="w-full h-full"
+                    frameBorder="0"
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    allowFullScreen
+                  ></iframe>
+                </div>
+              </div>
+
+              {/* Video 3 - לאון */}
+              <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-xl">
+                <div className="text-white text-base md:text-lg text-center p-4 bg-red-900 h-24 flex items-center justify-center">
+                  <p>לאון:<br />"שבוע מעפן, 55 אלף ועוד 35 אלף לפני יומיים"</p>
+                </div>
+                <div style={{ aspectRatio: "9/16" }}>
+                  <iframe
+                    src="https://player.vimeo.com/video/921996791?title=0&byline=0&portrait=0"
+                    className="w-full h-full"
+                    frameBorder="0"
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    allowFullScreen
+                  ></iframe>
+                </div>
+              </div>
+
+              {/* Video 4 - נתנאל */}
+              <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-xl">
+                <div className="text-white text-base md:text-lg text-center p-4 bg-red-900 h-24 flex items-center justify-center">
+                  <p>נתנאל:<br />"אני בא עם ביטחון, ממוקד, אי אפשר לחרטט אותי"</p>
+                </div>
+                <div style={{ aspectRatio: "9/16" }}>
+                  <iframe
+                    src="https://player.vimeo.com/video/921997034?title=0&byline=0&portrait=0"
+                    className="w-full h-full"
+                    frameBorder="0"
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    allowFullScreen
+                  ></iframe>
+                </div>
+              </div>
+
+            </div>
+          </ScrollReveal>
+
+          {/* Video Grid - Second Row */}
+          <ScrollReveal delay={300}>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              
+              {/* Video 5 - שמילי */}
+              <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-xl">
+                <div className="text-white text-base md:text-lg text-center p-4 bg-red-900 h-24 flex items-center justify-center">
+                  <p>שמילי:<br />"44 אלף שקל עסקאות בשבוע, לפני זה הייתי על 10 אלף בחודש"</p>
+                </div>
+                <div style={{ aspectRatio: "9/16" }}>
+                  <iframe
+                    src="https://player.vimeo.com/video/921996854?title=0&byline=0&portrait=0"
+                    className="w-full h-full"
+                    frameBorder="0"
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    allowFullScreen
+                  ></iframe>
+                </div>
+              </div>
+
+              {/* Video 6 - שני */}
+              <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-xl">
+                <div className="text-white text-base md:text-lg text-center p-4 bg-red-900 h-24 flex items-center justify-center">
+                  <p>שני:<br />"לא האמנתי שאני יכולה לסגור 7,000 שקל ב-20 דק בשיחה אחת"</p>
+                </div>
+                <div style={{ aspectRatio: "9/16" }}>
+                  <iframe
+                    src="https://player.vimeo.com/video/921996948?title=0&byline=0&portrait=0"
+                    className="w-full h-full"
+                    frameBorder="0"
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    allowFullScreen
+                  ></iframe>
+                </div>
+              </div>
+
+              {/* Video 7 - מתן */}
+              <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-xl">
+                <div className="text-white text-base md:text-lg text-center p-4 bg-red-900 h-24 flex items-center justify-center">
+                  <p>מתן:<br />"סגרנו עסקאות מטורפות, שנים שזה לא קרה"</p>
+                </div>
+                <div style={{ aspectRatio: "9/16" }}>
+                  <iframe
+                    src="https://player.vimeo.com/video/921997002?title=0&byline=0&portrait=0"
+                    className="w-full h-full"
+                    frameBorder="0"
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    allowFullScreen
+                  ></iframe>
+                </div>
+              </div>
+
+              {/* Video 8 - אורי */}
+              <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-xl">
+                <div className="text-white text-base md:text-lg text-center p-4 bg-red-900 h-24 flex items-center justify-center">
+                  <p>אורי:<br />"אם החלטת להקים עסק, אז החיים שלך תלויים במכירות שלך"</p>
+                </div>
+                <div style={{ aspectRatio: "9/16" }}>
+                  <iframe
+                    src="https://player.vimeo.com/video/921996899?title=0&byline=0&portrait=0"
+                    className="w-full h-full"
+                    frameBorder="0"
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    allowFullScreen
+                  ></iframe>
+                </div>
+              </div>
+
+            </div>
+          </ScrollReveal>
+
+        </div>
+      </section>
+
+      {/* Final Call to Action Section */}
+      <section 
+        className="py-20 px-4 bg-white bg-cover bg-center bg-no-repeat pb-32" 
+        style={{ backgroundImage: "url('/lovable-uploads/Untitled-design-47.webp')" }}
+        dir="rtl"
+      >
+        <div className="container mx-auto max-w-4xl">
+          <ScrollReveal delay={100}>
+            <div className="bg-white/95 backdrop-blur-sm rounded-3xl p-8 md:p-12 shadow-2xl border-2 border-red-600">
+              <div className="space-y-6 text-center">
+                <p className="text-2xl md:text-3xl text-black leading-relaxed">
+                  אם הגעת עד לכאן ועדיין לא לחצת על הכפתור הענק והבולט למטה, יש שתי אפשרויות:<br />
+                  או שאתה לא באמת רוצה שינוי, או שאתה מנסה לשכנע את עצמך ש"עוד לא הזמן".
+                </p>
+                
+                <p className="text-2xl md:text-3xl font-bold text-black leading-relaxed">
+                  אבל האמת? <span className="text-red-600">לא יהיה זמן מושלם יותר מזה.</span><br />
+                  כל יום שאתה דוחה את ההחלטה הזאת זה עוד יום שאתה נשאר באותו מקום.
+                </p>
+                
+                <p className="text-2xl md:text-3xl text-black leading-relaxed">
+                  זה לא סתם ספר. <span className="font-bold text-red-600">זו הזדמנות אמיתית לשנות את הדרך שבה אתה חושב, מדבר ומרוויח.</span><br />
+                  והיא נמצאת במרחק לחיצה אחת.
+                </p>
+              </div>
+              
+              {/* Final CTA Button */}
+              <div className="flex justify-center mt-12">
+                <button
+                  onClick={handleCTAClick}
+                  className="bg-gradient-to-r from-red-800 to-red-900 hover:from-red-700 hover:to-red-800 text-white px-8 py-6 md:px-16 md:py-8 rounded-2xl text-xl md:text-4xl font-bold transition-all duration-300 shadow-2xl border-2 border-red-700"
+                >
+                  אני רוצה את הספר עכשיו &gt;&gt;
+                </button>
+              </div>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
 
