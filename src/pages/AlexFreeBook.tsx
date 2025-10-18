@@ -178,7 +178,7 @@ const AlexFreeBook = () => {
                 <div className="flex items-start gap-4">
                   <span className="text-4xl">✅</span>
                   <p className="text-2xl md:text-3xl font-bold text-black">
-                    כל חודש ממלא 2 הכשרות של 60 אנשים באופן קבוע
+                    עוזר לאנשים להרוויח עשרות אלפי שקלים בחודש! 
                   </p>
                 </div>
               </div>
