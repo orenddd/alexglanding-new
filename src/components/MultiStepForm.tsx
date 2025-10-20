@@ -31,16 +31,29 @@ const MultiStepForm = ({ onClose }: MultiStepFormProps) => {
 
   const sendWebhook = async (data: FormData) => {
     try {
+      const dataWithTimestamp = {
+        ...data,
+        timestamp: new Date().toISOString()
+      };
       await fetch("https://hook.eu2.make.com/2fmq9n1bpjx4pax1ahy6rov2kr2p2r52", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(data),
+        body: JSON.stringify(dataWithTimestamp),
       });
     } catch (error) {
       console.error("Webhook error:", error);
     }
+  };
+
+  const getDateString = (daysFromNow: number) => {
+    const date = new Date();
+    date.setDate(date.getDate() + daysFromNow);
+    const day = String(date.getDate()).padStart(2, '0');
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const year = String(date.getFullYear()).slice(-2);
+    return `${day}.${month}.${year}`;
   };
 
   const handleInitialSubmit = async (e: React.FormEvent) => {
@@ -229,42 +242,45 @@ const MultiStepForm = ({ onClose }: MultiStepFormProps) => {
               <div className="grid grid-cols-3 gap-4 mb-8">
                 <Button
                   onClick={() => {
-                    const tempData = { ...formData, callDay: "היום" };
+                    const dayWithDate = `היום(${getDateString(0)})`;
+                    const tempData = { ...formData, callDay: dayWithDate };
                     setFormData(tempData);
                   }}
                   className={`py-6 text-lg font-bold ${
-                    formData.callDay === "היום" 
+                    formData.callDay?.startsWith("היום") 
                       ? "bg-red-600 text-white" 
                       : "bg-gray-200 text-gray-800"
                   }`}
                 >
-                  היום
+                  היום<br />({getDateString(0)})
                 </Button>
                 <Button
                   onClick={() => {
-                    const tempData = { ...formData, callDay: "מחר" };
+                    const dayWithDate = `מחר(${getDateString(1)})`;
+                    const tempData = { ...formData, callDay: dayWithDate };
                     setFormData(tempData);
                   }}
                   className={`py-6 text-lg font-bold ${
-                    formData.callDay === "מחר" 
+                    formData.callDay?.startsWith("מחר") 
                       ? "bg-red-600 text-white" 
                       : "bg-gray-200 text-gray-800"
                   }`}
                 >
-                  מחר
+                  מחר<br />({getDateString(1)})
                 </Button>
                 <Button
                   onClick={() => {
-                    const tempData = { ...formData, callDay: "מחרתיים" };
+                    const dayWithDate = `מחרתיים(${getDateString(2)})`;
+                    const tempData = { ...formData, callDay: dayWithDate };
                     setFormData(tempData);
                   }}
                   className={`py-6 text-lg font-bold ${
-                    formData.callDay === "מחרתיים" 
+                    formData.callDay?.startsWith("מחרתיים") 
                       ? "bg-red-600 text-white" 
                       : "bg-gray-200 text-gray-800"
                   }`}
                 >
-                  מחרתיים
+                  מחרתיים<br />({getDateString(2)})
                 </Button>
               </div>
             </div>
