@@ -233,82 +233,29 @@ const MultiStepForm = ({ onClose }: MultiStepFormProps) => {
         {step === 4 && (
           <div>
             <h2 className="text-3xl font-black text-white mb-8 text-center">
-              מתי להתקשר אליך לתאם?
+              מתי להתקשר אליך?
             </h2>
             
-            <div className="mb-8">
-              <h3 className="text-xl font-bold mb-4 text-center text-white">בחר יום:</h3>
-              <div className="grid grid-cols-3 gap-4 mb-8">
-                <Button
-                  onClick={() => {
-                    const dayWithDate = `היום(${getDateString(0)})`;
-                    const tempData = { ...formData, callDay: dayWithDate };
-                    setFormData(tempData);
-                  }}
-                  className={`py-6 text-lg font-bold ${
-                    formData.callDay?.startsWith("היום") 
-                      ? "bg-red-600 text-white" 
-                      : "bg-gray-200 text-gray-800"
-                  }`}
-                >
-                  היום<br />({getDateString(0)})
-                </Button>
-                <Button
-                  onClick={() => {
-                    const dayWithDate = `מחר(${getDateString(1)})`;
-                    const tempData = { ...formData, callDay: dayWithDate };
-                    setFormData(tempData);
-                  }}
-                  className={`py-6 text-lg font-bold ${
-                    formData.callDay?.startsWith("מחר") 
-                      ? "bg-red-600 text-white" 
-                      : "bg-gray-200 text-gray-800"
-                  }`}
-                >
-                  מחר<br />({getDateString(1)})
-                </Button>
-                <Button
-                  onClick={() => {
-                    const dayWithDate = `מחרתיים(${getDateString(2)})`;
-                    const tempData = { ...formData, callDay: dayWithDate };
-                    setFormData(tempData);
-                  }}
-                  className={`py-6 text-lg font-bold ${
-                    formData.callDay?.startsWith("מחרתיים") 
-                      ? "bg-red-600 text-white" 
-                      : "bg-gray-200 text-gray-800"
-                  }`}
-                >
-                  מחרתיים<br />({getDateString(2)})
-                </Button>
-              </div>
+            <div className="grid grid-cols-3 gap-4">
+              <Button
+                onClick={() => handleCallSchedule("", "בוקר")}
+                className="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white py-6 text-xl font-bold"
+              >
+                בוקר
+              </Button>
+              <Button
+                onClick={() => handleCallSchedule("", "צהריים")}
+                className="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white py-6 text-xl font-bold"
+              >
+                צהריים
+              </Button>
+              <Button
+                onClick={() => handleCallSchedule("", "ערב")}
+                className="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white py-6 text-xl font-bold"
+              >
+                ערב
+              </Button>
             </div>
-
-            {formData.callDay && (
-              <div>
-                <h3 className="text-xl font-bold mb-4 text-center text-white">בחר שעה:</h3>
-                <div className="grid grid-cols-3 gap-4">
-                  <Button
-                    onClick={() => handleCallSchedule(formData.callDay!, "בוקר")}
-                    className="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white py-6 text-lg font-bold"
-                  >
-                    בוקר
-                  </Button>
-                  <Button
-                    onClick={() => handleCallSchedule(formData.callDay!, "צהריים")}
-                    className="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white py-6 text-lg font-bold"
-                  >
-                    צהריים
-                  </Button>
-                  <Button
-                    onClick={() => handleCallSchedule(formData.callDay!, "ערב")}
-                    className="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white py-6 text-lg font-bold"
-                  >
-                    ערב
-                  </Button>
-                </div>
-              </div>
-            )}
           </div>
         )}
       </div>
