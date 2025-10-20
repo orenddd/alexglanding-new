@@ -73,12 +73,21 @@ const AlexFreeBook = () => {
                   <div className="w-full h-1 bg-gradient-to-r from-transparent via-red-600 to-transparent animate-pulse mb-8"></div>
 
                   {/* Red border badge (no background) */}
-                  <div className="border-4 border-red-600 rounded-2xl p-6 shadow-2xl">
+                  <div className="border-4 border-red-600 rounded-2xl p-6 shadow-2xl mb-8">
                     <p className="text-xl md:text-2xl font-bold leading-relaxed text-white text-center md:text-right">
                       בספר <span className="font-black text-red-600">אלכס גורבצ׳וב</span> חושף איך גם אתה יכול<br />
                       להכניס <span className="font-black">עשרות אלפי שקלים בחודש</span><br />
                       גם אם לא עשית ״תואר״ או ״תעודה״
                     </p>
+                  </div>
+
+                  {/* Logo below text */}
+                  <div className="flex justify-center md:justify-end">
+                    <img 
+                      src="https://lp.alexgorbachov.co.il/wp-content/uploads/2023/11/%D7%9C%D7%95%D7%92%D7%95-%D7%90%D7%95%D7%A7%D7%98%D7%95%D7%91%D7%A8-%D7%90%D7%95%D7%A8%D7%9A-small-.webp" 
+                      alt="אלכס גורבצ'וב לוגו" 
+                      className="h-16 md:h-20"
+                    />
                   </div>
                 </div>
               </div>
@@ -205,6 +214,275 @@ const AlexFreeBook = () => {
               </p>
             </div>
           </ScrollReveal>
+        </div>
+      </section>
+
+      {/* Book Description Section */}
+      <section className="py-20 px-4 bg-gradient-to-b from-gray-900 to-black" dir="rtl">
+        <div className="container mx-auto max-w-5xl">
+          
+          {/* Video and Text Section */}
+          <div className="grid md:grid-cols-2 gap-12 items-start mb-12">
+            
+            {/* Text Content - Left Side */}
+            <ScrollReveal delay={50}>
+              <div className="text-center md:text-right md:order-2">
+                <h3 className="text-3xl md:text-4xl font-black text-white mb-8">
+                  מה תלמדו בספר?
+                </h3>
+                
+                <ul className="space-y-4 text-xl md:text-2xl text-white text-right mb-8">
+                  <li className="flex items-start gap-3">
+                    <span className="text-red-500 text-2xl">✓</span>
+                    <span>איך להפוך לאומן מכירות בתחומכם</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-red-500 text-2xl">✓</span>
+                    <span>איך לייצר מגרש משחקים אישי רגשי</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-red-500 text-2xl">✓</span>
+                    <span>למה כדאי לדבר פחות – וכך למכור יותר</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-red-500 text-2xl">✓</span>
+                    <span>למה בישראל קשה יותר למכור – ואיך להתגבר על המכשול הזה</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-red-500 text-2xl">✓</span>
+                    <span>איך לגעת בכאב ברמה עמוקה</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-red-500 text-2xl">✓</span>
+                    <span>איך לנצל את מבנה המוח לניווט בחירה "לא רציונלית" על מנת לייצר עסקה</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-red-500 text-2xl">✓</span>
+                    <span>ועוד…</span>
+                  </li>
+                </ul>
+
+                {/* CTA Button */}
+                <div className="flex flex-col items-center md:items-end gap-4">
+                  <button
+                    onClick={handleCTAClick}
+                    className="bg-gradient-to-r from-red-800 to-red-900 hover:from-red-700 hover:to-red-800 text-white px-8 py-6 md:px-12 md:py-8 rounded-2xl text-xl md:text-3xl font-bold transition-all duration-300 shadow-2xl border-2 border-red-700"
+                  >
+                    אלכס אני רוצה את הספר בחינם
+                  </button>
+                  <p className="text-lg md:text-xl text-red-400">
+                    (שלמו רק עלות משלוח)
+                  </p>
+                </div>
+              </div>
+            </ScrollReveal>
+
+            {/* Video Section - Phone Frame - Right Side */}
+            <ScrollReveal delay={100}>
+              <div className="flex justify-center md:order-1">
+                <div className="relative max-w-sm w-full">
+                  {/* Arrow and Text Indicator */}
+                  <div className="absolute -top-12 left-1/2 transform -translate-x-1/2 flex items-center gap-2 z-20">
+                    <div className="animate-bounce">
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </div>
+                    <p className="text-lg md:text-xl font-bold text-red-500 whitespace-nowrap">
+                      תפעילו רמקולים ותראו את הסרטון הזה
+                    </p>
+                  </div>
+
+                  {/* Phone Frame */}
+                  <div className="relative bg-black rounded-[3rem] p-3 shadow-2xl border-8 border-gray-800">
+                    {/* Notch */}
+                    <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-32 h-7 bg-black rounded-b-3xl z-10"></div>
+                    
+                    {/* Screen */}
+                    <div className="relative bg-white rounded-[2.5rem] overflow-hidden">
+                      <div style={{ aspectRatio: "9/16" }}>
+                        <iframe
+                          src="https://player.vimeo.com/video/858947763?title=0&byline=0&portrait=0"
+                          className="w-full h-full"
+                          frameBorder="0"
+                          allow="autoplay; fullscreen; picture-in-picture"
+                          allowFullScreen
+                        ></iframe>
+                      </div>
+                    </div>
+                    
+                    {/* Power Button */}
+                    <div className="absolute right-0 top-24 w-1 h-16 bg-gray-700 rounded-l"></div>
+                    
+                    {/* Volume Buttons */}
+                    <div className="absolute left-0 top-20 w-1 h-10 bg-gray-700 rounded-r"></div>
+                    <div className="absolute left-0 top-32 w-1 h-10 bg-gray-700 rounded-r"></div>
+                  </div>
+                </div>
+              </div>
+            </ScrollReveal>
+
+          </div>
+
+          <ScrollReveal delay={100}>
+            <div className="bg-gradient-to-br from-gray-800 to-gray-900 border-4 border-red-600 rounded-3xl p-8 md:p-16 shadow-2xl">
+              <div className="space-y-8 text-right">
+                <p className="text-xl md:text-2xl text-white leading-relaxed">
+                  <span className="font-black text-red-500">הזאב מפתח תקווה</span> הוא הספר הראשון והיחיד מסוגו בעברית שילמד אתכם כל מה שצריך לדעת על מכירה עמוקה, השפעה ותקשורת - הכלי החזק ביותר בעולם - שיכול להוביל להצלחה כל מותג באשר הוא.
+                </p>
+                
+                <p className="text-xl md:text-2xl text-white leading-relaxed">
+                  הספר <span className="font-black text-red-500">הזאב מפתח תקווה</span> מהווה מדריך מעשי ומקיף בעולם המכירות ונכתב לא רק עבור "אנשי מכירות" אלא עבור כל אדם אשר משימתו להיות יותר טוב מאשר היה אתמול, ביטחון עצמי, תקשורת, העברת מסר, עמידה על דעתכם, הקשבה והכלה של הצד השני, הבנה בריאה מתי נסגרת עסקה ואיך אפשר (כמעט) תמיד ליצור Match בין קונה למוכר.
+                </p>
+                
+                <p className="text-xl md:text-2xl text-white leading-relaxed">
+                  סיפור ההשראה של אלכס מוכיח ברמה העמוקה ביותר שכל התוצאות שלנו, הן החיוביות והן השליליות, הן כולן בידינו וביכולתנו לשנות את המציאות שאנו חיים בה במהירות רבה יותר ממה שאנחנו חושבים, התהליך מצריך רצון רב - אך התוצאה שווה זאת בהחלט.
+                </p>
+                
+                <div className="border-t-2 border-red-600 pt-8 mt-8">
+                  <p className="text-2xl md:text-3xl text-red-500 italic font-bold text-center leading-relaxed">
+                    "מהרגע שאני זוכר את עצמי, ידעתי שאני הולך להצליח בענק ולהרוויח כסף. לא היה לי מושג איך זה הולך לקרות, אבל ידעתי שזה יקרה"
+                  </p>
+                  <p className="text-xl md:text-2xl text-white text-center mt-4 font-bold">
+                    - א. גורבצ'וב
+                  </p>
+                </div>
+              </div>
+            </div>
+          </ScrollReveal>
+          
+        </div>
+      </section>
+
+      {/* Book Testimonials Section */}
+      <section className="py-20 px-4 bg-black" dir="rtl">
+        <div className="container mx-auto max-w-7xl">
+          
+          {/* Title */}
+          <ScrollReveal delay={100}>
+            <h2 className="text-3xl md:text-5xl font-black text-center text-white mb-16 leading-tight">
+              מה אומרים על הספר?
+            </h2>
+          </ScrollReveal>
+
+          {/* Video Grid - First Row */}
+          <ScrollReveal delay={200}>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+              
+              {/* Video 1 */}
+              <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl border-2 border-red-600">
+                <div style={{ aspectRatio: "9/16" }}>
+                  <iframe
+                    src="https://player.vimeo.com/video/903690225?title=0&byline=0&portrait=0"
+                    className="w-full h-full"
+                    frameBorder="0"
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    allowFullScreen
+                  ></iframe>
+                </div>
+              </div>
+
+              {/* Video 2 */}
+              <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl border-2 border-red-600">
+                <div style={{ aspectRatio: "9/16" }}>
+                  <iframe
+                    src="https://player.vimeo.com/video/905557752?title=0&byline=0&portrait=0"
+                    className="w-full h-full"
+                    frameBorder="0"
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    allowFullScreen
+                  ></iframe>
+                </div>
+              </div>
+
+              {/* Video 3 */}
+              <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl border-2 border-red-600">
+                <div style={{ aspectRatio: "9/16" }}>
+                  <iframe
+                    src="https://player.vimeo.com/video/903690405?title=0&byline=0&portrait=0"
+                    className="w-full h-full"
+                    frameBorder="0"
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    allowFullScreen
+                  ></iframe>
+                </div>
+              </div>
+
+              {/* Video 4 */}
+              <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl border-2 border-red-600">
+                <div style={{ aspectRatio: "9/16" }}>
+                  <iframe
+                    src="https://player.vimeo.com/video/903690376?title=0&byline=0&portrait=0"
+                    className="w-full h-full"
+                    frameBorder="0"
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    allowFullScreen
+                  ></iframe>
+                </div>
+              </div>
+
+            </div>
+          </ScrollReveal>
+
+          {/* Video Grid - Second Row */}
+          <ScrollReveal delay={300}>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              
+              {/* Video 5 */}
+              <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl border-2 border-red-600">
+                <div style={{ aspectRatio: "9/16" }}>
+                  <iframe
+                    src="https://player.vimeo.com/video/903690344?title=0&byline=0&portrait=0"
+                    className="w-full h-full"
+                    frameBorder="0"
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    allowFullScreen
+                  ></iframe>
+                </div>
+              </div>
+
+              {/* Video 6 */}
+              <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl border-2 border-red-600">
+                <div style={{ aspectRatio: "9/16" }}>
+                  <iframe
+                    src="https://player.vimeo.com/video/903690324?title=0&byline=0&portrait=0"
+                    className="w-full h-full"
+                    frameBorder="0"
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    allowFullScreen
+                  ></iframe>
+                </div>
+              </div>
+
+              {/* Video 7 */}
+              <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl border-2 border-red-600">
+                <div style={{ aspectRatio: "9/16" }}>
+                  <iframe
+                    src="https://player.vimeo.com/video/903690288?title=0&byline=0&portrait=0"
+                    className="w-full h-full"
+                    frameBorder="0"
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    allowFullScreen
+                  ></iframe>
+                </div>
+              </div>
+
+              {/* Video 8 */}
+              <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl border-2 border-red-600">
+                <div style={{ aspectRatio: "9/16" }}>
+                  <iframe
+                    src="https://player.vimeo.com/video/903690257?title=0&byline=0&portrait=0"
+                    className="w-full h-full"
+                    frameBorder="0"
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    allowFullScreen
+                  ></iframe>
+                </div>
+              </div>
+
+            </div>
+          </ScrollReveal>
+
         </div>
       </section>
 
@@ -469,8 +747,12 @@ const AlexFreeBook = () => {
         </div>
       </section>
 
-      {/* New Section - Book Content */}
-      <section className="py-20 px-4 bg-white" dir="rtl">
+      {/* Special CTA Section */}
+      <section 
+        className="py-20 px-4 bg-white bg-cover bg-center bg-no-repeat" 
+        style={{ backgroundImage: "url('/lovable-uploads/Untitled-design-47.webp')" }}
+        dir="rtl"
+      >
         <div className="container mx-auto max-w-6xl">
           
           {/* Top Section with Image and Text Side by Side */}
@@ -611,17 +893,8 @@ const AlexFreeBook = () => {
             </div>
           </ScrollReveal>
 
-          {/* Restored structure */}
-          <div className="grid md:grid-cols-2 gap-12 items-start mb-16">
-            <div></div>
-            <ScrollReveal delay={250}>
-              <div>
-              </div>
-            </ScrollReveal>
-          </div>
-
-          {/* CTA Button 2 */}
-          <ScrollReveal delay={300}>
+          {/* CTA Button */}
+          <ScrollReveal delay={400}>
             <div className="flex flex-col items-center gap-4">
               <button
                 onClick={handleCTAClick}
@@ -809,6 +1082,72 @@ const AlexFreeBook = () => {
             </div>
           </ScrollReveal>
 
+        </div>
+      </section>
+
+      {/* New Section - Book Content */}
+      <section className="py-20 px-4 bg-white" dir="rtl">
+        <div className="container mx-auto max-w-6xl">
+          <ScrollReveal delay={100}>
+            <div className="grid md:grid-cols-2 gap-12 items-center bg-gradient-to-br from-gray-900 to-black border-4 border-red-600 rounded-3xl p-8 md:p-12 shadow-2xl">
+              
+              {/* Book Image - Left Side */}
+              <div className="flex justify-center md:order-1">
+                <div className="relative">
+                  {/* Gold Badge */}
+                  <div className="absolute -top-6 -right-6 bg-gradient-to-br from-yellow-400 to-yellow-600 text-black px-6 py-3 rounded-full shadow-2xl border-4 border-yellow-300 z-10">
+                    <p className="text-sm md:text-base font-black">BEST SELLER</p>
+                  </div>
+                  <img 
+                    src="/lovable-uploads/הספר-עותק.png" 
+                    alt="ספר הזאב מפתח תקווה" 
+                    className="max-w-full h-auto rounded-lg shadow-2xl"
+                  />
+                </div>
+              </div>
+
+              {/* Text Content - Right Side */}
+              <div className="text-center md:text-right md:order-2">
+                {/* Top Label */}
+                <div className="inline-block bg-red-600 px-6 py-3 rounded-full mb-6">
+                  <p className="text-xl md:text-2xl font-bold text-white">
+                    הספר שילמד גם אותך:
+                  </p>
+                </div>
+                
+                {/* Main Headline */}
+                <h3 className="text-3xl md:text-5xl font-black text-white mb-6 leading-tight">
+                  איך הכנסתי <span className="text-red-500">4 מיליון שקל</span> במכירות - והפכתי למהנדס המכירות של ישראל
+                </h3>
+                
+                {/* Subheadline */}
+                <p className="text-2xl md:text-3xl font-bold text-white mb-4 leading-relaxed">
+                  הספר שילמד אותך שמכירות זה מדע מדויק!
+                </p>
+                
+                <p className="text-xl md:text-2xl text-red-400 font-bold mb-6">
+                  ומי שבאמת יודע למכור - לנצח יהיה עשיר בלי דאגות.
+                </p>
+                
+                <div className="border-t-2 border-red-600 pt-6 mt-6">
+                  <p className="text-lg md:text-xl text-gray-300 mb-8">
+                    ליווי עסקאות פרימיום, נדל״ן, ועוד
+                  </p>
+                  
+                  {/* CTA Button */}
+                  <button
+                    onClick={handleCTAClick}
+                    className="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white px-8 py-6 md:px-12 md:py-8 rounded-2xl text-xl md:text-3xl font-black transition-all duration-300 shadow-2xl border-2 border-red-400 w-full md:w-auto"
+                  >
+                    לקבלת הספר בחינם לחץ כאן &gt;&gt;
+                  </button>
+                  <p className="text-lg md:text-xl text-red-400 font-bold mt-4">
+                    שלם רק על המשלוח 39.99 ש״ח
+                  </p>
+                </div>
+              </div>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
 
