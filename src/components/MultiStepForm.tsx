@@ -91,9 +91,8 @@ const MultiStepForm = ({ onClose }: MultiStepFormProps) => {
     setFormData(updatedData);
     await sendWebhook(updatedData);
     
-    // Show success message and close
-    alert("תודה רבה! ניצור איתך קשר בהקדם.");
-    onClose();
+    // Navigate to thank you page
+    window.location.href = "/thank-you-99meeting";
   };
 
   return (
