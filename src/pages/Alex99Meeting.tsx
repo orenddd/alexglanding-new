@@ -229,25 +229,15 @@ const Alex99Meeting = () => {
         </div>
       </section>
 
-      {/* Image Section with IMG_74603 */}
+      {/* Logo Section */}
       <section className="py-20 px-4 bg-black" dir="rtl">
         <div className="container mx-auto max-w-6xl">
           <ScrollReveal delay={100}>
-            <div className="flex justify-center mb-12">
-              <img 
-                src="https://alexgorbachov.co.il/wp-content/uploads/2024/06/IMG_74603.webp"
-                alt="אלכס גורבצ'וב"
-                className="max-w-full h-auto rounded-3xl shadow-2xl border-4 border-red-600"
-              />
-            </div>
-          </ScrollReveal>
-          
-          <ScrollReveal delay={200}>
             <div className="text-center mb-8">
               <img 
                 src="https://lp.alexgorbachov.co.il/wp-content/uploads/2023/11/%D7%9C%D7%95%D7%92%D7%95-%D7%90%D7%95%D7%A7%D7%98%D7%95%D7%91%D7%A8-%D7%90%D7%95%D7%A8%D7%9A-small-.webp"
                 alt="לוגו אלכס גורבצ'וב"
-                className="h-16 md:h-20 mx-auto"
+                className="h-32 md:h-40 mx-auto"
               />
             </div>
           </ScrollReveal>
