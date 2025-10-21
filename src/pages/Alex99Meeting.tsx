@@ -237,8 +237,58 @@ const Alex99Meeting = () => {
               <img 
                 src="https://lp.alexgorbachov.co.il/wp-content/uploads/2023/11/%D7%9C%D7%95%D7%92%D7%95-%D7%90%D7%95%D7%A7%D7%98%D7%95%D7%91%D7%A8-%D7%90%D7%95%D7%A8%D7%9A-small-.webp"
                 alt="לוגו אלכס גורבצ'וב"
-                className="h-32 md:h-40 mx-auto"
+                className="h-32 md:h-40 mx-auto mb-8"
               />
+            </div>
+          </ScrollReveal>
+          
+          {/* First row of testimonials */}
+          <ScrollReveal delay={200}>
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+              <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl border-2 border-red-600">
+                <div style={{ aspectRatio: "9/16" }}>
+                  <iframe
+                    src="https://player.vimeo.com/video/921996875?title=0&byline=0&portrait=0"
+                    className="w-full h-full"
+                    frameBorder="0"
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    allowFullScreen
+                  ></iframe>
+                </div>
+              </div>
+              <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl border-2 border-red-600">
+                <div style={{ aspectRatio: "9/16" }}>
+                  <iframe
+                    src="https://player.vimeo.com/video/921997024?title=0&byline=0&portrait=0"
+                    className="w-full h-full"
+                    frameBorder="0"
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    allowFullScreen
+                  ></iframe>
+                </div>
+              </div>
+              <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl border-2 border-red-600">
+                <div style={{ aspectRatio: "9/16" }}>
+                  <iframe
+                    src="https://player.vimeo.com/video/921996791?title=0&byline=0&portrait=0"
+                    className="w-full h-full"
+                    frameBorder="0"
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    allowFullScreen
+                  ></iframe>
+                </div>
+              </div>
+              <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl border-2 border-red-600">
+                <div style={{ aspectRatio: "9/16" }}>
+                  <iframe
+                    src="https://player.vimeo.com/video/921997034?title=0&byline=0&portrait=0"
+                    className="w-full h-full"
+                    frameBorder="0"
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    allowFullScreen
+                  ></iframe>
+                </div>
+              </div>
             </div>
           </ScrollReveal>
         </div>
@@ -376,53 +426,9 @@ const Alex99Meeting = () => {
             </div>
           </ScrollReveal>
 
-          {/* Video Testimonials after price - 2 rows */}
+          {/* Video Testimonials after price - Second row */}
           <ScrollReveal delay={400}>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-              <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl border-2 border-red-600">
-                <div style={{ aspectRatio: "9/16" }}>
-                  <iframe
-                    src="https://player.vimeo.com/video/921996875?title=0&byline=0&portrait=0"
-                    className="w-full h-full"
-                    frameBorder="0"
-                    allow="autoplay; fullscreen; picture-in-picture"
-                    allowFullScreen
-                  ></iframe>
-                </div>
-              </div>
-              <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl border-2 border-red-600">
-                <div style={{ aspectRatio: "9/16" }}>
-                  <iframe
-                    src="https://player.vimeo.com/video/921997024?title=0&byline=0&portrait=0"
-                    className="w-full h-full"
-                    frameBorder="0"
-                    allow="autoplay; fullscreen; picture-in-picture"
-                    allowFullScreen
-                  ></iframe>
-                </div>
-              </div>
-              <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl border-2 border-red-600">
-                <div style={{ aspectRatio: "9/16" }}>
-                  <iframe
-                    src="https://player.vimeo.com/video/921996791?title=0&byline=0&portrait=0"
-                    className="w-full h-full"
-                    frameBorder="0"
-                    allow="autoplay; fullscreen; picture-in-picture"
-                    allowFullScreen
-                  ></iframe>
-                </div>
-              </div>
-              <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl border-2 border-red-600">
-                <div style={{ aspectRatio: "9/16" }}>
-                  <iframe
-                    src="https://player.vimeo.com/video/921997034?title=0&byline=0&portrait=0"
-                    className="w-full h-full"
-                    frameBorder="0"
-                    allow="autoplay; fullscreen; picture-in-picture"
-                    allowFullScreen
-                  ></iframe>
-                </div>
-              </div>
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
               <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl border-2 border-red-600">
                 <div style={{ aspectRatio: "9/16" }}>
                   <iframe
