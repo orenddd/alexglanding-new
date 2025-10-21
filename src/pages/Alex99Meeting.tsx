@@ -246,12 +246,12 @@ const Alex99Meeting = () => {
           <ScrollReveal delay={200}>
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
               <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl border-2 border-red-600">
-                <div className="text-white text-base md:text-lg text-center p-4 bg-red-900 h-24 flex items-center justify-center">
+                <div className="text-white text-base md:text-lg text-center p-4 bg-red-900 h-32 flex items-center justify-center">
                   <p>דין:<br />"אני שנים בעולם המכירות, ורק כאן הכפלתי ושילשתי את המכירות שלי"</p>
                 </div>
                 <div style={{ aspectRatio: "9/16" }}>
                   <iframe
-                    src="https://player.vimeo.com/video/921996875?title=0&byline=0&portrait=0"
+                    src="https://player.vimeo.com/video/921996875?autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0"
                     className="w-full h-full"
                     frameBorder="0"
                     allow="autoplay; fullscreen; picture-in-picture"
@@ -260,12 +260,12 @@ const Alex99Meeting = () => {
                 </div>
               </div>
               <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl border-2 border-red-600">
-                <div className="text-white text-base md:text-lg text-center p-4 bg-red-900 h-24 flex items-center justify-center">
+                <div className="text-white text-base md:text-lg text-center p-4 bg-red-900 h-32 flex items-center justify-center">
                   <p>רותם:<br />"הכי פשוט שיש, 15,000 בשבוע משיחות של 20 דק' בטלפון"</p>
                 </div>
                 <div style={{ aspectRatio: "9/16" }}>
                   <iframe
-                    src="https://player.vimeo.com/video/921997024?title=0&byline=0&portrait=0"
+                    src="https://player.vimeo.com/video/921997024?autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0"
                     className="w-full h-full"
                     frameBorder="0"
                     allow="autoplay; fullscreen; picture-in-picture"
@@ -274,12 +274,12 @@ const Alex99Meeting = () => {
                 </div>
               </div>
               <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl border-2 border-red-600">
-                <div className="text-white text-base md:text-lg text-center p-4 bg-red-900 h-24 flex items-center justify-center">
+                <div className="text-white text-base md:text-lg text-center p-4 bg-red-900 h-32 flex items-center justify-center">
                   <p>לאון:<br />"שבוע מעפן, 55 אלף ועוד 35 אלף לפני יומיים"</p>
                 </div>
                 <div style={{ aspectRatio: "9/16" }}>
                   <iframe
-                    src="https://player.vimeo.com/video/921996791?title=0&byline=0&portrait=0"
+                    src="https://player.vimeo.com/video/921996791?autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0"
                     className="w-full h-full"
                     frameBorder="0"
                     allow="autoplay; fullscreen; picture-in-picture"
@@ -288,12 +288,12 @@ const Alex99Meeting = () => {
                 </div>
               </div>
               <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl border-2 border-red-600">
-                <div className="text-white text-base md:text-lg text-center p-4 bg-red-900 h-24 flex items-center justify-center">
+                <div className="text-white text-base md:text-lg text-center p-4 bg-red-900 h-32 flex items-center justify-center">
                   <p>נתנאל:<br />"אני בא עם ביטחון, ממוקד, אי אפשר לחרטט אותי"</p>
                 </div>
                 <div style={{ aspectRatio: "9/16" }}>
                   <iframe
-                    src="https://player.vimeo.com/video/921997034?title=0&byline=0&portrait=0"
+                    src="https://player.vimeo.com/video/921997034?autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0"
                     className="w-full h-full"
                     frameBorder="0"
                     allow="autoplay; fullscreen; picture-in-picture"
@@ -442,12 +442,12 @@ const Alex99Meeting = () => {
           <ScrollReveal delay={400}>
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
               <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl border-2 border-red-600">
-                <div className="text-white text-base md:text-lg text-center p-4 bg-red-900 h-24 flex items-center justify-center">
+                <div className="text-white text-base md:text-lg text-center p-4 bg-red-900 h-32 flex items-center justify-center">
                   <p>שמילי:<br />"44 אלף שקל עסקאות בשבוע, לפני זה הייתי על 10 אלף בחודש"</p>
                 </div>
                 <div style={{ aspectRatio: "9/16" }}>
                   <iframe
-                    src="https://player.vimeo.com/video/921996854?title=0&byline=0&portrait=0"
+                    src="https://player.vimeo.com/video/921996854?autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0"
                     className="w-full h-full"
                     frameBorder="0"
                     allow="autoplay; fullscreen; picture-in-picture"
@@ -456,12 +456,12 @@ const Alex99Meeting = () => {
                 </div>
               </div>
               <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl border-2 border-red-600">
-                <div className="text-white text-base md:text-lg text-center p-4 bg-red-900 h-24 flex items-center justify-center">
+                <div className="text-white text-base md:text-lg text-center p-4 bg-red-900 h-32 flex items-center justify-center">
                   <p>שני:<br />"לא האמנתי שאני יכולה לסגור 7,000 שקל ב-20 דק בשיחה אחת"</p>
                 </div>
                 <div style={{ aspectRatio: "9/16" }}>
                   <iframe
-                    src="https://player.vimeo.com/video/921996948?title=0&byline=0&portrait=0"
+                    src="https://player.vimeo.com/video/921996948?autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0"
                     className="w-full h-full"
                     frameBorder="0"
                     allow="autoplay; fullscreen; picture-in-picture"
@@ -470,12 +470,12 @@ const Alex99Meeting = () => {
                 </div>
               </div>
               <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl border-2 border-red-600">
-                <div className="text-white text-base md:text-lg text-center p-4 bg-red-900 h-24 flex items-center justify-center">
+                <div className="text-white text-base md:text-lg text-center p-4 bg-red-900 h-32 flex items-center justify-center">
                   <p>מתן:<br />"סגרנו עסקאות מטורפות, שנים שזה לא קרה"</p>
                 </div>
                 <div style={{ aspectRatio: "9/16" }}>
                   <iframe
-                    src="https://player.vimeo.com/video/921997002?title=0&byline=0&portrait=0"
+                    src="https://player.vimeo.com/video/921997002?autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0"
                     className="w-full h-full"
                     frameBorder="0"
                     allow="autoplay; fullscreen; picture-in-picture"
@@ -484,12 +484,12 @@ const Alex99Meeting = () => {
                 </div>
               </div>
               <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl border-2 border-red-600">
-                <div className="text-white text-base md:text-lg text-center p-4 bg-red-900 h-24 flex items-center justify-center">
+                <div className="text-white text-base md:text-lg text-center p-4 bg-red-900 h-32 flex items-center justify-center">
                   <p>אורי:<br />"אם החלטת להקים עסק, אז החיים שלך תלויים במכירות שלך"</p>
                 </div>
                 <div style={{ aspectRatio: "9/16" }}>
                   <iframe
-                    src="https://player.vimeo.com/video/921996899?title=0&byline=0&portrait=0"
+                    src="https://player.vimeo.com/video/921996899?autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0"
                     className="w-full h-full"
                     frameBorder="0"
                     allow="autoplay; fullscreen; picture-in-picture"
