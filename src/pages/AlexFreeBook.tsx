@@ -373,7 +373,7 @@ const AlexFreeBook = () => {
               <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl border-2 border-red-600">
                 <div style={{ aspectRatio: "9/16" }}>
                   <iframe
-                    src="https://player.vimeo.com/video/903690225?title=0&byline=0&portrait=0"
+                    src="https://player.vimeo.com/video/1129260859?title=0&byline=0&portrait=0"
                     className="w-full h-full"
                     frameBorder="0"
                     allow="autoplay; fullscreen; picture-in-picture"
@@ -386,7 +386,7 @@ const AlexFreeBook = () => {
               <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl border-2 border-red-600">
                 <div style={{ aspectRatio: "9/16" }}>
                   <iframe
-                    src="https://player.vimeo.com/video/905557752?title=0&byline=0&portrait=0"
+                    src="https://player.vimeo.com/video/1129261019?title=0&byline=0&portrait=0"
                     className="w-full h-full"
                     frameBorder="0"
                     allow="autoplay; fullscreen; picture-in-picture"
@@ -399,7 +399,7 @@ const AlexFreeBook = () => {
               <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl border-2 border-red-600">
                 <div style={{ aspectRatio: "9/16" }}>
                   <iframe
-                    src="https://player.vimeo.com/video/903690405?title=0&byline=0&portrait=0"
+                    src="https://player.vimeo.com/video/1129260983?title=0&byline=0&portrait=0"
                     className="w-full h-full"
                     frameBorder="0"
                     allow="autoplay; fullscreen; picture-in-picture"
@@ -412,7 +412,7 @@ const AlexFreeBook = () => {
               <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl border-2 border-red-600">
                 <div style={{ aspectRatio: "9/16" }}>
                   <iframe
-                    src="https://player.vimeo.com/video/903690376?title=0&byline=0&portrait=0"
+                    src="https://player.vimeo.com/video/1129260897?title=0&byline=0&portrait=0"
                     className="w-full h-full"
                     frameBorder="0"
                     allow="autoplay; fullscreen; picture-in-picture"
@@ -432,7 +432,7 @@ const AlexFreeBook = () => {
               <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl border-2 border-red-600">
                 <div style={{ aspectRatio: "9/16" }}>
                   <iframe
-                    src="https://player.vimeo.com/video/903690344?title=0&byline=0&portrait=0"
+                    src="https://player.vimeo.com/video/1129260912?title=0&byline=0&portrait=0"
                     className="w-full h-full"
                     frameBorder="0"
                     allow="autoplay; fullscreen; picture-in-picture"
@@ -445,7 +445,7 @@ const AlexFreeBook = () => {
               <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl border-2 border-red-600">
                 <div style={{ aspectRatio: "9/16" }}>
                   <iframe
-                    src="https://player.vimeo.com/video/903690324?title=0&byline=0&portrait=0"
+                    src="https://player.vimeo.com/video/1129260943?title=0&byline=0&portrait=0"
                     className="w-full h-full"
                     frameBorder="0"
                     allow="autoplay; fullscreen; picture-in-picture"
@@ -458,7 +458,7 @@ const AlexFreeBook = () => {
               <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl border-2 border-red-600">
                 <div style={{ aspectRatio: "9/16" }}>
                   <iframe
-                    src="https://player.vimeo.com/video/903690288?title=0&byline=0&portrait=0"
+                    src="https://player.vimeo.com/video/1129260821?title=0&byline=0&portrait=0"
                     className="w-full h-full"
                     frameBorder="0"
                     allow="autoplay; fullscreen; picture-in-picture"
@@ -471,7 +471,7 @@ const AlexFreeBook = () => {
               <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl border-2 border-red-600">
                 <div style={{ aspectRatio: "9/16" }}>
                   <iframe
-                    src="https://player.vimeo.com/video/903690257?title=0&byline=0&portrait=0"
+                    src="https://player.vimeo.com/video/1129260792?title=0&byline=0&portrait=0"
                     className="w-full h-full"
                     frameBorder="0"
                     allow="autoplay; fullscreen; picture-in-picture"
