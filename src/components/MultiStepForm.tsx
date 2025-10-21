@@ -35,7 +35,7 @@ const MultiStepForm = ({ onClose }: MultiStepFormProps) => {
         ...data,
         timestamp: new Date().toISOString()
       };
-      await fetch("https://hook.eu2.make.com/2fmq9n1bpjx4pax1ahy6rov2kr2p2r52", {
+      await fetch("https://hook.eu1.make.com/7aovpvoosnomnvf2nx90xv4d9v803mp5", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
