@@ -1,14 +1,6 @@
-import { useEffect } from "react";
 import ScrollReveal from "@/components/ScrollReveal";
 
 const ThankYou99Meeting = () => {
-  useEffect(() => {
-    // Meta Pixel Lead Event
-    if (typeof window !== 'undefined' && (window as any).fbq) {
-      (window as any).fbq('track', 'Lead');
-    }
-  }, []);
-
   return (
     <div className="min-h-screen bg-gradient-to-b from-black via-gray-900 to-black text-white" dir="rtl">
       {/* Thank You Section */}
