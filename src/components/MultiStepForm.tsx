@@ -17,9 +17,10 @@ interface FormData {
 
 interface MultiStepFormProps {
   onClose: () => void;
+  utmParams?: Record<string, string>;
 }
 
-const MultiStepForm = ({ onClose }: MultiStepFormProps) => {
+const MultiStepForm = ({ onClose, utmParams = {} }: MultiStepFormProps) => {
   const [step, setStep] = useState(1);
   const [formData, setFormData] = useState<FormData>({
     name: "",
@@ -33,6 +34,7 @@ const MultiStepForm = ({ onClose }: MultiStepFormProps) => {
     try {
       const dataWithTimestamp = {
         ...data,
+        ...utmParams,
         timestamp: new Date().toISOString()
       };
       await fetch("https://hook.eu1.make.com/7aovpvoosnomnvf2nx90xv4d9v803mp5", {

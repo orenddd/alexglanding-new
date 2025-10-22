@@ -5,10 +5,29 @@ import MultiStepForm from "@/components/MultiStepForm";
 const Alex99Meeting = () => {
   const [showFooter, setShowFooter] = useState(false);
   const [showForm, setShowForm] = useState(false);
+  const [utmParams, setUtmParams] = useState<Record<string, string>>({});
 
   const handleCTAClick = () => {
     setShowForm(true);
   };
+
+  useEffect(() => {
+    // Extract UTM parameters from URL
+    const searchParams = new URLSearchParams(window.location.search);
+    const utms: Record<string, string> = {};
+    
+    // Common UTM parameters
+    const utmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+    
+    utmKeys.forEach(key => {
+      const value = searchParams.get(key);
+      if (value) {
+        utms[key] = value;
+      }
+    });
+    
+    setUtmParams(utms);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -766,7 +785,7 @@ const Alex99Meeting = () => {
       )}
 
       {/* Multi-Step Form Modal */}
-      {showForm && <MultiStepForm onClose={() => setShowForm(false)} />}
+      {showForm && <MultiStepForm onClose={() => setShowForm(false)} utmParams={utmParams} />}
 
     </div>
   );
