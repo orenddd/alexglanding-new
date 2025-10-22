@@ -53,7 +53,7 @@ const Alex99Meeting = () => {
         <div 
           className="md:hidden relative px-4 pt-16 pb-8 min-h-screen"
           style={{
-            backgroundImage: "url('https://alexgorbachov.co.il/wp-content/uploads/2025/10/httpsalexgorbachov.co_.ilwp-contentuploads202501Alex-Pic1.jpg-2-2.png')",
+            backgroundImage: "url('https://alexgorbachov.co.il/wp-content/uploads/2025/10/Alex-Pic1-1.jpg')",
             backgroundSize: "cover",
             backgroundPosition: "center top",
             backgroundRepeat: "no-repeat"
@@ -110,7 +110,7 @@ const Alex99Meeting = () => {
         <div 
           className="hidden md:flex relative px-4 py-12 min-h-screen items-center"
           style={{
-            backgroundImage: "url('https://alexgorbachov.co.il/wp-content/uploads/2025/01/Alex-Pic1.jpg')",
+            backgroundImage: "url('https://alexgorbachov.co.il/wp-content/uploads/2025/10/Alex-Pic1-1.jpg')",
             backgroundSize: "cover",
             backgroundPosition: "center right",
             backgroundRepeat: "no-repeat"
