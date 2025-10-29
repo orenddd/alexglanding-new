@@ -1129,7 +1129,7 @@ const FreeLesson = () => {
                   onClick={handleCTAClick}
                   className="bg-gradient-to-r from-red-800 to-red-900 hover:from-red-700 hover:to-red-800 text-white px-8 py-6 md:px-16 md:py-8 rounded-2xl text-xl md:text-3xl font-bold transition-all duration-300 shadow-2xl border-2 border-red-700"
                 >
-                  כפתור CTA גדול ובולט במרכז
+                  אני רוצה לצפות בשיעור!
                 </button>
               </div>
             </div>

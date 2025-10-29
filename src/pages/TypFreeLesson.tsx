@@ -19,7 +19,7 @@ const TypFreeLesson = () => {
         <ScrollReveal delay={200}>
           <div className="bg-gradient-to-br from-gray-800 to-gray-900 border-4 border-red-600 rounded-3xl p-8 md:p-12 mb-12 shadow-2xl">
             <p className="text-xl md:text-2xl mb-8 text-center leading-relaxed">
-              רגע לפני שאתה רואה את השיעור, אני רוצה שתשמע את ההקלטה שצירפתי לך כאן למטה,<br />
+              רגע לפני שאתה רואה את השיעור, צירפתי לך כאן הקלטת שיחה של תום מהצוות שלנו ,<br />
               כדי שתדע בדיוק לאן אתה יכול להגיע גם! 👇
             </p>
 
