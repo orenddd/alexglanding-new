@@ -36,8 +36,27 @@ const FreeLesson = () => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [score, setScore] = useState(0);
+  const [utmParams, setUtmParams] = useState<Record<string, string>>({});
 
   const WEBHOOK_URL = "https://hook.eu1.make.com/5lsib5gx4dyduwl6ca36lw1qbql8kfff";
+
+  // Extract UTM parameters from URL
+  useEffect(() => {
+    const searchParams = new URLSearchParams(window.location.search);
+    const utms: Record<string, string> = {};
+    
+    // UTM parameters to track
+    const utmKeys = ['lm_source', 'utm_campaign', 'utm_content', 'utm_medium', 'utm_source', 'utm_term'];
+    
+    utmKeys.forEach(key => {
+      const value = searchParams.get(key);
+      if (value) {
+        utms[key] = value;
+      }
+    });
+    
+    setUtmParams(utms);
+  }, []);
 
   // Facebook Pixel
   useEffect(() => {
@@ -105,7 +124,8 @@ const FreeLesson = () => {
         name: formData.name, 
         email: formData.email,
         phone: formData.phone,
-        marketingConsent: formData.marketingConsent
+        marketingConsent: formData.marketingConsent,
+        ...utmParams
       });
       setIsSubmitting(false);
       setCurrentStep(2);
@@ -122,7 +142,8 @@ const FreeLesson = () => {
       email: formData.email,
       phone: formData.phone,
       marketingConsent: formData.marketingConsent,
-      revenue 
+      revenue,
+      ...utmParams
     });
     setIsSubmitting(false);
     setCurrentStep(3);
@@ -147,7 +168,8 @@ const FreeLesson = () => {
       marketingConsent: formData.marketingConsent,
       revenue: formData.revenue, 
       leads,
-      score: totalScore
+      score: totalScore,
+      ...utmParams
     });
     setIsSubmitting(false);
     setCurrentStep(4);
@@ -166,7 +188,8 @@ const FreeLesson = () => {
       revenue: formData.revenue, 
       leads: formData.leads, 
       closingRate,
-      score: score
+      score: score,
+      ...utmParams
     });
     setIsSubmitting(false);
     // Redirect to thank you page
