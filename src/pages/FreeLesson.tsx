@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import ScrollReveal from "@/components/ScrollReveal";
 import {
   Accordion,
@@ -38,6 +38,30 @@ const FreeLesson = () => {
   const [score, setScore] = useState(0);
 
   const WEBHOOK_URL = "https://hook.eu1.make.com/5lsib5gx4dyduwl6ca36lw1qbql8kfff";
+
+  // Facebook Pixel
+  useEffect(() => {
+    // Meta Pixel Code
+    (function(f: any, b: any, e: string, v: string, n?: any, t?: any, s?: any) {
+      if (f.fbq) return;
+      n = f.fbq = function() {
+        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+      };
+      if (!f._fbq) f._fbq = n;
+      n.push = n;
+      n.loaded = true;
+      n.version = '2.0';
+      n.queue = [];
+      t = b.createElement(e);
+      t.async = true;
+      t.src = v;
+      s = b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t, s);
+    })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+
+    (window as any).fbq('init', '831459265935365');
+    (window as any).fbq('track', 'PageView');
+  }, []);
 
   // Score mapping for each answer
   const getRevenueScore = (revenue: string): number => {
