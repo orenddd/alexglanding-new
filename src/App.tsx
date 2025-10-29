@@ -6,9 +6,11 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import AlexFreeBook from "./pages/AlexFreeBook";
 import Alex99Meeting from "./pages/Alex99Meeting";
+import FreeLesson from "./pages/FreeLesson";
 import ThankYou99Meeting from "./pages/ThankYou99Meeting";
 import TypFreeBook from "./pages/TypFreeBook";
 import Typ99Meeting from "./pages/Typ99Meeting";
+import TypFreeLesson from "./pages/TypFreeLesson";
 import NotFound from "./pages/NotFound";
 
 const App = () => (
@@ -20,9 +22,11 @@ const App = () => (
         <Route path="/" element={<Home />} />
         <Route path="/alex-free-book" element={<AlexFreeBook />} />
         <Route path="/alex-99meeting" element={<Alex99Meeting />} />
+        <Route path="/free-lesson" element={<FreeLesson />} />
         <Route path="/thank-you-99meeting" element={<ThankYou99Meeting />} />
         <Route path="/typ-free-book" element={<TypFreeBook />} />
         <Route path="/typ-99meeting" element={<Typ99Meeting />} />
+        <Route path="/typ-free-lesson" element={<TypFreeLesson />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
