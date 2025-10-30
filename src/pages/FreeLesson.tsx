@@ -1115,7 +1115,7 @@ const FreeLesson = () => {
               
               <div className="mt-12 text-center">
                 <h2 className="text-4xl md:text-6xl font-black text-white mb-6 leading-tight">
-                  תן לי 24 דקות מהיום שלך,
+                  תשקיע 24 דקות מהיום שלך,
                 </h2>
                 <h2 className="text-3xl md:text-5xl font-black text-red-600 mb-12 leading-tight">
                   ואני מבטיח לך שתרגיש את ההבדל כבר בשיחה הבאה.
