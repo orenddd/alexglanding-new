@@ -462,9 +462,17 @@ const FreeLesson = () => {
                   <h3 className="text-3xl font-black text-center text-red-600 mb-6">
                     נהדר! 💪
                   </h3>
-                  <p className="text-2xl text-center mb-8 font-bold">
-                    האם היית רוצה לעבור ללא עלות פגישה עם מאמן מכירות?
-                  </p>
+                  <div className="text-center mb-8">
+                    <p className="text-2xl font-bold mb-2">
+                      האם היית רוצה לקבל ללא עלות
+                    </p>
+                    <p className="text-2xl font-bold mb-2">
+                      שיחה עם מאמן מכירות?
+                    </p>
+                    <p className="text-xl text-gray-300">
+                      (לשיפור אחוזי הסגירה שלך)
+                    </p>
+                  </div>
                   
                   <div className="space-y-4">
                     <button
