@@ -39,91 +39,81 @@ const TypWantsCall = () => {
         </ScrollReveal>
 
         <ScrollReveal delay={200}>
-          <div className="bg-gradient-to-br from-gray-800 to-gray-900 border-4 border-red-600 rounded-3xl p-8 md:p-12 mb-12 shadow-2xl">
-            <div className="space-y-6 text-lg md:text-xl leading-relaxed">
+          <div className="bg-white/95 backdrop-blur-sm border-4 border-gray-300 rounded-lg p-12 md:p-16 mb-12 shadow-2xl max-w-4xl mx-auto" style={{ boxShadow: '0 10px 40px rgba(0,0,0,0.3)' }}>
+            <div className="space-y-6 text-lg md:text-xl leading-relaxed text-gray-800 font-serif">
               {/* למי שלא מכיר */}
-              <div className="text-center mb-8">
-                <h3 className="text-3xl md:text-4xl font-black text-yellow-400 mb-4">
-                  למי שלא מכיר
-                </h3>
-                <p className="text-2xl md:text-3xl font-bold text-red-600">
+              <div className="mb-8">
+                <p className="text-xl md:text-2xl font-bold text-gray-700 mb-4 italic">
+                  למי שלא מכיר,
+                </p>
+                <p className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
                   אלכס גורבצ׳וב
                 </p>
-                <p className="text-xl md:text-2xl mt-4">
-                  בשנים האחרונות העברתי מעל 24 מחזורים<br />
-                  להכשרת אנשי המכירות הטובים בישראל.
+                <p className="text-lg md:text-xl leading-relaxed text-gray-700">
+                  בשנים האחרונות העברתי מעל 24 מחזורים להכשרת אנשי המכירות הטובים בישראל.
                 </p>
               </div>
 
-              <div className="border-t-2 border-red-600 pt-6">
-                <p className="text-center mb-6 text-2xl font-bold text-yellow-400">
-                  רציתי להגיד לכם
+              <div className="border-t-2 border-gray-300 pt-8 mt-8">
+                <p className="text-xl md:text-2xl font-bold text-gray-900 mb-4">
+                  רציתי להגיד לכם,
                 </p>
-                <p className="text-center text-xl md:text-2xl mb-6">
-                  כל הכבוד שהגעתם לשלב הזה<br />
-                  ובחרתם לקחת צעד אל עבר ההצלחה של העסק שלכם
+                <p className="text-lg md:text-xl leading-relaxed text-gray-700 mb-6">
+                  כל הכבוד שהגעתם לשלב הזה ובחרתם לקחת צעד אל עבר ההצלחה של העסק שלכם.
                 </p>
               </div>
 
-              <div className="border-t-2 border-red-600 pt-6">
-                <p className="text-center mb-6 text-2xl font-bold text-red-600">
-                  עכשיו תיראו
+              <div className="border-t-2 border-gray-300 pt-8 mt-8">
+                <p className="text-xl md:text-2xl font-bold text-gray-900 mb-4">
+                  עכשיו תיראו,
                 </p>
-                <p className="mb-4">
+                <p className="text-lg md:text-xl leading-relaxed text-gray-700 mb-4">
                   רוב האנשים נתקעים בלחפש עוד איזה טיפ ביוטיוב ולא עושים איתו כלום.
                 </p>
-                <p className="mb-4">
-                  ואני אגיד לכם את האמת<br />
-                  שגם לא מעט אנשים נרשמים להדרכה המטורפת על הטיפול בהתנגדויות ואפילו לא צופים בה עד הסוף
+                <p className="text-lg md:text-xl leading-relaxed text-gray-700 mb-4">
+                  ואני אגיד לכם את האמת - שגם לא מעט אנשים נרשמים להדרכה המטורפת על הטיפול בהתנגדויות ואפילו לא צופים בה עד הסוף.
                 </p>
               </div>
 
-              <div className="bg-gradient-to-r from-yellow-900/30 to-red-900/30 border-2 border-yellow-400 rounded-2xl p-6 my-8">
-                <p className="text-center text-xl md:text-2xl font-bold text-yellow-400">
-                  אבל אתם בחרתם לא רק להירשם אלא לקחת את ההזדמנות ב2 הידיים<br />
-                  ולקבל שיחה אישית עם מאמן מכירות במטרה להעלות את אחוזי הסגירה ולמכור הרבה יותר.
+              <div className="bg-yellow-50 border-l-4 border-yellow-600 rounded p-6 my-8">
+                <p className="text-lg md:text-xl leading-relaxed text-gray-800 font-semibold">
+                  אבל אתם בחרתם לא רק להירשם אלא לקחת את ההזדמנות ב2 הידיים ולקבל שיחה אישית עם מאמן מכירות במטרה להעלות את אחוזי הסגירה ולמכור הרבה יותר.
                 </p>
               </div>
 
-              <div className="border-t-2 border-red-600 pt-6">
-                <p className="text-center mb-6 text-2xl font-bold text-red-600">
-                  בשביל שנוכל לתת לכם שיחת אימון אמיתית
+              <div className="border-t-2 border-gray-300 pt-8 mt-8">
+                <p className="text-xl md:text-2xl font-bold text-gray-900 mb-4">
+                  בשביל שנוכל לתת לכם שיחת אימון אמיתית,
                 </p>
-                <p className="text-center text-xl mb-6">
-                  מתחת לטקסט יש כפתור שיקח אתכם אל שאלון היכרות<br />
-                  תענו על השאלון בכנות כי זה יעזור לנו בפגישה לתת לכם יעוץ אמיתי.
-                </p>
-              </div>
-
-              <div className="bg-black/50 border-2 border-yellow-400 rounded-2xl p-6 my-8">
-                <p className="text-xl mb-4">
-                  <span className="font-bold text-yellow-400">לאחר מילוי השאלון</span><br />
-                  יצור אתכם קשר אחד מהצוות שלי להכיר ולבדוק שיש התאמה בינינו.
-                </p>
-                <p className="text-xl">
-                  במידה וכן הוא יקבע לכם פגישה ללא עלות עם מאמן מכירות<br />
-                  שיעזור לכם להבין מה מונע מכם כדי לסגור כמו שאתם רוצים<br />
-                  ומה אפשר לשפר כדי להגיע לאחוזי סגירה של פי 2 ופי 4.
+                <p className="text-lg md:text-xl leading-relaxed text-gray-700 mb-6">
+                  מתחת לטקסט יש כפתור שיקח אתכם אל שאלון היכרות. תענו על השאלון בכנות כי זה יעזור לנו בפגישה לתת לכם יעוץ אמיתי.
                 </p>
               </div>
 
-              <div className="text-center bg-gradient-to-r from-red-900/50 to-yellow-900/50 border-2 border-red-600 rounded-2xl p-6 my-8">
-                <p className="text-xl md:text-2xl font-bold text-yellow-400">
-                  וכן חשוב לי שתדעו
+              <div className="bg-blue-50 border-l-4 border-blue-600 rounded p-6 my-8">
+                <p className="text-lg md:text-xl leading-relaxed text-gray-800 mb-4">
+                  <span className="font-bold text-gray-900">לאחר מילוי השאלון,</span> יצור אתכם קשר אחד מהצוות שלי להכיר ולבדוק שיש התאמה בינינו.
                 </p>
-                <p className="text-lg md:text-xl mt-4">
-                  את ההזדמנות הזאת מקבלים רק בעלי עסקים רציניים<br />
-                  שבאמת מאמינים בעסק שלהם
+                <p className="text-lg md:text-xl leading-relaxed text-gray-800">
+                  במידה וכן, הוא יקבע לכם פגישה ללא עלות עם מאמן מכירות שיעזור לכם להבין מה מונע מכם כדי לסגור כמו שאתם רוצים, ומה אפשר לשפר כדי להגיע לאחוזי סגירה של פי 2 ופי 4.
                 </p>
               </div>
 
-              <div className="text-center mt-12 mb-8">
-                <p className="text-3xl md:text-4xl font-black text-red-600 mb-8">
+              <div className="bg-green-50 border-l-4 border-green-600 rounded p-6 my-8">
+                <p className="text-xl md:text-2xl font-bold text-gray-900 mb-4">
+                  וכן חשוב לי שתדעו,
+                </p>
+                <p className="text-lg md:text-xl leading-relaxed text-gray-800">
+                  את ההזדמנות הזאת מקבלים רק בעלי עסקים רציניים שבאמת מאמינים בעסק שלהם.
+                </p>
+              </div>
+
+              <div className="border-t-2 border-gray-300 pt-8 mt-12 mb-8">
+                <p className="text-2xl md:text-3xl font-bold text-gray-900 mb-6">
                   יאללה תנו בראש!
                 </p>
-                <p className="text-xl md:text-2xl mb-6">
-                  תלחצו על הכפתור שפה למטה<br />
-                  ובדף הבא מחכה לכם השאלון!
+                <p className="text-lg md:text-xl leading-relaxed text-gray-700 mb-6">
+                  תלחצו על הכפתור שפה למטה ובדף הבא מחכה לכם השאלון.
                 </p>
               </div>
             </div>
@@ -132,7 +122,7 @@ const TypWantsCall = () => {
             <div className="text-center mt-12">
               <button
                 onClick={handleCtaClick}
-                className="bg-gradient-to-r from-yellow-400 via-yellow-500 to-yellow-600 hover:from-yellow-300 hover:via-yellow-400 hover:to-yellow-500 text-black px-8 py-6 md:px-16 md:py-8 rounded-2xl text-xl md:text-3xl font-black transition-all duration-300 shadow-2xl border-4 border-yellow-700 transform hover:scale-105"
+                className="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white px-8 py-6 md:px-16 md:py-8 rounded-lg text-xl md:text-2xl font-bold transition-all duration-300 shadow-xl transform hover:scale-105"
               >
                 📋 קח אותי לשאלון ההתאמה 📋
               </button>
@@ -141,9 +131,12 @@ const TypWantsCall = () => {
         </ScrollReveal>
 
         <ScrollReveal delay={300}>
-          <div className="text-center mt-8">
-            <p className="text-xl md:text-2xl text-yellow-400 font-bold">
-              ⭐ נתראה בקרוב בשיחה! ⭐
+          <div className="text-center mt-12">
+            <p className="text-xl md:text-2xl text-gray-600 font-serif italic">
+              נתראה בקרוב בשיחה,
+            </p>
+            <p className="text-2xl md:text-3xl text-gray-800 font-bold mt-2">
+              אלכס גורבצ׳וב
             </p>
           </div>
         </ScrollReveal>
