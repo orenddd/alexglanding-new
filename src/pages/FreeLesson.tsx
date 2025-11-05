@@ -304,8 +304,19 @@ const FreeLesson = () => {
       ...utmParams
     });
     setIsSubmitting(false);
-    // Redirect to thank you page
-    window.location.href = "/typ-free-lesson";
+    
+    // Store user data in localStorage for TypWantsCall page
+    localStorage.setItem('userName', formData.name);
+    localStorage.setItem('userEmail', formData.email);
+    localStorage.setItem('userPhone', formData.phone);
+    
+    // Redirect to typ-wants-call page with user data
+    const params = new URLSearchParams({
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone
+    });
+    window.location.href = `/typ-wants-call?${params.toString()}`;
   };
 
   return (

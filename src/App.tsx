@@ -11,6 +11,7 @@ import ThankYou99Meeting from "./pages/ThankYou99Meeting";
 import TypFreeBook from "./pages/TypFreeBook";
 import Typ99Meeting from "./pages/Typ99Meeting";
 import TypFreeLesson from "./pages/TypFreeLesson";
+import TypWantsCall from "./pages/TypWantsCall";
 import NotFound from "./pages/NotFound";
 
 const App = () => (
@@ -27,6 +28,7 @@ const App = () => (
         <Route path="/typ-free-book" element={<TypFreeBook />} />
         <Route path="/typ-99meeting" element={<Typ99Meeting />} />
         <Route path="/typ-free-lesson" element={<TypFreeLesson />} />
+        <Route path="/typ-wants-call" element={<TypWantsCall />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
