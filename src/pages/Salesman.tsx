@@ -44,13 +44,13 @@ const Salesman = () => {
     setUtmParams(utms);
   }, []);
 
-  // Show footer after scrolling past section 2
+  // Show footer after scrolling past salary slips section
   useEffect(() => {
     const handleScroll = () => {
       const scrollPosition = window.scrollY;
       const windowHeight = window.innerHeight;
-      // Show footer after scrolling approximately 2 screen heights
-      setShowFooter(scrollPosition > windowHeight * 2);
+      // Show footer after scrolling approximately 3.5 screen heights (after salary slips)
+      setShowFooter(scrollPosition > windowHeight * 3.5);
     };
 
     window.addEventListener('scroll', handleScroll);
@@ -294,7 +294,7 @@ const Salesman = () => {
               {/* Image - Left Side */}
               <div className="flex justify-center">
                 <img 
-                  src="https://alexgorbachov.co.il/wp-content/uploads/2025/11/1e828b5c-5d5b-4f4c-b71c-f714c5b030f7.png" 
+                  src="https://alexgorbachov.co.il/wp-content/uploads/2025/11/1e828b5c-5d5b-4f4c-b71c-f714c5b030f7-1-min.png" 
                   alt="איור" 
                   className="w-full max-w-md h-auto rounded-3xl shadow-2xl"
                 />
@@ -376,7 +376,7 @@ const Salesman = () => {
                   והכי חשוב – עבודה בסוף הקורס.
                 </p>
                 <p className="text-lg md:text-xl text-center mt-4">
-                  כבר מהמפגש הראשון מתחילים "לצוד" אותך מוקדי מכירות מובילים בארץ.<br />
+                  כבר מהמפגש הראשון מתחילים "לצוד" אותך עסקים עם מוצרים מעולים.<br />
                   שתבינו שזה הקורס היחיד בארץ שיש לנו תלמידים שכבר אחרי המפגש השני<br />
                   הייתה להם עבודה מובטחת בסוף הקורס.
                 </p>
@@ -493,6 +493,15 @@ const Salesman = () => {
                 לשכנע ולסגור עסקאות גם אם אין לך ניסיון קודם.
               </p>
 
+<div className="bg-gray-800/50 border-2 border-white rounded-2xl p-8">
+                  <h4 className="text-2xl md:text-3xl font-bold mb-4 bg-gradient-to-r from-[#FFD700] via-[#FDB931] to-[#C5A028] bg-clip-text text-transparent">
+                    ✅ ללמוד מאלכס גורבצ׳וב עצמו:
+                  </h4>
+                  <p className="text-xl md:text-2xl">
+                    אחד מאנשי המכירות המובילים בישראל שהכשיר כבר מעל 10,000 אנשי מכירות ובעלי עסקים.
+                  </p>
+                </div>
+
               <div className="space-y-6 mb-12">
                 <div className="bg-gray-800/50 border-2 border-white rounded-2xl p-8">
                   <h4 className="text-2xl md:text-3xl font-bold mb-4 bg-gradient-to-r from-[#FFD700] via-[#FDB931] to-[#C5A028] bg-clip-text text-transparent">
@@ -503,14 +512,7 @@ const Salesman = () => {
                   </p>
                 </div>
 
-                <div className="bg-gray-800/50 border-2 border-white rounded-2xl p-8">
-                  <h4 className="text-2xl md:text-3xl font-bold mb-4 bg-gradient-to-r from-[#FFD700] via-[#FDB931] to-[#C5A028] bg-clip-text text-transparent">
-                    ✅ ללמוד מאלכס גורבצ׳וב עצמו:
-                  </h4>
-                  <p className="text-xl md:text-2xl">
-                    אחד מאנשי המכירות המובילים בישראל שהכשיר כבר מעל 10,000 אנשי מכירות ובעלי עסקים.
-                  </p>
-                </div>
+          
 
                 <div className="bg-gray-800/50 border-2 border-white rounded-2xl p-8">
                   <h4 className="text-2xl md:text-3xl font-bold mb-4 bg-gradient-to-r from-[#FFD700] via-[#FDB931] to-[#C5A028] bg-clip-text text-transparent">
@@ -652,7 +654,7 @@ const Salesman = () => {
           <ScrollReveal delay={200}>
             <div className="space-y-8 text-2xl md:text-3xl lg:text-4xl leading-relaxed text-center mb-12">
               <p>
-                כשאתה מנסה לשכנע חבר לבוא איתך לסיני,<br />
+                כשאתה מנסה לשכנע חבר לבוא איתך לחו״ל,<br />
                 כשאת מבקשת העלאה בעבודה,<br />
                 כשאתה עומד מול מראיין,<br />
                 או מנסה לשכנע מישהו לתת בך הזדמנות<br />
@@ -664,11 +666,11 @@ const Salesman = () => {
           <ScrollReveal delay={300}>
             <div className="bg-gradient-to-br from-yellow-400 via-yellow-500 to-yellow-600 border-4 border-yellow-700 rounded-3xl p-12 shadow-2xl mb-12">
               <p className="text-3xl md:text-4xl lg:text-5xl font-black text-black text-center leading-relaxed mb-6">
-                ללמוד מכירות זו לא ללמוד מקצוע,<br />
+                ללמוד מכירות זה לא רק ללמוד מקצוע,<br />
                 <span className="text-4xl md:text-5xl lg:text-6xl">זה ללמוד תקשורת אנושית ברמה הכי גבוהה שיש.</span>
               </p>
               <p className="text-2xl md:text-3xl lg:text-4xl text-black text-center leading-relaxed">
-                זה לשמוע ״לא״ 30 פעם ביום ולהתפתח אישית,<br />
+
                 זו היכולת להבין מה חשוב לצד השני,<br />
                 לדבר אליו בגובה העיניים,<br />
                 <span className="font-black">ולגרום לו לרצות לשתף פעולה.</span>
@@ -719,12 +721,11 @@ const Salesman = () => {
               </div>
               
               <h3 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                תגיד, שאלת את עצמך פעם:
+                שאלת את עצמך פעם
               </h3>
               <p className="text-4xl md:text-5xl font-black text-red-600 leading-tight">
-                למה הרבה אנשים מוכשרים לא מצליחים להגיע לאן
-                <br />
-                שהם באמת יכולים להגיע?
+                למה כל כך הרבה אנשים מוכשרים<br />
+                לא מצליחים להגיע לאן שהם באמת יכולים?
               </p>
             </div>
           </ScrollReveal>
@@ -733,145 +734,90 @@ const Salesman = () => {
           <ScrollReveal delay={200}>
             <div className="mb-8">
               <p className="text-2xl md:text-3xl text-white font-bold mb-8 leading-relaxed">
-                "אני רואה את זה כל יום.<br />
-                שני סוגים של אנשים שתקועים במקום שהם לא אמורים להיות בו:
+                אני רואה את זה כל הזמן.
               </p>
 
-              <div className="mb-8">
-                <h4 className="text-3xl md:text-4xl font-black text-red-600 mb-6">מצד אחד:</h4>
-                <ul className="space-y-4 text-xl md:text-2xl text-white mb-8">
-                  <li className="flex items-start gap-3">
-                    <span className="text-red-600 text-2xl">•</span>
-                    <span>בעלי עסקים ואנשי מכירות שיודעים שהם מעולים במה שהם עושים, אבל לא מצליחים לייצר כסף.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-red-600 text-2xl">•</span>
-                    <span>מומחים בתחומם שנאבקים להסביר את הערך שלהם ומתפשרים על מחירים נמוכים או הנחות מוגזמות.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-red-600 text-2xl">•</span>
-                    <span>אנשי מקצוע שרוצים לפרוץ קדימה אבל תקועים בעסקאות קטנות.</span>
-                  </li>
-                </ul>
-
-                <h4 className="text-3xl md:text-4xl font-black text-red-600 mb-6">ומצד שני:</h4>
-                <ul className="space-y-4 text-xl md:text-2xl text-white">
-                  <li className="flex items-start gap-3">
-                    <span className="text-red-600 text-2xl">•</span>
-                    <span>אנשים צעירים עם פוטנציאל אדיר, שפשוט לא יודעים איך להתחיל</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-red-600 text-2xl">•</span>
-                    <span>שכירים שחולמים על עצמאות אבל חוששים לעשות את הצעד</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-red-600 text-2xl">•</span>
-                    <span>אנשים שיודעים שיש בהם יותר, אבל לא בטוחים איך לממש את זה</span>
-                  </li>
-                </ul>
-              </div>
-
-              {/* Frustration Section */}
-              <div className="border-t-2 border-red-600 pt-8">
-                <p className="text-2xl md:text-3xl text-white font-bold mb-4">
-                  והתסכול? הוא תמיד אותו תסכול:
-                </p>
-                <p className="text-xl md:text-2xl text-white leading-relaxed mb-2">
-                  אתה יודע שיש בך יותר.
-                </p>
-                <p className="text-xl md:text-2xl text-white leading-relaxed mb-2">
-                  אתה רואה אחרים מצליחים.
-                </p>
-                <p className="text-xl md:text-2xl text-white leading-relaxed mb-2">
-                  אתה מרגיש שאתה יכול להגיע רחוק – אבל משהו תוקע אותך.
-                </p>
-                <p className="text-xl md:text-2xl text-red-600 font-bold leading-relaxed">
-                  ואתה לא באמת יודע מה זה…
-                </p>
-              </div>
-            </div>
-          </ScrollReveal>
-
-          {/* Why Section */}
-          <ScrollReveal delay={300}>
-            <div className="bg-black/70 rounded-3xl p-8 md:p-12 border-2 border-red-600">
-              <h3 className="text-4xl md:text-5xl font-black text-white mb-6 text-center">
-                למה זה קורה?
-              </h3>
-              <p className="text-2xl md:text-3xl text-white font-bold leading-relaxed mb-6">
-                כי אף אחד לא לימד אותנו את הדבר החשוב ביותר להצלחה:
+              <p className="text-2xl md:text-3xl text-white font-bold mb-8 leading-relaxed">
+                כי יש שני סוגים של אנשים מלאים ב״פוטנציאל״ לא ממומש.
               </p>
-              <ul className="space-y-4 text-xl md:text-2xl text-white">
-                <li className="flex items-start gap-3">
-                  <span className="text-yellow-400 text-2xl">✓</span>
-                  <span>איך לתקשר, לשכנע ולהשפיע.</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-yellow-400 text-2xl">✓</span>
-                  <span>איך להבין באמת איך אנשים חושבים ומחליטים.</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-yellow-400 text-2xl">✓</span>
-                  <span>איך לקחת את הכישרון שלנו ולהפוך אותו להצלחה אמיתית.</span>
-                </li>
-              </ul>
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
 
-      {/* Section - The Painful Truth & Vision */}
-      <section className="py-32 px-4 bg-black" dir="rtl">
-        <div className="container mx-auto max-w-5xl">
-          
-          {/* Centered Top Section */}
-          <ScrollReveal delay={100}>
-            <div className="mb-12 text-center max-w-3xl mx-auto">
-              <h3 className="text-3xl md:text-4xl font-bold text-red-600 mb-6">
-                והאמת הכואבת?
-              </h3>
-              <div className="space-y-4 text-xl md:text-2xl text-white leading-relaxed">
-                <p>זה לא משנה כמה אתה מוכשר.</p>
-                <p>זה לא משנה כמה ידע יש לך.</p>
-                <p>אם אתה לא יודע איך לתקשר את הערך שלך – אתה תישאר תקוע במקום.</p>
-                <p className="text-red-600 font-bold">אבל יש דרך אחרת…</p>
+              <div className="space-y-6 text-xl md:text-2xl text-white leading-relaxed mb-8">
+                <p>
+                  או שהם חבר׳ה חכמים, עם רצון ויכולת,<br />
+                  אבל בלי כיוון ברור.<br />
+                  אז בגלל ש״צריך״ הם עובדים בעבודות זמניות רק כדי להכניס קצת כסף
+                </p>
+
+                <p>
+                  או שהם כן כבר התחילו משהו,<br />
+                  אולי למדו, אולי ניסו עסק קטן,<br />
+                  אבל לא באמת מצליחים לגרום לזה להמריא.
+                </p>
+              </div>
+
+              <div className="border-t-2 border-red-600 pt-8 mt-8">
+                <p className="text-2xl md:text-3xl text-white font-bold mb-6">
+                  והתסכול? הוא תמיד אותו תסכול.
+                </p>
+                <div className="space-y-3 text-xl md:text-2xl text-white leading-relaxed">
+                  <p>אתה יודע שיש בך יותר.</p>
+                  <p>אתה רואה אחרים מצליחים,</p>
+                  <p>ואתה מרגיש שאתה יכול להגיע לשם</p>
+                  <p>אבל משהו עוצר אותך.</p>
+                </div>
+              </div>
+
+              <div className="mt-8 space-y-6 text-xl md:text-2xl text-white leading-relaxed">
+                <p className="text-2xl md:text-3xl font-bold text-red-600">
+                  אז למה זה קורה?
+                </p>
+                <p>
+                  כי אף אחד לא מלמד אותנו את הדבר שהכי קובע בחיים<br />
+                  איך לתקשר, לשכנע ולהשפיע.
+                </p>
+
+                <p>
+                  כי בכנות, בעולם האמיתי זה כל הסיפור.<br />
+                  ואתה יודע את זה כי אם הגעת עד לפה בדף<br />
+                  כנראה שמשהו פה קרץ לך.
+                </p>
+
+                <p>
+                  היכולת לדבר עם אנשים,<br />
+                  לגרום להם להקשיב לך, להשפיע ולשכנע<br />
+                  זה אשכרה הסקיל היחיד בעולם העסקים<br />
+                  שהוא רלוונטי לא משנה מה אתה עושה.
+                </p>
+
+                <p>
+                  תחשוב איך החיים שלך נראים כשאתה שולט בזה.<br />
+                  כשאתה יודע ״להכניס את עצמך בדלת״,<br />
+                  כשכל שיחה בבר או מסעדה יכולה להפוך לעסקה<br />
+                  וכשיש לך את הביטחון שלא משנה לאן השיחה תלך - אתה תדע מה להגיד.
+                </p>
+
+                <p>
+                  כשאתה מבין איך אנשים חושבים ומחליטים,<br />
+                  אתה הופך לבן אדם שמוביל.
+                </p>
+
+                <p className="text-2xl md:text-3xl font-bold">
+                  זה לא רק לדעת למכור<br />
+                  זה לדעת לבנות לעצמך את החיים שאתה רוצה.
+                </p>
+
+                <p className="text-2xl md:text-3xl font-bold text-red-600">
+                  וזה בדיוק מה שאני הולך ללמד אותך.<br />
+                  בקורס הזה אתה לומד לתקשר, להשפיע<br />
+                  ולבנות לעצמך ביטחון וכלים שילכו איתך לכל מקום.
+                </p>
+
+                <p className="text-xl italic">
+                  (שוב, במידה ואתה כבר יודע שאתה הולך להיות יזם.)
+                </p>
               </div>
             </div>
           </ScrollReveal>
-
-          <ScrollReveal delay={150}>
-            <div className="mb-12 text-center max-w-3xl mx-auto">
-              <p className="text-2xl md:text-3xl font-bold text-white mb-8 leading-relaxed">
-                תאר לעצמך איך החיים שלך יראו כשאתה באמת תשלוט בתקשורת ובהשפעה ושכנוע...
-              </p>
-              
-              <div className="space-y-4 text-xl md:text-2xl text-white leading-relaxed mb-8">
-                <p>אתה מתעורר בבוקר עם ביטחון מוחלט ביכולות שלך</p>
-                <p>כל שיחה היא הזדמנות – כי אתה יודע בדיוק איך להעביר את המסר שלך</p>
-                <p>אתה רואה הזדמנויות עסקיות בכל מקום – ויודע איך לייצר מהם אשכרה כסף בכיס!</p>
-              </div>
-            </div>
-          </ScrollReveal>
-
-          {/* Centered Bottom Section */}
-          <ScrollReveal delay={300}>
-            <div className="mb-12 text-center max-w-3xl mx-auto">
-              <div className="space-y-4 text-xl md:text-2xl text-white leading-relaxed mb-6">
-                <p>כי כשאתה באמת מבין איך אנשים חושבים ומחליטים…</p>
-                <p>כשאתה יודע איך לגעת ברגש הנכון ולהוביל לפעולה…</p>
-                <p>כשיש לך שיטה מדויקת שעובדת בכל מצב…</p>
-              </div>
-              <p className="text-3xl md:text-4xl font-black text-red-600 mb-8">
-                המשחק משתנה לגמרי.
-              </p>
-              <div className="space-y-4 text-xl md:text-2xl text-white leading-relaxed">
-                <p>זה לא רק מכירות – זה לקחת שליטה ואחריות על החיים שלך.</p>
-                <p>זה על להפסיק לחכות שמישהו ייתן לך הזדמנות.</p>
-                <p>וזה להפוך את החלומות שלך למציאות – בדרך שלך.</p>
-              </div>
-            </div>
-          </ScrollReveal>
-
         </div>
       </section>
 
@@ -928,7 +874,7 @@ const Salesman = () => {
             <div className="bg-gradient-to-br from-red-900/50 to-red-950/50 border-4 border-red-600 rounded-3xl p-12 shadow-2xl">
               <p className="text-2xl md:text-4xl lg:text-5xl font-bold text-center leading-relaxed mb-6">
                 כי כבר מהמפגש הראשון<br />
-                <span className="font-black bg-gradient-to-r from-[#FFD700] via-[#FDB931] to-[#C5A028] bg-clip-text text-transparent">מוקדי מכירות מובילים בארץ מתחילים לעקוב אחריך.</span>
+                <span className="font-black bg-gradient-to-r from-[#FFD700] via-[#FDB931] to-[#C5A028] bg-clip-text text-transparent">בעלי חברות מובילים בארץ מתחילים לעקוב אחריך.</span>
               </p>
               <p className="text-2xl md:text-3xl lg:text-4xl text-red-400 text-center font-bold">
                 יש תלמידים שכבר לפני המפגש השני<br />
