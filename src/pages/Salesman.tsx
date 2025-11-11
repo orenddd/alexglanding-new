@@ -6,6 +6,193 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 
+// Custom button styles
+const buttonStyles = `
+  .custom-button {
+    line-height: 1.3;
+    text-decoration: none;
+    display: inline-flex;
+    border: none;
+    cursor: pointer;
+    align-items: center;
+    gap: 0.75rem;
+    background: linear-gradient(135deg, #D4AF37 0%, #C5A028 50%, #B8941F 100%);
+    color: #fff;
+    border-radius: 10rem;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    padding-left: 20px;
+    white-space: normal;
+    overflow: visible;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 16px rgba(212, 175, 55, 0.4), 
+                0 4px 8px rgba(0, 0, 0, 0.3),
+                inset 0 2px 0 rgba(255, 255, 255, 0.4),
+                inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+    transform: translateY(0);
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .custom-button:hover {
+    background: linear-gradient(135deg, #DC143C 0%, #B22222 50%, #8B0000 100%);
+    box-shadow: 0 12px 24px rgba(220, 20, 60, 0.5),
+                0 6px 12px rgba(0, 0, 0, 0.4),
+                inset 0 2px 0 rgba(255, 255, 255, 0.3),
+                inset 0 -2px 0 rgba(0, 0, 0, 0.3);
+    transform: translateY(-2px);
+  }
+
+  .custom-button:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3),
+                inset 0 3px 8px rgba(0, 0, 0, 0.3);
+  }
+
+  .custom-button__icon-wrapper {
+    flex-shrink: 0;
+    width: 25px;
+    height: 25px;
+    position: relative;
+    color: #D4AF37;
+    background-color: #fff;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+
+  .custom-button:hover .custom-button__icon-wrapper {
+    color: #DC143C;
+    background-color: #fff;
+  }
+
+  .custom-button__icon-svg--copy {
+    position: absolute;
+    transform: translate(150%, 150%);
+  }
+
+  .custom-button:hover .custom-button__icon-svg:first-child {
+    transition: transform 0.3s ease-in-out;
+    transform: translate(-150%, -150%);
+  }
+
+  .custom-button:hover .custom-button__icon-svg--copy {
+    transition: transform 0.3s ease-in-out 0.1s;
+    transform: translate(0);
+  }
+
+  /* Mobile styles */
+  @media (max-width: 768px) {
+    .custom-button {
+      font-size: 1.1rem;
+      padding: 0.8rem 1rem;
+      padding-left: 12px;
+      gap: 0.6rem;
+      width: 100%;
+      max-width: 100%;
+      text-align: center;
+      justify-content: center;
+      white-space: normal;
+      line-height: 1.4;
+      min-height: auto;
+    }
+
+    .custom-button span {
+      white-space: normal;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      line-height: 1.4;
+    }
+
+    .custom-button__icon-wrapper {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+    
+    /* Reduce section padding on mobile */
+    section {
+      padding-top: 3rem !important;
+      padding-bottom: 3rem !important;
+    }
+    
+    /* Reduce container padding on mobile */
+    .container {
+      padding-left: 1rem !important;
+      padding-right: 1rem !important;
+    }
+    
+    /* Reduce card padding and borders on mobile */
+    .rounded-3xl, .rounded-2xl {
+      padding: 1rem !important;
+      border-width: 2px !important;
+    }
+    
+    /* Reduce spacing between elements */
+    .space-y-12 > * + * {
+      margin-top: 2rem !important;
+    }
+    
+    .space-y-10 > * + * {
+      margin-top: 1.5rem !important;
+    }
+    
+    .space-y-8 > * + * {
+      margin-top: 1.5rem !important;
+    }
+    
+    .space-y-6 > * + * {
+      margin-top: 1rem !important;
+    }
+    
+    /* Simplify nested card styles */
+    .bg-gradient-to-br {
+      padding: 1.5rem !important;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .custom-button {
+      font-size: 1rem;
+      padding: 0.7rem 0.8rem;
+      padding-left: 10px;
+      gap: 0.5rem;
+    }
+
+    .custom-button__icon-wrapper {
+      width: 20px;
+      height: 20px;
+    }
+    
+    /* Even tighter spacing on very small screens */
+    section {
+      padding-top: 2rem !important;
+      padding-bottom: 2rem !important;
+    }
+    
+    .rounded-3xl, .rounded-2xl {
+      padding: 0.75rem !important;
+      border-width: 1px !important;
+      border-radius: 1rem !important;
+    }
+    
+    .p-8, .p-10, .p-12, .p-16 {
+      padding: 1rem !important;
+    }
+    
+    .mb-16, .mb-12 {
+      margin-bottom: 1.5rem !important;
+    }
+    
+    .mb-8 {
+      margin-bottom: 1rem !important;
+    }
+  }
+`;
+
 interface FormData {
   name: string;
   email: string;
@@ -119,7 +306,9 @@ const Salesman = () => {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white pb-24">
+    <>
+      <style>{buttonStyles}</style>
+      <div className="min-h-screen bg-black text-white pb-24">
       {/* Sticky Footer CTA */}
       {showFooter && (
         <div className="fixed bottom-0 left-0 right-0 bg-black/95 backdrop-blur-sm border-t-2 border-[#D4AF37] py-4 px-4 z-50 shadow-2xl">
@@ -129,9 +318,17 @@ const Salesman = () => {
             </p>
             <button
               onClick={handleCTAClick}
-              className="bg-transparent border-4 border-[#D4AF37] hover:bg-[#D4AF37]/10 text-[#D4AF37] px-8 py-4 rounded-xl text-xl font-black transition-all duration-300 shadow-xl transform hover:scale-105 whitespace-nowrap"
+              className="custom-button text-xl font-black shadow-xl"
             >
-              השאר פרטים עכשיו →
+              <span>השאר פרטים עכשיו</span>
+              <div className="custom-button__icon-wrapper">
+                <svg className="custom-button__icon-svg" xmlns="http://www.w3.org/2000/svg" width="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 17l-5-5m0 0l5-5m-5 5h12" />
+                </svg>
+                <svg className="custom-button__icon-svg custom-button__icon-svg--copy" xmlns="http://www.w3.org/2000/svg" width="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 17l-5-5m0 0l5-5m-5 5h12" />
+                </svg>
+              </div>
             </button>
           </div>
         </div>
@@ -250,12 +447,21 @@ const Salesman = () => {
                 </p>
               </div>
               
-              <div className="mt-12">
+<div className="mt-12 flex justify-center">
                 <button
                   onClick={handleCTAClick}
-                  className="bg-transparent border-4 border-[#D4AF37] hover:bg-[#D4AF37]/10 text-[#D4AF37] px-12 py-8 rounded-2xl text-2xl md:text-3xl font-black transition-all duration-300 shadow-2xl transform hover:scale-105"
+                  className="custom-button text-2xl md:text-3xl font-black shadow-2xl"
+                  style={{ padding: '2rem 3rem', paddingLeft: '20px' }}
                 >
-                  אלכס, אני רוצה ללמוד למכור את עצמי לעולם
+                  <span>אלכס, אני רוצה ללמוד למכור את עצמי לעולם</span>
+                  <div className="custom-button__icon-wrapper" style={{ width: '35px', height: '35px' }}>
+                    <svg className="custom-button__icon-svg" xmlns="http://www.w3.org/2000/svg" width="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 17l-5-5m0 0l5-5m-5 5h12" />
+                    </svg>
+                    <svg className="custom-button__icon-svg custom-button__icon-svg--copy" xmlns="http://www.w3.org/2000/svg" width="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 17l-5-5m0 0l5-5m-5 5h12" />
+                    </svg>
+                  </div>
                 </button>
               </div>
             </div>
@@ -543,9 +749,18 @@ const Salesman = () => {
                 
                 <button
                   onClick={handleCTAClick}
-                  className="bg-transparent border-4 border-[#D4AF37] hover:bg-[#D4AF37]/10 text-[#D4AF37] px-12 py-8 rounded-2xl text-2xl md:text-3xl font-black transition-all duration-300 shadow-2xl transform hover:scale-105 animate-pulse"
+                  className="custom-button text-2xl md:text-3xl font-black shadow-2xl animate-pulse"
+                  style={{ padding: '2rem 3rem', paddingLeft: '20px' }}
                 >
-                  כאן לוחצים כדי להשאיר פרטים ←
+                  <span>כאן לוחצים כדי להשאיר פרטים</span>
+                  <div className="custom-button__icon-wrapper" style={{ width: '35px', height: '35px' }}>
+                    <svg className="custom-button__icon-svg" xmlns="http://www.w3.org/2000/svg" width="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 17l-5-5m0 0l5-5m-5 5h12" />
+                    </svg>
+                    <svg className="custom-button__icon-svg custom-button__icon-svg--copy" xmlns="http://www.w3.org/2000/svg" width="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 17l-5-5m0 0l5-5m-5 5h12" />
+                    </svg>
+                  </div>
                 </button>
               </div>
             </div>
@@ -632,9 +847,18 @@ const Salesman = () => {
               
               <button
                 onClick={handleCTAClick}
-                className="bg-transparent border-4 border-[#D4AF37] hover:bg-[#D4AF37]/10 text-[#D4AF37] px-12 py-8 rounded-2xl text-2xl md:text-3xl font-black transition-all duration-300 shadow-2xl transform hover:scale-105"
+                className="custom-button text-2xl md:text-3xl font-black shadow-2xl"
+                style={{ padding: '2rem 3rem', paddingLeft: '20px' }}
               >
-                לחץ כאן והשאר פרטים עכשיו ←
+                <span>לחץ כאן והשאר פרטים עכשיו</span>
+                <div className="custom-button__icon-wrapper" style={{ width: '35px', height: '35px' }}>
+                  <svg className="custom-button__icon-svg" xmlns="http://www.w3.org/2000/svg" width="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 17l-5-5m0 0l5-5m-5 5h12" />
+                  </svg>
+                  <svg className="custom-button__icon-svg custom-button__icon-svg--copy" xmlns="http://www.w3.org/2000/svg" width="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 17l-5-5m0 0l5-5m-5 5h12" />
+                  </svg>
+                </div>
               </button>
             </div>
           </ScrollReveal>
@@ -689,9 +913,18 @@ const Salesman = () => {
               
               <button
                 onClick={handleCTAClick}
-                className="bg-transparent border-4 border-[#D4AF37] hover:bg-[#D4AF37]/10 text-[#D4AF37] px-12 py-8 rounded-2xl text-2xl md:text-3xl font-black transition-all duration-300 shadow-2xl transform hover:scale-105"
+                className="custom-button text-2xl md:text-3xl font-black shadow-2xl"
+                style={{ padding: '2rem 3rem', paddingLeft: '20px' }}
               >
-                השאר פרטים עכשיו ←
+                <span>השאר פרטים עכשיו</span>
+                <div className="custom-button__icon-wrapper" style={{ width: '35px', height: '35px' }}>
+                  <svg className="custom-button__icon-svg" xmlns="http://www.w3.org/2000/svg" width="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 17l-5-5m0 0l5-5m-5 5h12" />
+                  </svg>
+                  <svg className="custom-button__icon-svg custom-button__icon-svg--copy" xmlns="http://www.w3.org/2000/svg" width="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 17l-5-5m0 0l5-5m-5 5h12" />
+                  </svg>
+                </div>
               </button>
             </div>
           </ScrollReveal>
@@ -986,15 +1219,25 @@ const Salesman = () => {
               
               <button
                 onClick={handleCTAClick}
-                className="bg-transparent border-4 border-[#D4AF37] hover:bg-[#D4AF37]/10 text-[#D4AF37] px-12 py-8 rounded-2xl text-2xl md:text-3xl font-black transition-all duration-300 shadow-2xl transform hover:scale-105"
+                className="custom-button text-2xl md:text-3xl font-black shadow-2xl"
+                style={{ padding: '2rem 3rem', paddingLeft: '20px' }}
               >
-                לחץ כאן ←
+                <span>לחץ כאן</span>
+                <div className="custom-button__icon-wrapper" style={{ width: '35px', height: '35px' }}>
+                  <svg className="custom-button__icon-svg" xmlns="http://www.w3.org/2000/svg" width="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 17l-5-5m0 0l5-5m-5 5h12" />
+                  </svg>
+                  <svg className="custom-button__icon-svg custom-button__icon-svg--copy" xmlns="http://www.w3.org/2000/svg" width="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 17l-5-5m0 0l5-5m-5 5h12" />
+                  </svg>
+                </div>
               </button>
             </div>
           </ScrollReveal>
         </div>
       </section>
-    </div>
+      </div>
+    </>
   );
 };
 
