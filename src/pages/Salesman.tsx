@@ -601,6 +601,74 @@ const Salesman = () => {
               <img src="https://alexgorbachov.co.il/wp-content/uploads/2024/01/18790-1.webp" alt="תלוש משכורת" className="w-full h-auto rounded-xl shadow-xl border-2 border-[#D4AF37]" />
             </div>
           </ScrollReveal>
+
+          {/* First 3 Video Testimonials */}
+          <ScrollReveal delay={550}>
+            <div className="mt-16">
+              <h3 className="text-3xl md:text-5xl font-black text-center mb-12 bg-gradient-to-r from-[#FFD700] via-[#FDB931] to-[#C5A028] bg-clip-text text-transparent">
+                סיפורי הצלחה של תלמידים
+              </h3>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+                {/* דין */}
+                <div className="flex flex-col items-center">
+                  <div className="relative bg-gradient-to-b from-gray-800 to-black rounded-[3rem] p-3 shadow-2xl border-4 border-gray-700" style={{ width: '280px' }}>
+                    <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-32 h-6 bg-black rounded-b-2xl z-10"></div>
+                    <div className="relative bg-black rounded-[2.5rem] overflow-hidden" style={{ aspectRatio: '9/16' }}>
+                      <iframe
+                        src="https://player.vimeo.com/video/1043421478?title=0&byline=0&portrait=0"
+                        style={{ width: '100%', height: '100%' }}
+                        frameBorder="0"
+                        allow="autoplay; fullscreen; picture-in-picture"
+                        allowFullScreen
+                      ></iframe>
+                    </div>
+                  </div>
+                  <p className="mt-4 text-xl md:text-2xl font-bold text-center">
+                    סיפור ההצלחה של <span className="text-[#D4AF37]">דין</span>
+                  </p>
+                </div>
+
+                {/* דוד */}
+                <div className="flex flex-col items-center">
+                  <div className="relative bg-gradient-to-b from-gray-800 to-black rounded-[3rem] p-3 shadow-2xl border-4 border-gray-700" style={{ width: '280px' }}>
+                    <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-32 h-6 bg-black rounded-b-2xl z-10"></div>
+                    <div className="relative bg-black rounded-[2.5rem] overflow-hidden" style={{ aspectRatio: '9/16' }}>
+                      <iframe
+                        src="https://player.vimeo.com/video/1043421460?title=0&byline=0&portrait=0"
+                        style={{ width: '100%', height: '100%' }}
+                        frameBorder="0"
+                        allow="autoplay; fullscreen; picture-in-picture"
+                        allowFullScreen
+                      ></iframe>
+                    </div>
+                  </div>
+                  <p className="mt-4 text-xl md:text-2xl font-bold text-center">
+                    סיפור ההצלחה של <span className="text-[#D4AF37]">דוד</span>
+                  </p>
+                </div>
+
+                {/* אלון */}
+                <div className="flex flex-col items-center">
+                  <div className="relative bg-gradient-to-b from-gray-800 to-black rounded-[3rem] p-3 shadow-2xl border-4 border-gray-700" style={{ width: '280px' }}>
+                    <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-32 h-6 bg-black rounded-b-2xl z-10"></div>
+                    <div className="relative bg-black rounded-[2.5rem] overflow-hidden" style={{ aspectRatio: '9/16' }}>
+                      <iframe
+                        src="https://player.vimeo.com/video/1043421439?title=0&byline=0&portrait=0"
+                        style={{ width: '100%', height: '100%' }}
+                        frameBorder="0"
+                        allow="autoplay; fullscreen; picture-in-picture"
+                        allowFullScreen
+                      ></iframe>
+                    </div>
+                  </div>
+                  <p className="mt-4 text-xl md:text-2xl font-bold text-center">
+                    סיפור ההצלחה של <span className="text-[#D4AF37]">אלון</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -695,11 +763,12 @@ const Salesman = () => {
               </h3>
               
               <p className="text-xl md:text-2xl font-bold mb-12 text-center">
-                5 מפגשים פרונטליים בהם תלמד שלב־אחרי־שלב איך למכור,<br />
+                4 מפגשים פרונטליים בהם תלמד שלב־אחרי־שלב איך למכור,<br />
                 לשכנע ולסגור עסקאות גם אם אין לך ניסיון קודם.
               </p>
 
-<div className="bg-gray-800/50 border-2 border-white rounded-2xl p-8">
+<div className="space-y-6 mb-12">
+                <div className="bg-gray-800/50 border-2 border-white rounded-2xl p-8">
                   <h4 className="text-2xl md:text-3xl font-bold mb-4 bg-gradient-to-r from-[#FFD700] via-[#FDB931] to-[#C5A028] bg-clip-text text-transparent">
                     ✅ ללמוד מאלכס גורבצ׳וב עצמו:
                   </h4>
@@ -707,6 +776,16 @@ const Salesman = () => {
                     אחד מאנשי המכירות המובילים בישראל שהכשיר כבר מעל 10,000 אנשי מכירות ובעלי עסקים.
                   </p>
                 </div>
+
+                <div className="bg-gray-800/50 border-2 border-white rounded-2xl p-8">
+                  <h4 className="text-2xl md:text-3xl font-bold mb-4 bg-gradient-to-r from-[#FFD700] via-[#FDB931] to-[#C5A028] bg-clip-text text-transparent">
+                    ✅ אימונים אישיים עם מאמן מכירות:
+                  </h4>
+                  <p className="text-xl md:text-2xl">
+                    סימולציות, תרגול חי, ופידבק אישי על כל שלב בתהליך המכירה.
+                  </p>
+                </div>
+              </div>
 
               <div className="space-y-6 mb-12">
                 <div className="bg-gray-800/50 border-2 border-white rounded-2xl p-8">
@@ -766,6 +845,74 @@ const Salesman = () => {
             </div>
           </ScrollReveal>
 
+          {/* Second 3 Video Testimonials */}
+          <ScrollReveal delay={250}>
+            <div className="mt-16">
+              <h3 className="text-3xl md:text-5xl font-black text-center mb-12 bg-gradient-to-r from-[#FFD700] via-[#FDB931] to-[#C5A028] bg-clip-text text-transparent">
+                עוד סיפורי הצלחה
+              </h3>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+                {/* יאיר */}
+                <div className="flex flex-col items-center">
+                  <div className="relative bg-gradient-to-b from-gray-800 to-black rounded-[3rem] p-3 shadow-2xl border-4 border-gray-700" style={{ width: '280px' }}>
+                    <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-32 h-6 bg-black rounded-b-2xl z-10"></div>
+                    <div className="relative bg-black rounded-[2.5rem] overflow-hidden" style={{ aspectRatio: '9/16' }}>
+                      <iframe
+                        src="https://player.vimeo.com/video/1043421485?title=0&byline=0&portrait=0"
+                        style={{ width: '100%', height: '100%' }}
+                        frameBorder="0"
+                        allow="autoplay; fullscreen; picture-in-picture"
+                        allowFullScreen
+                      ></iframe>
+                    </div>
+                  </div>
+                  <p className="mt-4 text-xl md:text-2xl font-bold text-center">
+                    סיפור ההצלחה של <span className="text-[#D4AF37]">יאיר</span>
+                  </p>
+                </div>
+
+                {/* יוחאי */}
+                <div className="flex flex-col items-center">
+                  <div className="relative bg-gradient-to-b from-gray-800 to-black rounded-[3rem] p-3 shadow-2xl border-4 border-gray-700" style={{ width: '280px' }}>
+                    <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-32 h-6 bg-black rounded-b-2xl z-10"></div>
+                    <div className="relative bg-black rounded-[2.5rem] overflow-hidden" style={{ aspectRatio: '9/16' }}>
+                      <iframe
+                        src="https://player.vimeo.com/video/1043421500?title=0&byline=0&portrait=0"
+                        style={{ width: '100%', height: '100%' }}
+                        frameBorder="0"
+                        allow="autoplay; fullscreen; picture-in-picture"
+                        allowFullScreen
+                      ></iframe>
+                    </div>
+                  </div>
+                  <p className="mt-4 text-xl md:text-2xl font-bold text-center">
+                    סיפור ההצלחה של <span className="text-[#D4AF37]">יוחאי</span>
+                  </p>
+                </div>
+
+                {/* יותם */}
+                <div className="flex flex-col items-center">
+                  <div className="relative bg-gradient-to-b from-gray-800 to-black rounded-[3rem] p-3 shadow-2xl border-4 border-gray-700" style={{ width: '280px' }}>
+                    <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-32 h-6 bg-black rounded-b-2xl z-10"></div>
+                    <div className="relative bg-black rounded-[2.5rem] overflow-hidden" style={{ aspectRatio: '9/16' }}>
+                      <iframe
+                        src="https://player.vimeo.com/video/1043421511?title=0&byline=0&portrait=0"
+                        style={{ width: '100%', height: '100%' }}
+                        frameBorder="0"
+                        allow="autoplay; fullscreen; picture-in-picture"
+                        allowFullScreen
+                      ></iframe>
+                    </div>
+                  </div>
+                  <p className="mt-4 text-xl md:text-2xl font-bold text-center">
+                    סיפור ההצלחה של <span className="text-[#D4AF37]">יותם</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </ScrollReveal>
+
           {/* Student Messages */}
           <ScrollReveal delay={500}>
             <div className="bg-gradient-to-br from-gray-800 via-gray-900 to-black border-4 border-[#D4AF37] rounded-3xl p-8 md:p-12 mt-12 shadow-2xl">
@@ -792,6 +939,240 @@ const Salesman = () => {
                   className="max-w-full h-auto rounded-2xl shadow-2xl"
                 />
               </div>
+            </div>
+          </ScrollReveal>
+
+          {/* Third 6 Video Testimonials - Final Group */}
+          <ScrollReveal delay={600}>
+            <div className="mt-16">
+              <div className="text-center mb-12">
+                <h3 className="text-3xl md:text-5xl font-black bg-gradient-to-r from-[#FFD700] via-[#FDB931] to-[#C5A028] bg-clip-text text-transparent mb-4">
+                  עוד סיפורי הצלחה
+                </h3>
+                <p className="text-lg md:text-xl font-bold text-white">
+                  יש מלא מה נעשה...
+                </p>
+              </div>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+                {/* הדר */}
+                <div className="flex flex-col items-center">
+                  <div className="relative bg-gradient-to-b from-gray-800 to-black rounded-[3rem] p-3 shadow-2xl border-4 border-gray-700" style={{ width: '280px' }}>
+                    <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-32 h-6 bg-black rounded-b-2xl z-10"></div>
+                    <div className="relative bg-black rounded-[2.5rem] overflow-hidden" style={{ aspectRatio: '9/16' }}>
+                      <iframe
+                        src="https://player.vimeo.com/video/1043424302?title=0&byline=0&portrait=0"
+                        style={{ width: '100%', height: '100%' }}
+                        frameBorder="0"
+                        allow="autoplay; fullscreen; picture-in-picture"
+                        allowFullScreen
+                      ></iframe>
+                    </div>
+                  </div>
+                  <p className="mt-4 text-xl md:text-2xl font-bold text-center">
+                    סיפור ההצלחה של <span className="text-[#D4AF37]">הדר</span>
+                  </p>
+                </div>
+
+                {/* תום */}
+                <div className="flex flex-col items-center">
+                  <div className="relative bg-gradient-to-b from-gray-800 to-black rounded-[3rem] p-3 shadow-2xl border-4 border-gray-700" style={{ width: '280px' }}>
+                    <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-32 h-6 bg-black rounded-b-2xl z-10"></div>
+                    <div className="relative bg-black rounded-[2.5rem] overflow-hidden" style={{ aspectRatio: '9/16' }}>
+                      <iframe
+                        src="https://player.vimeo.com/video/1043421534?title=0&byline=0&portrait=0"
+                        style={{ width: '100%', height: '100%' }}
+                        frameBorder="0"
+                        allow="autoplay; fullscreen; picture-in-picture"
+                        allowFullScreen
+                      ></iframe>
+                    </div>
+                  </div>
+                  <p className="mt-4 text-xl md:text-2xl font-bold text-center">
+                    סיפור ההצלחה של <span className="text-[#D4AF37]">תום</span>
+                  </p>
+                </div>
+
+                {/* לירן */}
+                <div className="flex flex-col items-center">
+                  <div className="relative bg-gradient-to-b from-gray-800 to-black rounded-[3rem] p-3 shadow-2xl border-4 border-gray-700" style={{ width: '280px' }}>
+                    <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-32 h-6 bg-black rounded-b-2xl z-10"></div>
+                    <div className="relative bg-black rounded-[2.5rem] overflow-hidden" style={{ aspectRatio: '9/16' }}>
+                      <iframe
+                        src="https://player.vimeo.com/video/1043421524?title=0&byline=0&portrait=0"
+                        style={{ width: '100%', height: '100%' }}
+                        frameBorder="0"
+                        allow="autoplay; fullscreen; picture-in-picture"
+                        allowFullScreen
+                      ></iframe>
+                    </div>
+                  </div>
+                  <p className="mt-4 text-xl md:text-2xl font-bold text-center">
+                    סיפור ההצלחה של <span className="text-[#D4AF37]">לירן</span>
+                  </p>
+                </div>
+
+                {/* דוד (שני) */}
+                <div className="flex flex-col items-center">
+                  <div className="relative bg-gradient-to-b from-gray-800 to-black rounded-[3rem] p-3 shadow-2xl border-4 border-gray-700" style={{ width: '280px' }}>
+                    <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-32 h-6 bg-black rounded-b-2xl z-10"></div>
+                    <div className="relative bg-black rounded-[2.5rem] overflow-hidden" style={{ aspectRatio: '9/16' }}>
+                      <iframe
+                        src="https://player.vimeo.com/video/1043424327?title=0&byline=0&portrait=0"
+                        style={{ width: '100%', height: '100%' }}
+                        frameBorder="0"
+                        allow="autoplay; fullscreen; picture-in-picture"
+                        allowFullScreen
+                      ></iframe>
+                    </div>
+                  </div>
+                  <p className="mt-4 text-xl md:text-2xl font-bold text-center">
+                    סיפור ההצלחה של <span className="text-[#D4AF37]">דוד</span>
+                  </p>
+                </div>
+
+                {/* אדם */}
+                <div className="flex flex-col items-center">
+                  <div className="relative bg-gradient-to-b from-gray-800 to-black rounded-[3rem] p-3 shadow-2xl border-4 border-gray-700" style={{ width: '280px' }}>
+                    <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-32 h-6 bg-black rounded-b-2xl z-10"></div>
+                    <div className="relative bg-black rounded-[2.5rem] overflow-hidden" style={{ aspectRatio: '9/16' }}>
+                      <iframe
+                        src="https://player.vimeo.com/video/1043424340?title=0&byline=0&portrait=0"
+                        style={{ width: '100%', height: '100%' }}
+                        frameBorder="0"
+                        allow="autoplay; fullscreen; picture-in-picture"
+                        allowFullScreen
+                      ></iframe>
+                    </div>
+                  </div>
+                  <p className="mt-4 text-xl md:text-2xl font-bold text-center">
+                    סיפור ההצלחה של <span className="text-[#D4AF37]">אדם</span>
+                  </p>
+                </div>
+
+                {/* יונתן */}
+                <div className="flex flex-col items-center">
+                  <div className="relative bg-gradient-to-b from-gray-800 to-black rounded-[3rem] p-3 shadow-2xl border-4 border-gray-700" style={{ width: '280px' }}>
+                    <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-32 h-6 bg-black rounded-b-2xl z-10"></div>
+                    <div className="relative bg-black rounded-[2.5rem] overflow-hidden" style={{ aspectRatio: '9/16' }}>
+                      <iframe
+                        src="https://player.vimeo.com/video/1043424350?title=0&byline=0&portrait=0"
+                        style={{ width: '100%', height: '100%' }}
+                        frameBorder="0"
+                        allow="autoplay; fullscreen; picture-in-picture"
+                        allowFullScreen
+                      ></iframe>
+                    </div>
+                  </div>
+                  <p className="mt-4 text-xl md:text-2xl font-bold text-center">
+                    סיפור ההצלחה של <span className="text-[#D4AF37]">יונתן</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* Important Notice Letter Section */}
+      <section className="py-32 px-4 bg-gradient-to-b from-black to-gray-900" dir="rtl">
+        <div className="container mx-auto max-w-4xl">
+          <ScrollReveal delay={100}>
+            <div className="bg-gradient-to-br from-yellow-50 to-yellow-100 border-4 border-yellow-600 rounded-3xl p-8 md:p-12 shadow-2xl">
+              <h3 className="text-3xl md:text-4xl font-black text-center mb-8 text-red-600">
+                שימו לב!
+              </h3>
+              
+              <div className="space-y-6 text-lg md:text-xl leading-relaxed text-black">
+                <p className="font-bold">
+                  תכנית ההכשרה מיועדת לאנשים רציניים שהולכים לפתח קריירה מדהימה במכירות בשכר גבוה ובחברות מובילות
+                </p>
+                
+                <p>
+                  אם חיפשתם עבודה מהבית, הכנסה אינטרנטית "פאסיבית" (אין דבר כזה!) או משרה חלקית, תעצרו כאן, התכנית הזאת לא בשבילכם.
+                </p>
+                
+                <p className="font-bold text-xl md:text-2xl">
+                  אנחנו לא מוכרים חלומות! אלא קריירה חלומית במכירות.
+                </p>
+                
+                <p>
+                  התכנית מיועדת לבני 21 ומעלה, משוחררים מהצבא, עם שליטה מושלמת בשפה העברית ומוטיבציה מטורפת לטרוף את העולם!
+                </p>
+                
+                <p className="font-black text-2xl md:text-3xl text-center text-red-600 mt-8">
+                  חושבים שזה אתם?<br />
+                  תסתכלו כאן למטה ותבינו לאן אנחנו יכולים לקחת אתכם!
+                </p>
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* 4 Benefits Cards Section */}
+      <section className="py-32 px-4 bg-gradient-to-b from-gray-900 to-black" dir="rtl">
+        <div className="container mx-auto max-w-6xl">
+          <ScrollReveal delay={100}>
+            <h3 className="text-3xl md:text-5xl font-black text-center mb-12 bg-gradient-to-r from-[#FFD700] via-[#FDB931] to-[#C5A028] bg-clip-text text-transparent">
+              מה כלול בתכנית?
+            </h3>
+          </ScrollReveal>
+
+          <ScrollReveal delay={200}>
+            <div className="grid md:grid-cols-2 gap-8 mb-12">
+              {/* Card 1 */}
+              <div className="bg-gradient-to-br from-gray-800 via-gray-900 to-black border-4 border-[#D4AF37] rounded-3xl p-8 shadow-2xl">
+                <div className="text-6xl mb-4 text-center">📚</div>
+                <h4 className="text-2xl md:text-3xl font-bold mb-4 text-center bg-gradient-to-r from-[#FFD700] via-[#FDB931] to-[#C5A028] bg-clip-text text-transparent">
+                  מסלול הכשרה פרונטלי של 4 שבועות
+                </h4>
+                <p className="text-lg md:text-xl text-center">
+                  חוויה מעשית במשרדי החברה, עם ליווי מקצועי צמוד.
+                </p>
+              </div>
+
+              {/* Card 2 */}
+              <div className="bg-gradient-to-br from-gray-800 via-gray-900 to-black border-4 border-[#D4AF37] rounded-3xl p-8 shadow-2xl">
+                <div className="text-6xl mb-4 text-center">🎯</div>
+                <h4 className="text-2xl md:text-3xl font-bold mb-4 text-center bg-gradient-to-r from-[#FFD700] via-[#FDB931] to-[#C5A028] bg-clip-text text-transparent">
+                  4 מפגשים אישיים 1:1 עם מאמן מכירות
+                </h4>
+                <p className="text-lg md:text-xl text-center">
+                  סימולציות, תרגול חי, ופידבק אישי על כל שלב בתהליך המכירה.
+                </p>
+              </div>
+
+              {/* Card 3 */}
+              <div className="bg-gradient-to-br from-gray-800 via-gray-900 to-black border-4 border-[#D4AF37] rounded-3xl p-8 shadow-2xl">
+                <div className="text-6xl mb-4 text-center">💼</div>
+                <h4 className="text-2xl md:text-3xl font-bold mb-4 text-center bg-gradient-to-r from-[#FFD700] via-[#FDB931] to-[#C5A028] bg-clip-text text-transparent">
+                  הכנה מלאה לראיונות עבודה
+                </h4>
+                <p className="text-lg md:text-xl text-center">
+                  כולל סימולציות ותרגול מצבי אמת כדי לוודא שתגיע מוכן.
+                </p>
+              </div>
+
+              {/* Card 4 */}
+              <div className="bg-gradient-to-br from-gray-800 via-gray-900 to-black border-4 border-[#D4AF37] rounded-3xl p-8 shadow-2xl">
+                <div className="text-6xl mb-4 text-center">⭐</div>
+                <h4 className="text-2xl md:text-3xl font-bold mb-4 text-center bg-gradient-to-r from-[#FFD700] via-[#FDB931] to-[#C5A028] bg-clip-text text-transparent">
+                  גישה בלעדית למשרות איכותיות
+                </h4>
+                <p className="text-lg md:text-xl text-center">
+                  מעסיקים מובילים מחפשים במיוחד בוגרים של התכנית שלנו.
+                </p>
+              </div>
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal delay={300}>
+            <div className="bg-gradient-to-br from-green-900/50 to-green-950/50 border-4 border-green-600 rounded-3xl p-8 shadow-2xl">
+              <p className="text-2xl md:text-3xl font-black text-center text-green-400">
+                אין צורך בתואר, ניסיון קודם או קורות חיים נוצצים -<br />
+                רק מוטיבציה ורצון להצליח.
+              </p>
             </div>
           </ScrollReveal>
         </div>
