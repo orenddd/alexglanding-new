@@ -198,7 +198,12 @@ interface FormData {
   email: string;
   phone: string;
   marketingConsent: boolean;
+  worksInSales?: string;
+  monthlyIncome?: string;
+  wantsToWorkInSales?: string;
 }
+
+type FormStep = 'details' | 'worksInSales' | 'income' | 'wantsToWork';
 
 const Salesman = () => {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -211,8 +216,9 @@ const Salesman = () => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [utmParams, setUtmParams] = useState<Record<string, string>>({});
+  const [currentStep, setCurrentStep] = useState<FormStep>('details');
 
-  const WEBHOOK_URL = "https://hook.eu1.make.com/5lsib5gx4dyduwl6ca36lw1qbql8kfff";
+  const WEBHOOK_URL = "https://hook.eu1.make.com/s7yl3vhuk9arcbkotxwiw2brrjna7ebb";
 
   // Extract UTM parameters from URL
   useEffect(() => {
@@ -289,8 +295,11 @@ const Salesman = () => {
     e.preventDefault();
     if (formData.name && formData.email && formData.phone && formData.marketingConsent) {
       setIsSubmitting(true);
+      
+      // Send initial form data
       await sendToWebhook({ 
         page: "salesman",
+        step: "details",
         name: formData.name, 
         email: formData.email,
         phone: formData.phone,
@@ -298,11 +307,87 @@ const Salesman = () => {
         timestamp: new Date().toISOString(),
         ...utmParams
       });
-      setIsSubmitting(false);
       
-      // Redirect to thank you page
-      window.location.href = "/typ-salesman";
+      setIsSubmitting(false);
+      setCurrentStep('worksInSales');
     }
+  };
+
+  const handleWorksInSales = async (answer: string) => {
+    setIsSubmitting(true);
+    const updatedData = { ...formData, worksInSales: answer };
+    setFormData(updatedData);
+    
+    // Send with all previous data
+    await sendToWebhook({
+      page: "salesman",
+      step: "worksInSales",
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      marketingConsent: formData.marketingConsent,
+      worksInSales: answer,
+      timestamp: new Date().toISOString(),
+      ...utmParams
+    });
+    
+    setIsSubmitting(false);
+    
+    if (answer === 'כן') {
+      setCurrentStep('income');
+    } else {
+      setCurrentStep('wantsToWork');
+    }
+  };
+
+  const handleIncome = async (answer: string) => {
+    setIsSubmitting(true);
+    const updatedData = { ...formData, monthlyIncome: answer };
+    setFormData(updatedData);
+    
+    // Send with all previous data
+    await sendToWebhook({
+      page: "salesman",
+      step: "income",
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      marketingConsent: formData.marketingConsent,
+      worksInSales: formData.worksInSales,
+      monthlyIncome: answer,
+      timestamp: new Date().toISOString(),
+      ...utmParams
+    });
+    
+    setIsSubmitting(false);
+    
+    // Redirect to thank you page
+    window.location.href = "/typ-salesman";
+  };
+
+  const handleWantsToWork = async (answer: string) => {
+    setIsSubmitting(true);
+    const updatedData = { ...formData, wantsToWorkInSales: answer };
+    setFormData(updatedData);
+    
+    // Send with all previous data
+    await sendToWebhook({
+      page: "salesman",
+      step: "wantsToWork",
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      marketingConsent: formData.marketingConsent,
+      worksInSales: formData.worksInSales,
+      wantsToWorkInSales: answer,
+      timestamp: new Date().toISOString(),
+      ...utmParams
+    });
+    
+    setIsSubmitting(false);
+    
+    // Redirect to thank you page
+    window.location.href = "/typ-salesman";
   };
 
   return (
@@ -339,73 +424,169 @@ const Salesman = () => {
         <DialogContent className="sm:max-w-[600px] bg-gradient-to-br from-gray-900 to-black border-4 border-white text-white p-0 overflow-hidden" dir="rtl">
           <div className="relative p-8">
             <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-              <h3 className="text-3xl font-black text-center bg-gradient-to-r from-[#FFD700] via-[#FDB931] to-[#C5A028] bg-clip-text text-transparent mb-6">
-                כמעט שם! 🎯
-              </h3>
-              <p className="text-xl text-center mb-8">
-                השאר פרטים ומישהו מהצוות שלי יחזור אליך
-              </p>
-              
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div>
-                  <Input
-                    type="text"
-                    placeholder="השם שלך"
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full text-xl p-6 bg-gray-800 border-2 border-white text-white placeholder:text-gray-400 rounded-xl"
-                    required
-                    disabled={isSubmitting}
-                  />
-                </div>
-                
-                <div>
-                  <Input
-                    type="email"
-                    placeholder="המייל שלך"
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full text-xl p-6 bg-gray-800 border-2 border-white text-white placeholder:text-gray-400 rounded-xl"
-                    required
-                    disabled={isSubmitting}
-                  />
-                </div>
-                
-                <div>
-                  <Input
-                    type="tel"
-                    placeholder="מספר הטלפון שלך"
-                    value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full text-xl p-6 bg-gray-800 border-2 border-white text-white placeholder:text-gray-400 rounded-xl"
-                    required
-                    disabled={isSubmitting}
-                  />
-                </div>
-                
-                <div className="flex items-start gap-3 bg-gray-800/50 p-4 rounded-xl border-2 border-white">
-                  <input
-                    type="checkbox"
-                    id="marketingConsent"
-                    checked={formData.marketingConsent}
-                    onChange={(e) => setFormData({ ...formData, marketingConsent: e.target.checked })}
-                    className="mt-1 w-5 h-5 text-red-600 border-red-600 rounded focus:ring-red-500"
-                    required
-                    disabled={isSubmitting}
-                  />
-                  <label htmlFor="marketingConsent" className="text-base text-white leading-relaxed cursor-pointer">
-                    אני מאשר/ת קבלת תכנים שיווקיים ומידע על מוצרים ושירותים חדשים באמצעות דואר אלקטרוני וטלפון
-                  </label>
-                </div>
-                
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full bg-transparent border-4 border-[#D4AF37] hover:bg-[#D4AF37]/10 text-[#D4AF37] py-5 rounded-xl text-2xl font-bold transition-all duration-300 shadow-xl disabled:opacity-50"
-                >
-                  {isSubmitting ? "שולח..." : "← שלח פרטים"}
-                </button>
-              </form>
+              {currentStep === 'details' && (
+                <>
+                  <h3 className="text-3xl font-black text-center bg-gradient-to-r from-[#FFD700] via-[#FDB931] to-[#C5A028] bg-clip-text text-transparent mb-6">
+                    כמעט שם! 🎯
+                  </h3>
+                  <p className="text-xl text-center mb-8">
+                    השאר פרטים ומישהו מהצוות שלי יחזור אליך
+                  </p>
+                  
+                  <form onSubmit={handleSubmit} className="space-y-6">
+                    <div>
+                      <Input
+                        type="text"
+                        placeholder="השם שלך"
+                        value={formData.name}
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        className="w-full text-xl p-6 bg-gray-800 border-2 border-white text-white placeholder:text-gray-400 rounded-xl"
+                        required
+                        disabled={isSubmitting}
+                      />
+                    </div>
+                    
+                    <div>
+                      <Input
+                        type="email"
+                        placeholder="המייל שלך"
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        className="w-full text-xl p-6 bg-gray-800 border-2 border-white text-white placeholder:text-gray-400 rounded-xl"
+                        required
+                        disabled={isSubmitting}
+                      />
+                    </div>
+                    
+                    <div>
+                      <Input
+                        type="tel"
+                        placeholder="מספר הטלפון שלך"
+                        value={formData.phone}
+                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                        className="w-full text-xl p-6 bg-gray-800 border-2 border-white text-white placeholder:text-gray-400 rounded-xl"
+                        required
+                        disabled={isSubmitting}
+                      />
+                    </div>
+                    
+                    <div className="flex items-start gap-3 bg-gray-800/50 p-4 rounded-xl border-2 border-white">
+                      <input
+                        type="checkbox"
+                        id="marketingConsent"
+                        checked={formData.marketingConsent}
+                        onChange={(e) => setFormData({ ...formData, marketingConsent: e.target.checked })}
+                        className="mt-1 w-5 h-5 text-red-600 border-red-600 rounded focus:ring-red-500"
+                        required
+                        disabled={isSubmitting}
+                      />
+                      <label htmlFor="marketingConsent" className="text-base text-white leading-relaxed cursor-pointer">
+                        אני מאשר/ת קבלת תכנים שיווקיים ומידע על מוצרים ושירותים חדשים באמצעות דואר אלקטרוני וטלפון
+                      </label>
+                    </div>
+                    
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="w-full bg-transparent border-4 border-[#D4AF37] hover:bg-[#D4AF37]/10 text-[#D4AF37] py-5 rounded-xl text-2xl font-bold transition-all duration-300 shadow-xl disabled:opacity-50"
+                    >
+                      {isSubmitting ? "שולח..." : "← שלח פרטים"}
+                    </button>
+                  </form>
+                </>
+              )}
+
+              {currentStep === 'worksInSales' && (
+                <>
+                  <h3 className="text-3xl font-black text-center bg-gradient-to-r from-[#FFD700] via-[#FDB931] to-[#C5A028] bg-clip-text text-transparent mb-6">
+                    שאלה נוספת 🎯
+                  </h3>
+                  <p className="text-2xl text-center mb-8 font-bold">
+                    האם אתה עובד היום במכירות?
+                  </p>
+                  
+                  <div className="space-y-4">
+                    <button
+                      onClick={() => handleWorksInSales('כן')}
+                      disabled={isSubmitting}
+                      className="w-full bg-transparent border-4 border-[#D4AF37] hover:bg-[#D4AF37]/20 text-white py-5 rounded-xl text-2xl font-bold transition-all duration-300 shadow-xl disabled:opacity-50"
+                    >
+                      כן
+                    </button>
+                    <button
+                      onClick={() => handleWorksInSales('לא')}
+                      disabled={isSubmitting}
+                      className="w-full bg-transparent border-4 border-[#D4AF37] hover:bg-[#D4AF37]/20 text-white py-5 rounded-xl text-2xl font-bold transition-all duration-300 shadow-xl disabled:opacity-50"
+                    >
+                      לא
+                    </button>
+                  </div>
+                </>
+              )}
+
+              {currentStep === 'income' && (
+                <>
+                  <h3 className="text-3xl font-black text-center bg-gradient-to-r from-[#FFD700] via-[#FDB931] to-[#C5A028] bg-clip-text text-transparent mb-6">
+                    שאלה אחרונה 🎯
+                  </h3>
+                  <p className="text-2xl text-center mb-8 font-bold">
+                    כמה אתה מכניס בממוצע בחודש?
+                  </p>
+                  
+                  <div className="space-y-4">
+                    <button
+                      onClick={() => handleIncome('עד 10,000')}
+                      disabled={isSubmitting}
+                      className="w-full bg-transparent border-4 border-[#D4AF37] hover:bg-[#D4AF37]/20 text-white py-5 rounded-xl text-xl font-bold transition-all duration-300 shadow-xl disabled:opacity-50"
+                    >
+                      עד 10,000 ש״ח
+                    </button>
+                    <button
+                      onClick={() => handleIncome('10-20 אלף בחודש')}
+                      disabled={isSubmitting}
+                      className="w-full bg-transparent border-4 border-[#D4AF37] hover:bg-[#D4AF37]/20 text-white py-5 rounded-xl text-xl font-bold transition-all duration-300 shadow-xl disabled:opacity-50"
+                    >
+                      10-20 אלף בחודש
+                    </button>
+                    <button
+                      onClick={() => handleIncome('מעל 20 אלף בחודש')}
+                      disabled={isSubmitting}
+                      className="w-full bg-transparent border-4 border-[#D4AF37] hover:bg-[#D4AF37]/20 text-white py-5 rounded-xl text-xl font-bold transition-all duration-300 shadow-xl disabled:opacity-50"
+                    >
+                      מעל 20 אלף בחודש
+                    </button>
+                  </div>
+                </>
+              )}
+
+              {currentStep === 'wantsToWork' && (
+                <>
+                  <h3 className="text-3xl font-black text-center bg-gradient-to-r from-[#FFD700] via-[#FDB931] to-[#C5A028] bg-clip-text text-transparent mb-6">
+                    שאלה אחרונה 🎯
+                  </h3>
+                  <p className="text-xl text-center mb-8 font-bold leading-relaxed">
+                    האם היית רוצה לעבוד במכירות במקום בעבודות מזדמנות<br />
+                    ולהרוויח 20 אלף בחודש ומעלה?
+                  </p>
+                  
+                  <div className="space-y-4">
+                    <button
+                      onClick={() => handleWantsToWork('כן')}
+                      disabled={isSubmitting}
+                      className="w-full bg-transparent border-4 border-[#D4AF37] hover:bg-[#D4AF37]/20 text-white py-5 rounded-xl text-2xl font-bold transition-all duration-300 shadow-xl disabled:opacity-50"
+                    >
+                      כן
+                    </button>
+                    <button
+                      onClick={() => handleWantsToWork('לא')}
+                      disabled={isSubmitting}
+                      className="w-full bg-transparent border-4 border-[#D4AF37] hover:bg-[#D4AF37]/20 text-white py-5 rounded-xl text-2xl font-bold transition-all duration-300 shadow-xl disabled:opacity-50"
+                    >
+                      לא
+                    </button>
+                  </div>
+                </>
+              )}
             </div>
           </div>
         </DialogContent>
