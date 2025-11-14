@@ -95,7 +95,7 @@ const TypWantsCall = () => {
                   <span className="font-bold underline decoration-2">לאחר מילוי השאלון</span>, יצור אתכם קשר אחד מהצוות שלי להכיר ולבדוק שיש התאמה בינינו.
                 </p>
                 <p className="text-lg md:text-xl leading-relaxed">
-                  במידה וכן, הוא יקבע לכם פגישה <span className="font-bold">ללא עלות</span> עם מאמן מכירות שיעזור לכם להבין מה מונע מכם כדי לסגור כמו שאתם רוצים, ומה אפשר לשפר כדי להגיע לאחוזי סגירה של <span className="font-bold underline decoration-2">פי 2 ופי 4</span>.
+                  במידה וכן, הוא יקבע לכם פגישה <span className="font-bold">בעלות סמלית</span> עם מאמן מכירות שיעזור לכם להבין מה מונע מכם כדי לסגור כמו שאתם רוצים, ומה אפשר לשפר כדי להגיע לאחוזי סגירה של <span className="font-bold underline decoration-2">פי 2 ופי 4</span>.
                 </p>
               </div>
 

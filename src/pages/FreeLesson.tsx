@@ -470,37 +470,47 @@ const FreeLesson = () => {
               {/* Step 4: Want Meeting */}
               {currentStep === 4 && (
                 <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-                  <h3 className="text-3xl font-black text-center text-red-600 mb-6">
-                    נהדר! 💪
-                  </h3>
-                  <div className="text-center mb-8">
-                    <p className="text-2xl font-bold mb-2">
-                      האם היית רוצה לקבל ללא עלות
-                    </p>
-                    <p className="text-2xl font-bold mb-2">
-                      שיחה עם מאמן מכירות?
-                    </p>
-                    <p className="text-xl text-gray-300">
-                      (לשיפור אחוזי הסגירה שלך)
-                    </p>
+                  <div className="bg-gradient-to-r from-yellow-400 to-yellow-500 text-black p-6 rounded-t-2xl shadow-lg">
+                    <h3 className="text-3xl font-black text-center mb-4">
+                      הצעה מיוחדת! 🎁
+                    </h3>
+                    <div className="text-center">
+                      <p className="text-2xl font-bold mb-2">
+                        רגע לפני שאתה עובר להדרכה יש לנו הצעה מיוחדת עבורך
+                      </p>
+                      <p className="text-xl font-semibold mb-2">
+                        שיחה אישית עם מאמן מכירות מקצועי
+                      </p>
+                      <p className="text-lg">
+                        (לשיפור משמעותי באחוזי הסגירה שלך)
+                      </p>
+                    </div>
                   </div>
                   
-                  <div className="space-y-4">
-                    <button
-                      onClick={() => handleMeetingSelect("כן")}
-                      disabled={isSubmitting}
-                      className="w-full bg-gray-800 hover:bg-red-600 border-2 border-red-600 py-6 rounded-xl text-xl font-bold transition-all duration-300 transform hover:scale-105 disabled:opacity-50"
-                    >
-                      כן
-                    </button>
+                  <div className="bg-white border-4 border-yellow-400 p-6 rounded-b-2xl shadow-lg">
+                    <div className="bg-blue-50 border-2 border-blue-200 rounded-xl p-4 mb-6">
+                      <p className="text-lg text-blue-800 text-center leading-relaxed">
+                        <span className="font-bold">שימו לב:</span> זוהי הזדמנות חד-פעמית לקבל הדרכה אישית בשווי של מאות שקלים בחינם!
+                      </p>
+                    </div>
                     
-                    <button
-                      onClick={() => handleMeetingSelect("לא")}
-                      disabled={isSubmitting}
-                      className="w-full bg-gray-800 hover:bg-red-600 border-2 border-red-600 py-6 rounded-xl text-xl font-bold transition-all duration-300 transform hover:scale-105 disabled:opacity-50"
-                    >
-                      לא
-                    </button>
+                    <div className="space-y-4">
+                      <button
+                        onClick={() => handleMeetingSelect("כן")}
+                        disabled={isSubmitting}
+                        className="w-full bg-gradient-to-r from-green-500 to-green-600 hover:from-green-400 hover:to-green-500 text-white py-6 rounded-xl text-xl font-bold transition-all duration-300 transform hover:scale-105 disabled:opacity-50 shadow-lg border-2 border-green-700"
+                      >
+                        כן, אני רוצה לקבל את השיחה החינמית!
+                      </button>
+                      
+                      <button
+                        onClick={() => handleMeetingSelect("לא")}
+                        disabled={isSubmitting}
+                        className="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 py-4 rounded-xl text-lg font-normal transition-all duration-300 disabled:opacity-50 border-2 border-gray-300"
+                      >
+                        לא, אני מוותר על ההזדמנות, תעביר אותי להדרכה
+                      </button>
+                    </div>
                   </div>
                 </div>
               )}
@@ -546,41 +556,47 @@ const FreeLesson = () => {
               {/* Step 6: Retry Screen */}
               {currentStep === 6 && (
                 <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-                  <h3 className="text-3xl font-black text-center text-red-600 mb-6">
-                    רגע! ⚠️
-                  </h3>
-                  <p className="text-2xl text-center mb-6 font-bold">
-                    אתה בטוח שאתה לא רוצה את השיחה?
-                  </p>
-                  
-                  <div className="bg-gray-800/50 border-2 border-red-600 rounded-xl p-6 mb-6">
-                    <p className="text-xl text-center leading-relaxed mb-4">
-                      זו יכולה להיות הזדמנות מטורפת בשבילך לשפר את אחוזי הסגירה שלך.
-                    </p>
-                    <p className="text-xl text-center leading-relaxed mb-4">
-                      מדובר פה על שיחת טלפון פשוטה וללא עלות, כך שאין לך מה להפסיד
-                    </p>
-                    <p className="text-xl text-center leading-relaxed font-bold text-yellow-400">
-                      (מקסימום תעלה את אחוזי הסגירה שלך)
-                    </p>
+                  <div className="bg-gradient-to-r from-yellow-400 to-yellow-500 text-black p-6 rounded-t-2xl shadow-lg">
+                    <h3 className="text-3xl font-black text-center mb-4">
+                      הצעה אחרונה! ⚠️
+                    </h3>
+                    <div className="text-center">
+                      <p className="text-2xl font-bold mb-2">
+                        אתה בטוח שאתה לא רוצה את השיחה?
+                      </p>
+                    </div>
                   </div>
                   
-                  <div className="space-y-4">
-                    <button
-                      onClick={handleRetryYes}
-                      disabled={isSubmitting}
-                      className="w-full bg-gradient-to-r from-green-600 to-green-700 hover:from-green-500 hover:to-green-600 border-2 border-green-500 py-6 rounded-xl text-xl font-bold transition-all duration-300 transform hover:scale-105 disabled:opacity-50"
-                    >
-                      כן אני רוצה את השיחה
-                    </button>
+                  <div className="bg-white border-4 border-yellow-400 p-6 rounded-b-2xl shadow-lg">
+                    <div className="bg-blue-50 border-2 border-blue-200 rounded-xl p-6 mb-6">
+                      <p className="text-xl text-blue-800 text-center leading-relaxed mb-4">
+                        זו יכולה להיות הזדמנות מטורפת בשבילך לשפר את אחוזי הסגירה שלך.
+                      </p>
+                      <p className="text-xl text-blue-800 text-center leading-relaxed mb-4">
+                        אנחנו מתחילים בשיחת טלפון פשוטה וללא עלות, כך שאין לך מה להפסיד
+                      </p>
+                      <p className="text-xl text-blue-800 text-center leading-relaxed font-bold text-green-600">
+                        (מקסימום תעלה את אחוזי הסגירה שלך)
+                      </p>
+                    </div>
                     
-                    <button
-                      onClick={handleRetryNo}
-                      disabled={isSubmitting}
-                      className="w-full bg-gray-700 hover:bg-gray-600 border-2 border-gray-500 py-6 rounded-xl text-lg font-normal transition-all duration-300 disabled:opacity-50"
-                    >
-                      אני מוותר על ההזדמנות לשפר את אחוזי הסגירה שלי
-                    </button>
+                    <div className="space-y-4">
+                      <button
+                        onClick={handleRetryYes}
+                        disabled={isSubmitting}
+                        className="w-full bg-gradient-to-r from-green-500 to-green-600 hover:from-green-400 hover:to-green-500 text-white py-6 rounded-xl text-xl font-bold transition-all duration-300 transform hover:scale-105 disabled:opacity-50 shadow-lg border-2 border-green-700"
+                      >
+                        כן אני רוצה את השיחה
+                      </button>
+                      
+                      <button
+                        onClick={handleRetryNo}
+                        disabled={isSubmitting}
+                        className="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 py-4 rounded-xl text-lg font-normal transition-all duration-300 disabled:opacity-50 border-2 border-gray-300"
+                      >
+                        לא, תעביר אותי להדרכה
+                      </button>
+                    </div>
                   </div>
                 </div>
               )}
