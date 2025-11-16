@@ -270,9 +270,17 @@ const Salesman = () => {
       s.parentNode.insertBefore(t, s);
     })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
 
-    (window as any).fbq('init', '4998663680253063');
+    // Initialize pixel with advanced matching only when form data is available
+    const advancedMatching = {};
+    
+    // Only add advanced matching parameters if they have values
+    if (formData.email) advancedMatching.em = formData.email;
+    if (formData.phone) advancedMatching.ph = formData.phone;
+    if (formData.name) advancedMatching.fn = formData.name;
+    
+    (window as any).fbq('init', '4998663680253063', advancedMatching);
     (window as any).fbq('track', 'PageView');
-  }, []);
+  }, [formData.email, formData.phone, formData.name]);
 
   const sendToWebhook = async (data: any) => {
     try {

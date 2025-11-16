@@ -84,9 +84,13 @@ const FreeLesson = () => {
       s.parentNode.insertBefore(t, s);
     })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
 
-    (window as any).fbq('init', '831459265935365');
+    (window as any).fbq('init', '831459265935365', {
+      em: formData.email,   // Values will be hashed automatically by the pixel using SHA-256
+      ph: formData.phone,
+      fn: formData.name
+    });
     (window as any).fbq('track', 'PageView');
-  }, []);
+  }, [formData.email, formData.phone, formData.name]);
 
   // Score mapping for each answer
   const getRevenueScore = (revenue: string): number => {

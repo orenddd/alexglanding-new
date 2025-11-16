@@ -13,6 +13,7 @@ import Typ99Meeting from "./pages/Typ99Meeting";
 import TypFreeLesson from "./pages/TypFreeLesson";
 import TypWantsCall from "./pages/TypWantsCall";
 import Salesman from "./pages/Salesman";
+import SalesmanOrg from "./pages/Salesman-org";
 import TypSalesman from "./pages/TypSalesman";
 import NotFound from "./pages/NotFound";
 
@@ -32,6 +33,7 @@ const App = () => (
         <Route path="/typ-free-lesson" element={<TypFreeLesson />} />
         <Route path="/typ-wants-call" element={<TypWantsCall />} />
         <Route path="/salesman" element={<Salesman />} />
+        <Route path="/salesman-org" element={<SalesmanOrg />} />
         <Route path="/typ-salesman" element={<TypSalesman />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
