@@ -252,6 +252,7 @@ const Salesman = () => {
 
   // Facebook Pixel
   useEffect(() => {
+    // Meta Pixel Code
     (function(f: any, b: any, e: string, v: string, n?: any, t?: any, s?: any) {
       if (f.fbq) return;
       n = f.fbq = function() {
@@ -269,7 +270,7 @@ const Salesman = () => {
       s.parentNode.insertBefore(t, s);
     })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
 
-    (window as any).fbq('init', '831459265935365');
+    (window as any).fbq('init', '4998663680253063');
     (window as any).fbq('track', 'PageView');
   }, []);
 
