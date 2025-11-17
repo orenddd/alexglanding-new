@@ -819,7 +819,7 @@ const SalesmanOrg = () => {
                   </p>
                 </div>
 
-                {/* דוד */}
+                {/* שי */}
                 <div className="flex flex-col items-center">
                   <div className="relative bg-gradient-to-b from-gray-800 to-black rounded-[3rem] p-3 shadow-2xl border-4 border-gray-700" style={{ width: '280px' }}>
                     <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-32 h-6 bg-black rounded-b-2xl z-10"></div>
@@ -834,7 +834,7 @@ const SalesmanOrg = () => {
                     </div>
                   </div>
                   <p className="mt-4 text-xl md:text-2xl font-bold text-center">
-                    סיפור ההצלחה של <span className="text-[#D4AF37]">דוד</span>
+                    סיפור ההצלחה של <span className="text-[#D4AF37]">שי</span>
                   </p>
                 </div>
 
