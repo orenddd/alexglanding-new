@@ -115,28 +115,26 @@ const AlexMeetingV2 = () => {
         {/* Mobile version */}
         <div className="md:hidden relative px-4 pt-16 pb-8 min-h-screen overflow-hidden">
           {/* Background video */}
-          <div className="fixed inset-0 z-0 w-screen h-screen overflow-hidden">
-            <div style={{ position: "relative", paddingTop: "56.25%", height: "100vh", width: "100vw", overflow: "hidden" }}>
-              <iframe
-                src="https://iframe.mediadelivery.net/embed/399277/66a7fc53-e39d-41a8-b69f-6a115f09d411?autoplay=true&loop=true&muted=true&preload=true&responsive=true&controls=false&ui=false"
-                loading="eager"
-          style={{
-                  border: 0,
-                  position: "absolute",
-                  top: "50%",
-                  left: "50%",
-                  height: "100vh",
-                  width: "100vw",
-                  minWidth: "177.78vh",
-                  minHeight: "56.25vw",
-                  transform: "translate(-50%, -50%)",
-                  pointerEvents: "none",
-                  overflow: "hidden"
-                }}
-                allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture;"
-                allowFullScreen
-              ></iframe>
-            </div>
+          <div className="absolute inset-0 z-0 overflow-hidden">
+            <iframe
+              src="https://iframe.mediadelivery.net/embed/399277/66a7fc53-e39d-41a8-b69f-6a115f09d411?autoplay=true&loop=true&muted=true&preload=true&responsive=true&controls=false&ui=false"
+              loading="eager"
+              style={{
+                border: 0,
+                position: "absolute",
+                top: "50%",
+                left: "50%",
+                width: "100vw",
+                height: "56.25vw",
+                minWidth: "177.78vh",
+                minHeight: "100vh",
+                transform: "translate(-50%, -50%)",
+                pointerEvents: "none",
+                overflow: "hidden"
+              }}
+              allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture;"
+              allowFullScreen
+            ></iframe>
             {/* Temporary overlay to hide controls */}
             {hideVideoControls && (
               <div className="absolute inset-0 bg-black z-10"></div>
