@@ -9,10 +9,10 @@ interface FormData {
   email: string;
   phone: string;
   marketingConsent: boolean;
-  income?: string;
-  blocking?: string;
-  callDay?: string;
-  callTime?: string;
+  occupation?: string;
+  occupationOther?: string;
+  leadsPerMonth?: string;
+  closingRate?: string;
 }
 
 interface MultiStepFormProps {
@@ -37,7 +37,7 @@ const MultiStepForm = ({ onClose, utmParams = {} }: MultiStepFormProps) => {
         ...utmParams,
         timestamp: new Date().toISOString()
       };
-      await fetch("https://hook.eu1.make.com/7aovpvoosnomnvf2nx90xv4d9v803mp5", {
+      await fetch("https://hook.eu1.make.com/sj4zul1qe9hs840ilwvy4op09mld222x", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -47,15 +47,6 @@ const MultiStepForm = ({ onClose, utmParams = {} }: MultiStepFormProps) => {
     } catch (error) {
       console.error("Webhook error:", error);
     }
-  };
-
-  const getDateString = (daysFromNow: number) => {
-    const date = new Date();
-    date.setDate(date.getDate() + daysFromNow);
-    const day = String(date.getDate()).padStart(2, '0');
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const year = String(date.getFullYear()).slice(-2);
-    return `${day}.${month}.${year}`;
   };
 
   const handleInitialSubmit = async (e: React.FormEvent) => {
@@ -71,25 +62,40 @@ const MultiStepForm = ({ onClose, utmParams = {} }: MultiStepFormProps) => {
     setStep(2);
   };
 
-  const handleIncomeSelect = async (income: string) => {
-    const updatedData = { ...formData, income };
+  const handleOccupationSelect = async (occupation: string) => {
+    const updatedData = { ...formData, occupation };
+    setFormData(updatedData);
+    await sendWebhook(updatedData);
+    
+    if (occupation === "אחר") {
+      // Stay on step 2 to show the "other" input field
+    } else {
+      setStep(3);
+    }
+  };
+
+  const handleOccupationOtherSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!formData.occupationOther) {
+      alert("אנא הזן במה אתה עוסק");
+      return;
+    }
+
+    const updatedData = { ...formData, occupation: `אחר: ${formData.occupationOther}` };
     setFormData(updatedData);
     await sendWebhook(updatedData);
     setStep(3);
   };
 
-  const handleBlockingSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!formData.blocking) return;
-
-    const updatedData = { ...formData };
+  const handleLeadsPerMonthSelect = async (leads: string) => {
+    const updatedData = { ...formData, leadsPerMonth: leads };
     setFormData(updatedData);
     await sendWebhook(updatedData);
     setStep(4);
   };
 
-  const handleCallSchedule = async (day: string, time: string) => {
-    const updatedData = { ...formData, callDay: day, callTime: time };
+  const handleClosingRateSelect = async (rate: string) => {
+    const updatedData = { ...formData, closingRate: rate };
     setFormData(updatedData);
     await sendWebhook(updatedData);
     
@@ -184,78 +190,123 @@ const MultiStepForm = ({ onClose, utmParams = {} }: MultiStepFormProps) => {
         {step === 2 && (
           <div>
             <h2 className="text-3xl font-black text-white mb-8 text-center">
-              כמה כסף אתה מכניס היום?
+              במה אתה עוסק?
             </h2>
-            <div className="space-y-4">
-              <Button
-                onClick={() => handleIncomeSelect("מתחת ל10,000")}
-                className="w-full bg-gray-800 hover:bg-gray-700 text-white py-6 text-xl font-bold"
-              >
-                מתחת ל10,000
-              </Button>
-              <Button
-                onClick={() => handleIncomeSelect("10,000-20,000")}
-                className="w-full bg-gray-800 hover:bg-gray-700 text-white py-6 text-xl font-bold"
-              >
-                10,000-20,000
-              </Button>
-              <Button
-                onClick={() => handleIncomeSelect("20,000 ומעלה")}
-                className="w-full bg-gray-800 hover:bg-gray-700 text-white py-6 text-xl font-bold"
-              >
-                20,000 ומעלה
-              </Button>
-            </div>
+            {formData.occupation !== "אחר" ? (
+              <div className="space-y-4">
+                <Button
+                  onClick={() => handleOccupationSelect("ייעוץ")}
+                  className="w-full bg-gray-800 hover:bg-gray-700 text-white py-6 text-xl font-bold"
+                >
+                  ייעוץ
+                </Button>
+                <Button
+                  onClick={() => handleOccupationSelect("טיפול")}
+                  className="w-full bg-gray-800 hover:bg-gray-700 text-white py-6 text-xl font-bold"
+                >
+                  טיפול
+                </Button>
+                <Button
+                  onClick={() => handleOccupationSelect("אימון")}
+                  className="w-full bg-gray-800 hover:bg-gray-700 text-white py-6 text-xl font-bold"
+                >
+                  אימון
+                </Button>
+                <Button
+                  onClick={() => handleOccupationSelect("דיגיטל")}
+                  className="w-full bg-gray-800 hover:bg-gray-700 text-white py-6 text-xl font-bold"
+                >
+                  דיגיטל
+                </Button>
+                <Button
+                  onClick={() => handleOccupationSelect("אחר")}
+                  className="w-full bg-gray-800 hover:bg-gray-700 text-white py-6 text-xl font-bold"
+                >
+                  אחר
+                </Button>
+              </div>
+            ) : (
+              <form onSubmit={handleOccupationOtherSubmit} className="space-y-6">
+                <div>
+                  <Label htmlFor="occupationOther" className="text-lg font-bold text-white">במה אתה עוסק? *</Label>
+                  <Input
+                    id="occupationOther"
+                    type="text"
+                    value={formData.occupationOther || ""}
+                    onChange={(e) => setFormData({ ...formData, occupationOther: e.target.value })}
+                    className="mt-2 text-lg p-6 bg-white/10 border-blue-700 text-white placeholder:text-gray-400"
+                    placeholder="הזן במה אתה עוסק"
+                    required
+                  />
+                </div>
+                <Button
+                  type="submit"
+                  className="w-full bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white py-6 text-xl font-bold"
+                >
+                  המשך →
+                </Button>
+              </form>
+            )}
           </div>
         )}
 
         {step === 3 && (
           <div>
-            <h2 className="text-3xl font-black text-white mb-6 text-center">
-              מה לדעתך מונע ממך להכניס יותר?
+            <h2 className="text-3xl font-black text-white mb-8 text-center">
+              כמה לידים נכנסים בחודש?
             </h2>
-            <form onSubmit={handleBlockingSubmit} className="space-y-6">
-              <textarea
-                value={formData.blocking || ""}
-                onChange={(e) => setFormData({ ...formData, blocking: e.target.value })}
-                className="w-full p-4 border-2 border-blue-700 rounded-xl text-lg min-h-[150px] bg-white/10 text-white placeholder:text-gray-400"
-                placeholder="ספר לנו בכמה מילים..."
-                required
-              />
+            <div className="space-y-4">
               <Button
-                type="submit"
-                className="w-full bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white py-6 text-xl font-bold"
+                onClick={() => handleLeadsPerMonthSelect("מתחת ל-10")}
+                className="w-full bg-gray-800 hover:bg-gray-700 text-white py-6 text-xl font-bold"
               >
-                המשך →
+                מתחת ל-10
               </Button>
-            </form>
+              <Button
+                onClick={() => handleLeadsPerMonthSelect("10-30")}
+                className="w-full bg-gray-800 hover:bg-gray-700 text-white py-6 text-xl font-bold"
+              >
+                10-30
+              </Button>
+              <Button
+                onClick={() => handleLeadsPerMonthSelect("מעל 30")}
+                className="w-full bg-gray-800 hover:bg-gray-700 text-white py-6 text-xl font-bold"
+              >
+                מעל 30
+              </Button>
+            </div>
           </div>
         )}
 
         {step === 4 && (
           <div>
             <h2 className="text-3xl font-black text-white mb-8 text-center">
-              מתי להתקשר אליך?
+              מה יחס הסגירות הממוצע שלך?
             </h2>
-            
-            <div className="grid grid-cols-3 gap-4">
+            <div className="space-y-4">
               <Button
-                onClick={() => handleCallSchedule("", "בוקר")}
-                className="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white py-6 text-xl font-bold"
+                onClick={() => handleClosingRateSelect("עד 10%")}
+                className="w-full bg-gray-800 hover:bg-gray-700 text-white py-6 text-xl font-bold"
               >
-                בוקר
+                עד 10%
               </Button>
               <Button
-                onClick={() => handleCallSchedule("", "צהריים")}
-                className="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white py-6 text-xl font-bold"
+                onClick={() => handleClosingRateSelect("10-50%")}
+                className="w-full bg-gray-800 hover:bg-gray-700 text-white py-6 text-xl font-bold"
               >
-                צהריים
+                10-50%
               </Button>
               <Button
-                onClick={() => handleCallSchedule("", "ערב")}
-                className="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white py-6 text-xl font-bold"
+                onClick={() => handleClosingRateSelect("מעל 50%")}
+                className="w-full bg-gray-800 hover:bg-gray-700 text-white py-6 text-xl font-bold"
               >
-                ערב
+                מעל 50%
+              </Button>
+              <Button
+                onClick={() => handleClosingRateSelect("לא יודע")}
+                className="w-full bg-gray-800 hover:bg-gray-700 text-white py-6 text-xl font-bold"
+              >
+                לא יודע
               </Button>
             </div>
           </div>

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import ScrollReveal from "@/components/ScrollReveal";
 import MultiStepForm from "@/components/MultiStepForm";
 
@@ -6,6 +6,7 @@ const AlexMeetingV2 = () => {
   const [showFooter, setShowFooter] = useState(false);
   const [showForm, setShowForm] = useState(false);
   const [utmParams, setUtmParams] = useState<Record<string, string>>({});
+  const [hideVideoControls, setHideVideoControls] = useState(true);
 
   // Portrait video IDs (vertical/portrait aspect ratio - approximately 3:4)
   const portraitVideos = [
@@ -44,15 +45,64 @@ const AlexMeetingV2 = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      const section2 = document.querySelector('section:nth-of-type(2)');
-      if (section2) {
-        const section2Bottom = section2.getBoundingClientRect().bottom;
-        setShowFooter(section2Bottom < 0);
+      // Find the Alex Gorbachov section by ID
+      const alexSection = document.querySelector('#alex-section');
+      
+      if (alexSection) {
+        const alexSectionBottom = alexSection.getBoundingClientRect().bottom;
+        setShowFooter(alexSectionBottom < 0);
       }
     };
 
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    // Hide video player controls immediately
+    const style = document.createElement('style');
+    style.textContent = `
+      iframe[src*="mediadelivery.net"] {
+        overflow: hidden !important;
+      }
+      iframe[src*="mediadelivery.net"] * {
+        pointer-events: none !important;
+      }
+    `;
+    document.head.appendChild(style);
+    
+    // Also hide controls by selecting elements inside iframe (if accessible)
+    const hideControls = () => {
+      const iframes = document.querySelectorAll('iframe[src*="mediadelivery.net"]');
+      iframes.forEach(iframe => {
+        try {
+          const iframeDoc = (iframe as HTMLIFrameElement).contentDocument || 
+                           (iframe as HTMLIFrameElement).contentWindow?.document;
+          if (iframeDoc) {
+            const controls = iframeDoc.querySelectorAll('[class*="control"], [class*="player-control"], [id*="control"]');
+            controls.forEach(control => {
+              (control as HTMLElement).style.display = 'none';
+            });
+          }
+        } catch (e) {
+          // Cross-origin restriction, can't access iframe content
+        }
+      });
+    };
+    
+    // Try to hide controls immediately and after a short delay
+    hideControls();
+    setTimeout(hideControls, 100);
+    setTimeout(hideControls, 500);
+    
+    // Hide controls overlay after video starts playing
+    setTimeout(() => {
+      setHideVideoControls(false);
+    }, 1500);
+    
+    return () => {
+      document.head.removeChild(style);
+    };
   }, []);
 
   return (
@@ -63,15 +113,38 @@ const AlexMeetingV2 = () => {
         dir="rtl"
       >
         {/* Mobile version */}
-        <div 
-          className="md:hidden relative px-4 pt-16 pb-8 min-h-screen"
+        <div className="md:hidden relative px-4 pt-16 pb-8 min-h-screen overflow-hidden">
+          {/* Background video */}
+          <div className="fixed inset-0 z-0 w-screen h-screen overflow-hidden">
+            <div style={{ position: "relative", paddingTop: "56.25%", height: "100vh", width: "100vw", overflow: "hidden" }}>
+              <iframe
+                src="https://iframe.mediadelivery.net/embed/399277/66a7fc53-e39d-41a8-b69f-6a115f09d411?autoplay=true&loop=true&muted=true&preload=true&responsive=true&controls=false&ui=false"
+                loading="eager"
           style={{
-            backgroundImage: "url('https://alexgorbachov.co.il/wp-content/uploads/2025/10/Alex-Pic1-1.jpg')",
-            backgroundSize: "cover",
-            backgroundPosition: "center top",
-            backgroundRepeat: "no-repeat"
-          }}
-        >
+                  border: 0,
+                  position: "absolute",
+                  top: "50%",
+                  left: "50%",
+                  height: "100vh",
+                  width: "100vw",
+                  minWidth: "177.78vh",
+                  minHeight: "56.25vw",
+                  transform: "translate(-50%, -50%)",
+                  pointerEvents: "none",
+                  overflow: "hidden"
+                }}
+                allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture;"
+                allowFullScreen
+              ></iframe>
+            </div>
+            {/* Temporary overlay to hide controls */}
+            {hideVideoControls && (
+              <div className="absolute inset-0 bg-black z-10"></div>
+            )}
+            {/* Dark overlay */}
+            <div className="absolute inset-0 bg-black/80"></div>
+          </div>
+
           <div className="container mx-auto max-w-7xl relative z-10">
             <ScrollReveal delay={100}>
               <div className="mb-8">
@@ -79,89 +152,85 @@ const AlexMeetingV2 = () => {
                 <img 
                   src="https://alexgorbachov.co.il/wp-content/uploads/2024/01/בלאק-פריידי-אתר-_8_.webp"
                   alt="Alex Gorbachov Logo"
-                  className="h-16 mb-8 mx-auto"
+                  className="h-12 mb-6 mx-auto"
                 />
                 
-                <h2 className="text-3xl md:text-4xl font-bold leading-tight mb-4 text-center text-white">
+                <h2 className="text-2xl md:text-5xl font-bold leading-tight mb-4 text-center text-white">
                   אם אנשים משלמים לך על המומחיות שלך<br />
-                  (יועץ/מאמן/מטפל/מאמן כושר/איש שיווק וכו…)
+                  <span className="text-base md:text-xl font-normal text-gray-300">(יועץ/מאמן/מטפל/מאמן כושר/איש שיווק וכו…)</span>
                 </h2>
                 
-                <h2 className="text-3xl md:text-4xl font-bold leading-tight mb-6 text-center text-red-600">
+                <h2 className="text-2xl md:text-5xl font-bold leading-tight mb-6 text-center text-red-600">
                   ואתה לא עושה לפחות 30,000 ש"ח בחודש
                 </h2>
 
-                <div className="bg-gradient-to-br from-gray-800/95 to-gray-900/95 backdrop-blur-sm border-4 border-red-600 rounded-3xl p-6 mb-8 shadow-2xl">
-                  <p className="text-xl md:text-2xl font-black text-white text-center leading-tight">
+                <div className="bg-gradient-to-br from-gray-800/95 to-gray-900/95 backdrop-blur-sm border-4 border-red-600 rounded-3xl p-4 mb-6 shadow-2xl">
+                  <p className="text-lg md:text-3xl font-black text-white text-center leading-tight">
                     תמשיך לקרוא. יש סיכוי גדול שאני יכול לעזור לך.
                   </p>
                 </div>
-
-                <div className="text-center">
-                  <button
-                    onClick={handleCTAClick}
-                    className="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white px-8 py-4 rounded-2xl text-xl font-bold transition-all duration-300 shadow-2xl"
-                  >
-                    להשארת פרטים
-                  </button>
-              </div>
               </div>
             </ScrollReveal>
           </div>
         </div>
 
         {/* Desktop version */}
-        <div 
-          className="hidden md:flex relative px-4 py-12 min-h-screen items-center"
+        <div className="hidden md:flex relative px-4 py-12 min-h-screen items-center">
+          {/* Background video */}
+          <div className="absolute inset-0 z-0 overflow-hidden">
+            <div style={{ position: "relative", paddingTop: "56.25%", height: "100%", width: "100%", overflow: "hidden" }}>
+              <iframe
+                src="https://iframe.mediadelivery.net/embed/399277/66a7fc53-e39d-41a8-b69f-6a115f09d411?autoplay=true&loop=true&muted=true&preload=true&responsive=true&controls=false&ui=false"
+                loading="eager"
           style={{
-            backgroundImage: "url('https://alexgorbachov.co.il/wp-content/uploads/2025/10/Alex-Pic1-1.jpg')",
-            backgroundSize: "cover",
-            backgroundPosition: "center right",
-            backgroundRepeat: "no-repeat"
-          }}
-        >
+                  border: 0,
+                  position: "absolute",
+                  top: 0,
+                  left: 0,
+                  height: "100%",
+                  width: "100%",
+                  pointerEvents: "none",
+                  overflow: "hidden"
+                }}
+                allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture;"
+                allowFullScreen
+              ></iframe>
+            </div>
+            {/* Temporary overlay to hide controls */}
+            {hideVideoControls && (
+              <div className="absolute inset-0 bg-black z-10"></div>
+            )}
+            {/* Dark overlay */}
+            <div className="absolute inset-0 bg-black/80"></div>
+          </div>
+
           <div className="container mx-auto max-w-7xl relative z-10">
-            <div className="grid md:grid-cols-2 gap-8 items-center">
-              {/* Left side - Content */}
-              <div className="md:pl-8 w-full">
+            <div className="flex flex-col items-center justify-center text-center">
                 <ScrollReveal delay={100}>
                   <div className="mb-6">
                     {/* Logo */}
                     <img 
                       src="https://alexgorbachov.co.il/wp-content/uploads/2024/01/בלאק-פריידי-אתר-_8_.webp"
                       alt="Alex Gorbachov Logo"
-                      className="h-16 mb-6"
-                    />
-                    
-                    <h2 className="text-4xl md:text-5xl font-bold leading-tight mb-4 text-right text-white">
-                      אם אנשים משלמים לך על המומחיות שלך<br />
-                      (יועץ/מאמן/מטפל/מאמן כושר/איש שיווק וכו…)
-                    </h2>
-                    
-                    <h2 className="text-4xl md:text-5xl font-bold leading-tight mb-6 text-right text-red-600">
-                      ואתה לא עושה לפחות 30,000 ש"ח בחודש
+                    className="h-20 mb-8 mx-auto"
+                  />
+                  
+                  <h2 className="text-5xl md:text-6xl font-bold leading-tight mb-6 text-center text-white">
+                    אם אנשים משלמים לך על המומחיות שלך<br />
+                    <span className="text-xl md:text-2xl font-normal text-gray-300">(יועץ/מאמן/מטפל/מאמן כושר/איש שיווק וכו…)</span>
+                  </h2>
+                  
+                  <h2 className="text-5xl md:text-6xl font-bold leading-tight mb-8 text-center text-red-600">
+                    ואתה לא עושה לפחות 30,000 ש"ח בחודש
                     </h2>
 
-                    <div className="bg-gradient-to-br from-gray-800/95 to-gray-900/95 backdrop-blur-sm border-4 border-red-600 rounded-3xl p-6 mb-8 shadow-2xl">
-                      <p className="text-2xl md:text-3xl font-black text-white text-right leading-tight">
-                        תמשיך לקרוא. יש סיכוי גדול שאני יכול לעזור לך.
-                      </p>
-                    </div>
-
-                  <div className="text-right">
-                    <button
-                        onClick={handleCTAClick}
-                        className="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white px-8 py-4 rounded-2xl text-xl md:text-2xl font-bold transition-all duration-300 shadow-2xl"
-                      >
-                        להשארת פרטים
-                    </button>
-                    </div>
+                  <div className="bg-gradient-to-br from-gray-800/95 to-gray-900/95 backdrop-blur-sm border-4 border-red-600 rounded-3xl p-8 mb-8 shadow-2xl max-w-4xl mx-auto">
+                    <p className="text-3xl md:text-4xl font-black text-white text-center leading-tight">
+                      תמשיך לקרוא. יש סיכוי גדול שאני יכול לעזור לך.
+                    </p>
+                  </div>
                   </div>
                 </ScrollReveal>
-              </div>
-              
-              {/* Right side - empty for image background */}
-              <div className="hidden md:block"></div>
             </div>
           </div>
         </div>
@@ -196,19 +265,107 @@ const AlexMeetingV2 = () => {
           </ScrollReveal>
 
           <ScrollReveal delay={200}>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
               {[
-                '862454766',
-                '862454816',
-                '862454853',
-                '862454964'
-              ].map((videoId, index) => (
+                {
+                  videoId: '798405282',
+                  quote: 'אלכס עזר לי להכפיל את המחזור החודשי שלי',
+                  keywords: ['הכפיל', 'מחזור החודשי'],
+                  conversionLine1: 'סוגרת 8 לקוחות',
+                  conversionLine2: 'מתוך 10 לידים'
+                },
+                {
+                  videoId: '798405315',
+                  quote: 'זאת סדנה שמחזירה את עצמה הרבה יותר מהר ממה שחשבתם',
+                  keywords: ['מחזירה את עצמה', 'הרבה יותר מהר'],
+                  conversionLine1: 'סוגרת 9 לקוחות',
+                  conversionLine2: 'מתוך 10 לידים'
+                },
+                {
+                  videoId: '798405359',
+                  quote: 'פתאום אתה מבין כמה אתה יכול להגיע הרבה יותר גבוה',
+                  keywords: ['הרבה יותר גבוה'],
+                  conversionLine1: 'סוגר 9 לקוחות',
+                  conversionLine2: 'מתוך 10 לידים'
+                }
+              ].map((item, index) => {
+                // Extract number and "לקוחות" from conversionLine1 and wrap with yellow background
+                const renderConversionLine1 = (text: string) => {
+                  const match = text.match(/(\d+)\s*(לקוחות)/);
+                  if (match) {
+                    const number = match[1];
+                    const customers = match[2];
+                    const parts = text.split(`${number} ${customers}`);
+                    return (
+                      <>
+                        {parts[0]}
+                        <span className="bg-yellow-400 text-black px-1 rounded">{number} {customers}</span>
+                        {parts[1]}
+                      </>
+                    );
+                  }
+                  return text;
+                };
+
+                // Render quote with highlighted keywords
+                const renderQuote = (quote: string, keywords: string[]) => {
+                  let result: (string | JSX.Element)[] = [quote];
+                  
+                  keywords.forEach((keyword, keywordIdx) => {
+                    const newResult: (string | JSX.Element)[] = [];
+                    result.forEach((part, partIdx) => {
+                      if (typeof part === 'string') {
+                        const parts = part.split(keyword);
+                        parts.forEach((p, pIdx) => {
+                          if (p) newResult.push(p);
+                          if (pIdx < parts.length - 1) {
+                            newResult.push(
+                              <span key={`kw-${keywordIdx}-${partIdx}-${pIdx}`} className="font-black text-red-400">
+                                {keyword}
+                              </span>
+                            );
+                          }
+                        });
+                      } else {
+                        newResult.push(part);
+                      }
+                    });
+                    result = newResult;
+                  });
+                  
+                  return <>{result}</>;
+                };
+
+                return (
                 <div key={index} className="group relative">
-                  {/* Video container */}
-                  <div className="relative rounded-3xl overflow-hidden shadow-2xl transition-all duration-300 group-hover:scale-[1.02] transform">
-                    <div style={{ padding: `${getAspectRatio(videoId)} 0 0 0`, position: "relative" }}>
+                  {/* Container with background */}
+                  <div className="relative rounded-3xl overflow-visible shadow-2xl transition-all duration-300 group-hover:scale-[1.02] transform bg-gradient-to-br from-blue-900/30 to-blue-800/30 backdrop-blur-sm border-2 border-blue-600/50 p-4 md:p-6">
+                    {/* Quote above video - diagonal and beautiful */}
+                    <div className="mb-6 text-center">
+                      <div className="relative inline-block transform -rotate-1">
+                        <div className="absolute inset-0 bg-gradient-to-br from-red-600/20 to-red-800/20 blur-xl rounded-2xl"></div>
+                        <p className="relative text-2xl md:text-3xl text-white font-medium leading-relaxed px-6 py-4 bg-gradient-to-br from-gray-800/90 to-gray-900/90 rounded-2xl border-2 border-red-600/50 shadow-2xl">
+                          "{renderQuote(item.quote, item.keywords)}"
+              </p>
+            </div>
+                    </div>
+
+                    {/* Video container */}
+                    <div className="relative rounded-3xl overflow-visible">
+                      {/* Conversion badge - positioned on corner, half on video, half in air */}
+                      <div className="absolute -top-2 -right-2 z-20 bg-gradient-to-br from-red-600 to-red-800 text-white rounded-2xl px-4 py-3 shadow-2xl border-2 border-white/30 transform rotate-3">
+                        <p className="text-base md:text-lg font-black text-center leading-tight">
+                          {renderConversionLine1(item.conversionLine1)}
+                        </p>
+                        <p className="text-sm md:text-base font-bold text-center leading-tight">
+                          {item.conversionLine2}
+                        </p>
+        </div>
+                      
+                      <div className="relative rounded-3xl overflow-hidden">
+                        <div style={{ padding: `${getAspectRatio(item.videoId)} 0 0 0`, position: "relative" }}>
                 <iframe
-                        src={`https://player.vimeo.com/video/${videoId}?autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0`}
+                            src={`https://player.vimeo.com/video/${item.videoId}?autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0`}
                   style={{
                     position: "absolute",
                     top: 0,
@@ -219,12 +376,15 @@ const AlexMeetingV2 = () => {
                   frameBorder="0"
                   allow="autoplay; fullscreen; picture-in-picture"
                   allowFullScreen
-                        className="relative z-0"
+                            className="relative z-0"
                 ></iframe>
               </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           </ScrollReveal>
         </div>
@@ -299,8 +459,9 @@ const AlexMeetingV2 = () => {
         </div>
       </section>
 
-      {/* Section 3 */}
+      {/* Section 3 - Alex Gorbachov */}
       <section 
+        id="alex-section"
         className="py-24 px-4 relative" 
         dir="rtl"
         style={{
