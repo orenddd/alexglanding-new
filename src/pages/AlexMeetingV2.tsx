@@ -7,6 +7,19 @@ const AlexMeetingV2 = () => {
   const [showForm, setShowForm] = useState(false);
   const [utmParams, setUtmParams] = useState<Record<string, string>>({});
 
+  // Portrait video IDs (vertical/portrait aspect ratio - approximately 3:4)
+  const portraitVideos = [
+    '823245479',
+    '798405315',
+    '798405282',
+    '798405359',
+    '798405389',
+    '798405421'
+  ];
+
+  const isPortrait = (videoId: string) => portraitVideos.includes(videoId);
+  const getAspectRatio = (videoId: string) => isPortrait(videoId) ? "133.33%" : "56.25%"; // 3:4 = 133.33% (portrait rectangle), 16:9 = 56.25% (landscape)
+
   const handleCTAClick = () => {
     setShowForm(true);
   };
@@ -154,23 +167,90 @@ const AlexMeetingV2 = () => {
         </div>
       </section>
 
+      {/* Testimonials Preview Section */}
+      <section 
+        className="py-24 px-4 relative overflow-hidden" 
+        dir="rtl"
+        style={{
+          backgroundImage: "linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('https://alexgorbachov.co.il/wp-content/uploads/2025/11/0001-8355789399454143388.webp')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+          backgroundAttachment: "fixed"
+        }}
+      >
+        {/* Decorative background elements */}
+        <div className="absolute inset-0 bg-gradient-to-br from-red-600/5 via-transparent to-red-800/5"></div>
+        <div className="absolute top-0 right-0 w-96 h-96 bg-red-600/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-red-800/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
+        
+        <div className="container mx-auto max-w-7xl relative z-10">
+          <ScrollReveal delay={100}>
+            <div className="text-center mb-16">
+              <h2 className="text-3xl md:text-5xl font-black text-white mb-4 leading-tight">
+                לפני שאתה ממשיך לקרוא,<br />
+                תראה מה יש לחבר׳ה האלה להגיד
+              </h2>
+              <div className="w-32 h-1 bg-gradient-to-r from-red-600 to-red-800 mx-auto mt-6"></div>
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal delay={200}>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+              {[
+                '862454766',
+                '862454816',
+                '862454853',
+                '862454964'
+              ].map((videoId, index) => (
+                <div key={index} className="group relative">
+                  {/* Video container */}
+                  <div className="relative rounded-3xl overflow-hidden shadow-2xl transition-all duration-300 group-hover:scale-[1.02] transform">
+                    <div style={{ padding: `${getAspectRatio(videoId)} 0 0 0`, position: "relative" }}>
+                <iframe
+                        src={`https://player.vimeo.com/video/${videoId}?autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0`}
+                  style={{
+                    position: "absolute",
+                    top: 0,
+                    left: 0,
+                    width: "100%",
+                    height: "100%"
+                  }}
+                  frameBorder="0"
+                  allow="autoplay; fullscreen; picture-in-picture"
+                  allowFullScreen
+                        className="relative z-0"
+                ></iframe>
+              </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
       {/* Section 1 - Combined */}
       <section className="py-24 px-4 bg-gradient-to-b from-white via-gray-50 to-white" dir="rtl">
         <div className="container mx-auto max-w-6xl">
           <ScrollReveal delay={100}>
+            <div className="text-center mb-12">
+              <h2 className="text-3xl md:text-5xl font-black text-black leading-tight mb-6">
+                אתה יודע לעשות את העבודה..<br />
+                יש לך <span className="text-red-600">ידע</span>, יש <span className="text-red-600">תוצאות</span>,<br />
+                ויש אנשים שכבר מודים לך על השינוי שעשית להם…
+              </h2>
+              <div className="w-32 h-1 bg-gradient-to-r from-red-600 to-red-800 mx-auto"></div>
+            </div>
+          </ScrollReveal>
+          
+          <ScrollReveal delay={200}>
             <div className="bg-white border-4 border-red-600 rounded-3xl p-8 md:p-16 shadow-2xl relative overflow-hidden">
               {/* Decorative background elements */}
               <div className="absolute top-0 right-0 w-64 h-64 bg-red-600/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
               <div className="absolute bottom-0 left-0 w-64 h-64 bg-red-600/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
               
               <div className="relative space-y-10">
-                <div>
-              <p className="text-2xl md:text-3xl text-black leading-relaxed mb-8">
-                    אתה יודע לעשות את העבודה..<br />
-                    יש לך <span className="font-black text-3xl md:text-4xl text-red-600">ידע</span>, יש <span className="font-black text-3xl md:text-4xl text-red-600">תוצאות</span>,<br />
-                    ויש אנשים שכבר מודים לך על השינוי שעשית להם…
-                  </p>
-                </div>
 
                 <div className="border-r-4 border-red-600 pr-6">
                   <p className="text-2xl md:text-3xl text-black leading-relaxed">
@@ -220,8 +300,18 @@ const AlexMeetingV2 = () => {
       </section>
 
       {/* Section 3 */}
-      <section className="py-24 px-4 bg-gradient-to-b from-black via-gray-900 to-black" dir="rtl">
-        <div className="container mx-auto max-w-7xl">
+      <section 
+        className="py-24 px-4 relative" 
+        dir="rtl"
+        style={{
+          backgroundImage: "linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('https://alexgorbachov.co.il/wp-content/uploads/2025/11/0001-8355789399454143388.webp')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+          backgroundAttachment: "fixed"
+        }}
+      >
+        <div className="container mx-auto max-w-7xl relative z-10">
           <ScrollReveal delay={100}>
             <div className="grid md:grid-cols-2 gap-12 items-center">
               {/* Image - Left side */}
@@ -268,28 +358,44 @@ const AlexMeetingV2 = () => {
       </section>
 
       {/* Section 4 */}
-      <section className="py-24 px-4 bg-gradient-to-b from-black via-gray-900 to-black" dir="rtl">
-        <div className="container mx-auto max-w-7xl">
+      <section 
+        className="py-24 px-4 relative" 
+        dir="rtl"
+        style={{
+          backgroundImage: "linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('https://alexgorbachov.co.il/wp-content/uploads/2025/11/0001-8355789399454143388.webp')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+          backgroundAttachment: "fixed"
+        }}
+      >
+        <div className="container mx-auto max-w-7xl relative z-10">
           <ScrollReveal delay={100}>
             <div className="space-y-12">
-              <div className="text-center space-y-6">
+              <div className="text-center space-y-8">
                 <h2 className="text-3xl md:text-5xl font-black text-white leading-tight">
                   אז אני אפנה לבעל העסק שבך -
             </h2>
+
+                <div className="bg-gradient-to-br from-red-600 to-red-800 border-4 border-red-700 rounded-3xl p-8 md:p-12 shadow-2xl">
+                  <p className="text-3xl md:text-5xl font-black text-white leading-tight text-center">
+                    <span className="text-yellow-300">אם אתה מבין שמכירות מכניסות כסף</span><br />
+                    <span className="text-yellow-300">ושכסף זה החמצן של העסק שלך…</span>
+                  </p>
+                </div>
+
                 <p className="text-2xl md:text-3xl text-white leading-relaxed max-w-4xl mx-auto">
-                  אם אתה מבין שמכירות מכניסות כסף וכסף זה <span className="font-black text-red-500">חמצן של העסק</span><br />
-                  עוד שנייה אני אתן לך אפשרות להשאיר פרטים..
+                  עוד רגע אני אתן לך אפשרות להשאיר פרטים,<br />
+                  אבל רגע לפני זה<br />
+                  אני רוצה שתראה עדויות<br />
+                  של כמה אנשים שבדיוק כמוך<br />
+                  היו במצב שהם לא הצליחו למכור מספיק<br />
+                  ותוך זמן קצר <span className="font-black text-red-400">(פחות מחודשיים)</span> הם התחילו למכור<br />
+                  בכמויות שהם באמת רוצים והיום הם מתחזקים עסקים אמיתיים.
                 </p>
               </div>
 
               <div className="bg-gradient-to-br from-gray-800/90 to-gray-900/90 backdrop-blur-sm border-4 border-red-600 rounded-3xl p-8 md:p-12 shadow-2xl">
-                <p className="text-xl md:text-2xl text-white leading-relaxed mb-8 text-center">
-                  אבל רגע לפני זה אני רוצה שתראה עדויות של כמה אנשים<br />
-                  שבדיוק כמוך היו במצב שהם לא הצליחו למכור מספיק<br />
-                  ותוך זמן קצר <span className="font-black text-red-400">(פחות מחודשיים)</span> הם התחילו למכור<br />
-                  בכמויות שהם באמת רוצים והיום הם מתחזקים<br />
-                  <span className="font-bold text-xl md:text-2xl">עסקים אמיתיים</span>.
-                </p>
 
                 {/* Large testimonial video */}
                 <div className="mb-8">
@@ -331,8 +437,18 @@ const AlexMeetingV2 = () => {
       </section>
 
       {/* Section 5 - Form */}
-      <section className="py-24 px-4 bg-gradient-to-b from-black to-gray-900" dir="rtl">
-        <div className="container mx-auto max-w-5xl">
+      <section 
+        className="py-24 px-4 relative" 
+        dir="rtl"
+        style={{
+          backgroundImage: "linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('https://alexgorbachov.co.il/wp-content/uploads/2025/11/0001-8355789399454143388.webp')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+          backgroundAttachment: "fixed"
+        }}
+      >
+        <div className="container mx-auto max-w-5xl relative z-10">
           <ScrollReveal delay={100}>
             <div className="relative">
               {/* Decorative background */}
@@ -373,8 +489,18 @@ const AlexMeetingV2 = () => {
       </section>
 
       {/* Testimonials Section */}
-      <section className="py-24 px-4 bg-gradient-to-b from-gray-900 via-black to-gray-900" dir="rtl">
-        <div className="container mx-auto max-w-7xl">
+      <section 
+        className="py-24 px-4 relative" 
+        dir="rtl"
+        style={{
+          backgroundImage: "linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('https://alexgorbachov.co.il/wp-content/uploads/2025/11/0001-8355789399454143388.webp')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+          backgroundAttachment: "fixed"
+        }}
+      >
+        <div className="container mx-auto max-w-7xl relative z-10">
           <ScrollReveal delay={100}>
             <div className="text-center mb-16">
               <h2 className="text-4xl md:text-6xl font-black text-white mb-4 leading-tight">
@@ -389,7 +515,7 @@ const AlexMeetingV2 = () => {
 
           {/* Video testimonials grid */}
           <ScrollReveal delay={200}>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 mb-16">
               {/* Landscape videos (16:9) */}
               {[
                 '862454766',
@@ -414,9 +540,8 @@ const AlexMeetingV2 = () => {
                 '798405608',
                 '823245479'
               ].map((videoId, index) => (
-                <div key={index} className="group relative bg-gray-900 rounded-2xl overflow-hidden shadow-2xl border-2 border-red-600 hover:border-red-500 transition-all duration-300 hover:scale-105 transform">
-                  <div className="absolute inset-0 bg-gradient-to-br from-red-600/0 to-red-600/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                  <div style={{ padding: "56.25% 0 0 0", position: "relative" }}>
+                <div key={index} className="group relative rounded-2xl overflow-hidden shadow-2xl transition-all duration-300 hover:scale-105 transform">
+                  <div style={{ padding: `${getAspectRatio(videoId)} 0 0 0`, position: "relative" }}>
                     <iframe
                       src={`https://player.vimeo.com/video/${videoId}?autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0`}
                       style={{
@@ -429,6 +554,7 @@ const AlexMeetingV2 = () => {
                       frameBorder="0"
                       allow="autoplay; fullscreen; picture-in-picture"
                       allowFullScreen
+                      className="relative z-0"
                     ></iframe>
                   </div>
                 </div>
