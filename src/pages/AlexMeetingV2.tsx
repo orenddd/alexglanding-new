@@ -482,14 +482,15 @@ const AlexMeetingV2 = () => {
 
                 {/* Large testimonial video */}
                 <div className="mb-8">
-                  <div className="bg-gray-900 rounded-3xl overflow-hidden shadow-2xl border-4 border-red-600 p-4 relative">
+                  <div className="bg-gray-900 rounded-3xl overflow-hidden shadow-2xl border-4 border-red-600 p-2 md:p-4 relative">
                     <div className="absolute inset-0 bg-gradient-to-br from-red-600/10 to-transparent pointer-events-none z-10"></div>
                     <LazyBunnyVideo
                       videoUrl="https://iframe.mediadelivery.net/embed/553656/c596a359-a5a2-47ea-ab73-b3d97f93b26f"
                       aspectRatio="56.25%"
                       alt="Testimonial video"
-                      loadOnClickOnly={true}
-                      className="rounded-3xl"
+                      loadOnClickOnly={false}
+                      autoplayOnVisible={false}
+                      className="rounded-2xl"
                     />
               </div>
             </div>
