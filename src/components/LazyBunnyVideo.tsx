@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 interface LazyBunnyVideoProps {
   /**
@@ -130,6 +131,7 @@ const LazyBunnyVideo: React.FC<LazyBunnyVideoProps> = ({
   className = '',
   iframeParams
 }) => {
+  const isMobile = useIsMobile();
   const [isLoaded, setIsLoaded] = useState(false);
   const [hasClicked, setHasClicked] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
@@ -158,14 +160,25 @@ const LazyBunnyVideo: React.FC<LazyBunnyVideoProps> = ({
     }
 
     // Create observer to load video when it enters viewport
+    // Use larger rootMargin on mobile for better performance (load earlier)
+    const rootMargin = isMobile ? '200px' : '100px';
+    
     observerRef.current = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setIsVisible(true);
             // Auto-load video when visible (unless explicitly click-only)
+            // Use requestIdleCallback for better performance on mobile
             if (!loadOnClickOnly) {
-              setIsLoaded(true);
+              if (typeof requestIdleCallback !== 'undefined') {
+                requestIdleCallback(() => {
+                  setIsLoaded(true);
+                }, { timeout: 2000 });
+              } else {
+                // Fallback for browsers without requestIdleCallback
+                setTimeout(() => setIsLoaded(true), 100);
+              }
             }
             
             // Disconnect observer once visible
@@ -176,7 +189,7 @@ const LazyBunnyVideo: React.FC<LazyBunnyVideoProps> = ({
         });
       },
       {
-        rootMargin: '100px', // Start loading 100px before entering viewport for smoother experience
+        rootMargin: rootMargin,
         threshold: 0.01 // Trigger as soon as any part is visible
       }
     );

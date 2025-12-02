@@ -54,17 +54,27 @@ const AlexMeetingV2 = () => {
   }, []);
 
   useEffect(() => {
+    let ticking = false;
+    
     const handleScroll = () => {
-      // Find the Alex Gorbachov section by ID
-      const alexSection = document.querySelector('#alex-section');
-      
-      if (alexSection) {
-        const alexSectionBottom = alexSection.getBoundingClientRect().bottom;
-        setShowFooter(alexSectionBottom < 0);
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          // Find the Alex Gorbachov section by ID
+          const alexSection = document.querySelector('#alex-section');
+          
+          if (alexSection) {
+            const alexSectionBottom = alexSection.getBoundingClientRect().bottom;
+            setShowFooter(alexSectionBottom < 0);
+          }
+          
+          ticking = false;
+        });
+        
+        ticking = true;
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -108,7 +118,7 @@ const AlexMeetingV2 = () => {
                 ואתה לא עושה לפחות 30,000 ש"ח בחודש
                 </h2>
 
-              <div className="bg-gradient-to-br from-gray-800/95 to-gray-900/95 backdrop-blur-sm border-4 border-red-600 rounded-3xl p-4 mb-6 shadow-2xl">
+              <div className={`bg-gradient-to-br from-gray-800/95 to-gray-900/95 ${isMobile ? 'backdrop-blur-none' : 'backdrop-blur-sm'} border-4 border-red-600 rounded-3xl p-4 mb-6 shadow-2xl`}>
                 <p className="text-lg md:text-3xl font-black text-white text-center leading-tight">
                   תמשיך לקרוא. יש סיכוי גדול שאני יכול לעזור לך.
                 </p>
@@ -151,7 +161,7 @@ const AlexMeetingV2 = () => {
                     ואתה לא עושה לפחות 30,000 ש"ח בחודש
                     </h2>
 
-                  <div className="bg-gradient-to-br from-gray-800/95 to-gray-900/95 backdrop-blur-sm border-4 border-red-600 rounded-3xl p-8 mb-8 shadow-2xl max-w-4xl mx-auto">
+                  <div className={`bg-gradient-to-br from-gray-800/95 to-gray-900/95 ${isMobile ? 'backdrop-blur-none' : 'backdrop-blur-sm'} border-4 border-red-600 rounded-3xl p-8 mb-8 shadow-2xl max-w-4xl mx-auto`}>
                     <p className="text-3xl md:text-4xl font-black text-white text-center leading-tight">
                       תמשיך לקרוא. יש סיכוי גדול שאני יכול לעזור לך.
                       </p>
@@ -172,7 +182,7 @@ const AlexMeetingV2 = () => {
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
-          backgroundAttachment: "fixed"
+          backgroundAttachment: isMobile ? "scroll" : "fixed"
         }}
       >
         {/* Decorative background elements */}
@@ -269,7 +279,7 @@ const AlexMeetingV2 = () => {
                 return (
                 <div key={index} className="group relative">
                   {/* Container with background */}
-                  <div className="relative rounded-3xl overflow-visible shadow-2xl transition-all duration-300 group-hover:scale-[1.02] transform bg-gradient-to-br from-blue-900/30 to-blue-800/30 backdrop-blur-sm border-2 border-blue-600/50 p-6 md:p-10">
+                  <div className={`relative rounded-3xl overflow-visible shadow-2xl ${isMobile ? '' : 'transition-all duration-300 group-hover:scale-[1.02]'} transform bg-gradient-to-br from-blue-900/30 to-blue-800/30 ${isMobile ? 'backdrop-blur-none' : 'backdrop-blur-sm'} border-2 border-blue-600/50 p-6 md:p-10`}>
                     {/* Quote above video - diagonal and beautiful */}
                     <div className="mb-8 md:mb-10 text-center">
                       <div className="relative inline-block transform -rotate-1">
@@ -391,7 +401,7 @@ const AlexMeetingV2 = () => {
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
-          backgroundAttachment: "fixed"
+          backgroundAttachment: isMobile ? "scroll" : "fixed"
         }}
       >
         <div className="container mx-auto max-w-7xl relative z-10">
@@ -449,7 +459,7 @@ const AlexMeetingV2 = () => {
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
-          backgroundAttachment: "fixed"
+          backgroundAttachment: isMobile ? "scroll" : "fixed"
         }}
       >
         <div className="container mx-auto max-w-7xl relative z-10">
@@ -478,7 +488,7 @@ const AlexMeetingV2 = () => {
                 </p>
               </div>
 
-              <div className="bg-gradient-to-br from-gray-800/90 to-gray-900/90 backdrop-blur-sm border-4 border-red-600 rounded-3xl p-8 md:p-12 shadow-2xl">
+              <div className={`bg-gradient-to-br from-gray-800/90 to-gray-900/90 ${isMobile ? 'backdrop-blur-none' : 'backdrop-blur-sm'} border-4 border-red-600 rounded-3xl p-8 md:p-12 shadow-2xl`}>
 
                 {/* Large testimonial video */}
                 <div className="mb-8">
@@ -521,7 +531,7 @@ const AlexMeetingV2 = () => {
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
-          backgroundAttachment: "fixed"
+          backgroundAttachment: isMobile ? "scroll" : "fixed"
         }}
       >
         <div className="container mx-auto max-w-5xl relative z-10">
@@ -552,7 +562,7 @@ const AlexMeetingV2 = () => {
                   <div className="pt-4">
                 <button
                   onClick={handleCTAClick}
-                      className="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white px-10 py-6 md:px-16 md:py-8 rounded-2xl text-xl md:text-2xl font-bold transition-all duration-300 shadow-2xl hover:shadow-red-600/50 hover:scale-105 transform"
+                      className={`bg-gradient-to-r from-red-600 to-red-700 ${isMobile ? '' : 'hover:from-red-500 hover:to-red-600 transition-all duration-300 hover:shadow-red-600/50 hover:scale-105'} text-white px-10 py-6 md:px-16 md:py-8 rounded-2xl text-xl md:text-2xl font-bold shadow-2xl transform`}
                 >
                       אני רוצה להשאיר פרטים
                 </button>
@@ -573,7 +583,7 @@ const AlexMeetingV2 = () => {
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
-          backgroundAttachment: "fixed"
+          backgroundAttachment: isMobile ? "scroll" : "fixed"
         }}
       >
         <div className="container mx-auto max-w-7xl relative z-10">
@@ -612,7 +622,7 @@ const AlexMeetingV2 = () => {
                 'https://iframe.mediadelivery.net/embed/553656/7d5f2ab6-837f-4fd7-b846-8aa6681b73c8',
                 'https://iframe.mediadelivery.net/embed/553656/dfe161a8-e2f3-4e63-8095-91fb2322f51d'
               ].map((videoUrl, index) => (
-                <div key={index} className="group relative rounded-2xl overflow-hidden shadow-2xl transition-all duration-300 hover:scale-105 transform">
+                <div key={index} className={`group relative rounded-2xl overflow-hidden shadow-2xl ${isMobile ? '' : 'transition-all duration-300 hover:scale-105'} transform`}>
                   <LazyBunnyVideo
                     videoUrl={videoUrl}
                     aspectRatio="56.25%"
@@ -628,7 +638,7 @@ const AlexMeetingV2 = () => {
 
           <ConditionalScrollReveal delay={300} isMobile={isMobile}>
             <div className="text-center">
-              <div className="bg-gradient-to-br from-gray-800/90 to-gray-900/90 backdrop-blur-sm border-4 border-red-600 rounded-3xl p-8 md:p-12 shadow-2xl max-w-3xl mx-auto">
+              <div className={`bg-gradient-to-br from-gray-800/90 to-gray-900/90 ${isMobile ? 'backdrop-blur-none' : 'backdrop-blur-sm'} border-4 border-red-600 rounded-3xl p-8 md:p-12 shadow-2xl max-w-3xl mx-auto`}>
                 <p className="text-2xl md:text-3xl font-black text-white mb-8">
                   תשאיר כאן פרטים 👇
                 </p>
@@ -656,7 +666,7 @@ const AlexMeetingV2 = () => {
               </div>
               <button
                 onClick={handleCTAClick}
-                className="bg-white hover:bg-gray-100 text-red-800 px-8 py-4 rounded-xl text-xl md:text-2xl font-bold transition-all duration-300 shadow-xl whitespace-nowrap"
+                className={`bg-white ${isMobile ? '' : 'hover:bg-gray-100 transition-all duration-300'} text-red-800 px-8 py-4 rounded-xl text-xl md:text-2xl font-bold shadow-xl whitespace-nowrap`}
               >
                 אני רוצה להשאיר פרטים!
               </button>
