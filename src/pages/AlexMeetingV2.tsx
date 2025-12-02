@@ -87,7 +87,7 @@ const AlexMeetingV2 = () => {
         dir="rtl"
       >
         {/* Mobile version */}
-        <div className="md:hidden relative px-4 pt-16 pb-8 min-h-screen overflow-hidden">
+        <div className="md:hidden relative px-4 py-12 min-h-[70vh] flex items-center overflow-hidden">
           {/* Background gradient */}
           <div className="absolute inset-0 z-0 bg-gradient-to-br from-gray-900 via-black to-red-900">
             {/* Additional gradient layers for depth */}
@@ -100,29 +100,35 @@ const AlexMeetingV2 = () => {
             }}></div>
           </div>
 
-          <div className="container mx-auto max-w-7xl relative z-10">
-              <div className="mb-8">
+          <div className="container mx-auto max-w-7xl relative z-10 w-full">
+              <div className="w-full">
                 {/* Logo */}
                 <img 
                   src="https://alexgorbachov.co.il/wp-content/uploads/2024/01/בלאק-פריידי-אתר-_8_.webp"
                   alt="Alex Gorbachov Logo"
-                className="h-12 mb-6 mx-auto"
+                className="h-10 mb-4 mx-auto"
               />
               
-              <h2 className="text-2xl md:text-5xl font-bold leading-tight mb-4 text-center text-white">
+              <h2 className="text-3xl font-bold leading-tight mb-3 text-center text-white">
                 אם אנשים משלמים לך על המומחיות שלך<br />
-                <span className="text-base md:text-xl font-normal text-gray-300">(יועץ/מאמן/מטפל/מאמן כושר/איש שיווק וכו…)</span>
+                <span className="text-base font-normal text-gray-300">(יועץ/מאמן/מטפל/מאמן כושר/איש שיווק וכו…)</span>
               </h2>
               
-              <h2 className="text-2xl md:text-5xl font-bold leading-tight mb-6 text-center text-red-600">
+              <h2 className="text-3xl font-bold leading-tight mb-4 text-center text-red-600">
                 ואתה לא עושה לפחות 30,000 ש"ח בחודש
                 </h2>
 
-              <div className={`bg-gradient-to-br from-gray-800/95 to-gray-900/95 ${isMobile ? 'backdrop-blur-none' : 'backdrop-blur-sm'} border-4 border-red-600 rounded-3xl p-4 mb-6 shadow-2xl`}>
-                <p className="text-lg md:text-3xl font-black text-white text-center leading-tight">
+              {isMobile ? (
+                <p className="text-2xl font-black text-white text-center leading-tight">
                   תמשיך לקרוא. יש סיכוי גדול שאני יכול לעזור לך.
                 </p>
-              </div>
+              ) : (
+                <div className={`bg-gradient-to-br from-gray-800/95 to-gray-900/95 backdrop-blur-sm border-4 border-red-600 rounded-3xl p-4 mb-6 shadow-2xl`}>
+                  <p className="text-lg md:text-3xl font-black text-white text-center leading-tight">
+                    תמשיך לקרוא. יש סיכוי גדול שאני יכול לעזור לך.
+                  </p>
+                </div>
+              )}
               </div>
           </div>
         </div>
@@ -192,12 +198,12 @@ const AlexMeetingV2 = () => {
         
         <div className="container mx-auto max-w-7xl relative z-10">
           <ConditionalScrollReveal delay={100} isMobile={isMobile}>
-            <div className="text-center mb-16">
-              <h2 className="text-3xl md:text-5xl font-black text-white mb-4 leading-tight">
+            <div className={`text-center ${isMobile ? 'mb-8' : 'mb-16'}`}>
+              <h2 className={`${isMobile ? 'text-xl' : 'text-3xl md:text-5xl'} font-black text-white ${isMobile ? 'mb-3' : 'mb-4'} leading-tight`}>
                 לפני שאתה ממשיך לקרוא,<br />
                 תראה מה יש לחבר׳ה האלה להגיד
               </h2>
-              <div className="w-32 h-1 bg-gradient-to-r from-red-600 to-red-800 mx-auto mt-6"></div>
+              <div className={`${isMobile ? 'w-24' : 'w-32'} h-1 bg-gradient-to-r from-red-600 to-red-800 mx-auto ${isMobile ? 'mt-4' : 'mt-6'}`}></div>
             </div>
           </ConditionalScrollReveal>
 
@@ -279,15 +285,21 @@ const AlexMeetingV2 = () => {
                 return (
                 <div key={index} className="group relative">
                   {/* Container with background */}
-                  <div className={`relative rounded-3xl overflow-visible shadow-2xl ${isMobile ? '' : 'transition-all duration-300 group-hover:scale-[1.02]'} transform bg-gradient-to-br from-blue-900/30 to-blue-800/30 ${isMobile ? 'backdrop-blur-none' : 'backdrop-blur-sm'} border-2 border-blue-600/50 p-6 md:p-10`}>
+                  <div className={`relative rounded-3xl overflow-visible shadow-2xl ${isMobile ? '' : 'transition-all duration-300 group-hover:scale-[1.02]'} transform ${isMobile ? 'bg-transparent border-0 p-0' : 'bg-gradient-to-br from-blue-900/30 to-blue-800/30 backdrop-blur-sm border-2 border-blue-600/50 p-6 md:p-10'}`}>
                     {/* Quote above video - diagonal and beautiful */}
-                    <div className="mb-8 md:mb-10 text-center">
-                      <div className="relative inline-block transform -rotate-1">
-                        <div className="absolute inset-0 bg-gradient-to-br from-red-600/20 to-red-800/20 blur-xl rounded-2xl"></div>
-                        <p className="relative text-3xl md:text-4xl text-white font-medium leading-relaxed px-8 py-6 bg-gradient-to-br from-gray-800/90 to-gray-900/90 rounded-2xl border-2 border-red-600/50 shadow-2xl">
+                    <div className={`${isMobile ? 'mb-4' : 'mb-8 md:mb-10'} text-center`}>
+                      {isMobile ? (
+                        <p className={`${isMobile ? 'text-xl' : 'text-3xl md:text-4xl'} text-white font-medium leading-relaxed`}>
                           "{renderQuote(item.quote, item.keywords)}"
+                        </p>
+                      ) : (
+                        <div className="relative inline-block transform -rotate-1">
+                          <div className="absolute inset-0 bg-gradient-to-br from-red-600/20 to-red-800/20 blur-xl rounded-2xl"></div>
+                          <p className="relative text-3xl md:text-4xl text-white font-medium leading-relaxed px-8 py-6 bg-gradient-to-br from-gray-800/90 to-gray-900/90 rounded-2xl border-2 border-red-600/50 shadow-2xl">
+                            "{renderQuote(item.quote, item.keywords)}"
               </p>
             </div>
+                      )}
                     </div>
 
                     {/* Video container */}
@@ -337,52 +349,52 @@ const AlexMeetingV2 = () => {
           </ConditionalScrollReveal>
           
           <ConditionalScrollReveal delay={200} isMobile={isMobile}>
-            <div className="bg-white border-4 border-red-600 rounded-3xl p-8 md:p-16 shadow-2xl relative overflow-hidden">
+            <div className={`bg-white ${isMobile ? 'border-2 rounded-2xl p-4' : 'border-4 border-red-600 rounded-3xl p-8 md:p-16'} shadow-2xl relative overflow-hidden`}>
               {/* Decorative background elements */}
               <div className="absolute top-0 right-0 w-64 h-64 bg-red-600/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
               <div className="absolute bottom-0 left-0 w-64 h-64 bg-red-600/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
               
               <div className="relative space-y-10">
 
-                <div className="border-r-4 border-red-600 pr-6">
-                  <p className="text-2xl md:text-3xl text-black leading-relaxed">
+                <div className={`${isMobile ? 'border-r-2 pr-3' : 'border-r-4 pr-6'} border-red-600`}>
+                  <p className={`${isMobile ? 'text-lg' : 'text-2xl md:text-3xl'} text-black leading-relaxed`}>
                     אבל בין מה שאתה יודע לעשות<br />
                     ובין מה שבאמת נכנס לחשבון הבנק שלך<br />
-                    יש <span className="font-black text-red-600 text-4xl md:text-5xl">פער</span> שמתחיל ונגמר במקום אחד: <span className="font-black text-red-600 text-4xl md:text-5xl">מכירות</span>.
+                    יש <span className={`font-black text-red-600 ${isMobile ? 'text-2xl' : 'text-4xl md:text-5xl'}`}>פער</span> שמתחיל ונגמר במקום אחד: <span className={`font-black text-red-600 ${isMobile ? 'text-2xl' : 'text-4xl md:text-5xl'}`}>מכירות</span>.
                   </p>
                 </div>
 
-                <div className="bg-gradient-to-br from-red-50 to-red-100 border-2 border-red-600 rounded-2xl p-8 shadow-lg">
-                  <p className="text-xl md:text-2xl text-black leading-relaxed">
+                <div className={`bg-gradient-to-br from-red-50 to-red-100 ${isMobile ? 'border rounded-xl p-4' : 'border-2 border-red-600 rounded-2xl p-8'} shadow-lg`}>
+                  <p className={`${isMobile ? 'text-base' : 'text-xl md:text-2xl'} text-black leading-relaxed`}>
                     רוב היועצים לא נתקעים בגלל שהמוצר שלהם לא מספיק טוב<br />
-                    הם נתקעים כי הם <span className="font-black text-red-700 text-2xl">לא יודעים לסגור לקוחות</span><br />
+                    הם נתקעים כי הם <span className={`font-black text-red-700 ${isMobile ? 'text-lg' : 'text-2xl'}`}>לא יודעים לסגור לקוחות</span><br />
                     בצורה טבעית, בלי לחץ,<br />
                     בלי "תן לי לחשוב",<br />
                     ובלי להרגיש שהם מוכרים את עצמם בזול.
                   </p>
                 </div>
 
-                <div className="space-y-6">
-                  <p className="text-2xl md:text-3xl text-black leading-relaxed">
-                    <span className="font-black text-red-600 text-3xl md:text-4xl">מכירות</span> היא היכולת לקחת אדם<br />
+                <div className={`${isMobile ? 'space-y-4' : 'space-y-6'}`}>
+                  <p className={`${isMobile ? 'text-lg' : 'text-2xl md:text-3xl'} text-black leading-relaxed`}>
+                    <span className={`font-black text-red-600 ${isMobile ? 'text-xl' : 'text-3xl md:text-4xl'}`}>מכירות</span> היא היכולת לקחת אדם<br />
                     שיש לו בעיה ולהוביל אותו להחלטה ברורה<br />
                     כדי לספק לו את הפתרון שהוא צריך.
                   </p>
 
-                  <p className="text-xl md:text-2xl text-gray-800 leading-relaxed">
+                  <p className={`${isMobile ? 'text-base' : 'text-xl md:text-2xl'} text-gray-800 leading-relaxed`}>
                     כשמיומנות המכירה חסרה, זה מורגש בכל מקום בעסק.<br />
-                    <span className="font-black text-red-600 text-2xl">היומן שלך לא באמת מלא</span>,<br />
+                    <span className={`font-black text-red-600 ${isMobile ? 'text-lg' : 'text-2xl'}`}>היומן שלך לא באמת מלא</span>,<br />
                     אתה מבזבז שעות על שיחות שבסוף לא נסגרות<br />
                     או שהם אומרים לך ״תן לי לחשוב על זה״ ולא חוזרים לעולם..
                   </p>
                 </div>
 
-                <div className="bg-gradient-to-br from-gray-100 to-gray-200 border-2 border-gray-400 rounded-2xl p-8 shadow-lg">
-                  <p className="text-xl md:text-2xl text-black leading-relaxed">
+                <div className={`bg-gradient-to-br from-gray-100 to-gray-200 ${isMobile ? 'border rounded-xl p-4' : 'border-2 border-gray-400 rounded-2xl p-8'} shadow-lg`}>
+                  <p className={`${isMobile ? 'text-base' : 'text-xl md:text-2xl'} text-black leading-relaxed`}>
                     עכשיו תראה,<br />
                     למכור מוצר שבו אתה המומחה בו <span className="font-black text-red-600">(הידע שלך זה המוצר)</span><br />
-                    <span className="font-black text-3xl md:text-4xl text-red-600">זו העסקה הכי קלה שיש!</span><br />
-                    מהסיבה הפשוטה שיש לך כבר בידול Built-In במוצר - <span className="font-black text-red-600 text-3xl">אתה</span>.
+                    <span className={`font-black ${isMobile ? 'text-xl' : 'text-3xl md:text-4xl'} text-red-600`}>זו העסקה הכי קלה שיש!</span><br />
+                    מהסיבה הפשוטה שיש לך כבר בידול Built-In במוצר - <span className={`font-black text-red-600 ${isMobile ? 'text-xl' : 'text-3xl'}`}>אתה</span>.
                   </p>
                 </div>
               </div>
@@ -429,18 +441,18 @@ const AlexMeetingV2 = () => {
                   <div className="w-24 h-1 bg-gradient-to-r from-red-600 to-red-800 mb-8 ml-auto"></div>
                 </div>
 
-                <div className="space-y-6">
-                  <p className="text-2xl md:text-3xl text-white leading-relaxed font-medium">
+                <div className={`${isMobile ? 'space-y-4' : 'space-y-6'}`}>
+                  <p className={`${isMobile ? 'text-base' : 'text-xl md:text-2xl'} text-white leading-relaxed font-medium`}>
                     בטח כבר ראית אותי לא מעט ברשתות.. בכתבות וכו׳<br />
                     ואתה יודע שכבר עזרתי <span className="font-black text-red-500">לאלפי עסקים</span> להכפיל ולשלש מחזורים.
                   </p>
 
-                  <div className="border-r-4 border-red-600 pr-6 py-4">
-                    <p className="text-xl md:text-2xl text-white leading-relaxed">
+                  <div className={`${isMobile ? 'border-r-2 pr-3 py-2' : 'border-r-4 border-red-600 pr-6 py-4'}`}>
+                    <p className={`${isMobile ? 'text-base' : 'text-xl md:text-2xl'} text-white leading-relaxed`}>
                       תראה בכנות, אני לא בא לשכנע אותך בשום דבר.<br />
                       <span className="font-bold text-red-400">אני ועוד אלפי בעלי עסקים יודעים</span> שמודל גורבצ׳וב למכירות עובד<br />
                       פעם אחרי פעם, בכל תעשייה שאתה יכול לחשוב עליה<br />
-                      <span className="font-black text-xl md:text-2xl">וכל אחד יכול לעשות את זה.</span>
+                      <span className={`font-black ${isMobile ? 'text-base' : 'text-xl md:text-2xl'}`}>וכל אחד יכול לעשות את זה.</span>
                     </p>
                   </div>
                 </div>
@@ -470,30 +482,46 @@ const AlexMeetingV2 = () => {
                   אז אני אפנה לבעל העסק שבך -
             </h2>
 
-                <div className="bg-gradient-to-br from-red-600 to-red-800 border-4 border-red-700 rounded-3xl p-8 md:p-12 shadow-2xl">
-                  <p className="text-3xl md:text-5xl font-black text-white leading-tight text-center">
-                    <span className="text-yellow-300">אם אתה מבין שמכירות מכניסות כסף</span><br />
-                    <span className="text-yellow-300">ושכסף זה החמצן של העסק שלך…</span>
-                  </p>
-                </div>
+                {isMobile ? (
+                  <div className="bg-gradient-to-br from-red-600 to-red-800 rounded-2xl p-4 mb-6">
+                    <p className="text-2xl font-black text-white leading-tight text-center">
+                      <span className="text-yellow-300">אם אתה מבין שמכירות מכניסות כסף</span><br />
+                      <span className="text-yellow-300">ושכסף זה החמצן של העסק שלך…</span>
+                    </p>
+              </div>
+                ) : (
+                  <div className="bg-gradient-to-br from-red-600 to-red-800 border-4 border-red-700 rounded-3xl p-8 md:p-12 shadow-2xl">
+                    <p className="text-3xl md:text-5xl font-black text-white leading-tight text-center">
+                      <span className="text-yellow-300">אם אתה מבין שמכירות מכניסות כסף</span><br />
+                      <span className="text-yellow-300">ושכסף זה החמצן של העסק שלך…</span>
+                    </p>
+            </div>
+                )}
 
-                <p className="text-2xl md:text-3xl text-white leading-relaxed max-w-4xl mx-auto">
-                  עוד רגע אני אתן לך אפשרות להשאיר פרטים,<br />
-                  אבל רגע לפני זה<br />
-                  אני רוצה שתראה עדויות<br />
-                  של כמה אנשים שבדיוק כמוך<br />
-                  היו במצב שהם לא הצליחו למכור מספיק<br />
-                  ותוך זמן קצר <span className="font-black text-red-400">(פחות מחודשיים)</span> הם התחילו למכור<br />
-                  בכמויות שהם באמת רוצים והיום הם מתחזקים עסקים אמיתיים.
+                <p className={`${isMobile ? 'text-lg' : 'text-2xl md:text-3xl'} text-white leading-relaxed ${isMobile ? '' : 'max-w-4xl mx-auto'}`}>
+                  {isMobile ? (
+                    <>
+                      עוד רגע אני אתן לך אפשרות להשאיר פרטים, אבל רגע לפני זה אני רוצה שתראה עדויות של כמה אנשים שבדיוק כמוך היו במצב שהם לא הצליחו למכור מספיק ותוך זמן קצר <span className="font-black text-red-400">(פחות מחודשיים)</span> הם התחילו למכור בכמויות שהם באמת רוצים והיום הם מתחזקים עסקים אמיתיים.
+                    </>
+                  ) : (
+                    <>
+                      עוד רגע אני אתן לך אפשרות להשאיר פרטים,<br />
+                      אבל רגע לפני זה<br />
+                      אני רוצה שתראה עדויות<br />
+                      של כמה אנשים שבדיוק כמוך<br />
+                      היו במצב שהם לא הצליחו למכור מספיק<br />
+                      ותוך זמן קצר <span className="font-black text-red-400">(פחות מחודשיים)</span> הם התחילו למכור<br />
+                      בכמויות שהם באמת רוצים והיום הם מתחזקים עסקים אמיתיים.
+                    </>
+                  )}
                 </p>
               </div>
 
-              <div className={`bg-gradient-to-br from-gray-800/90 to-gray-900/90 ${isMobile ? 'backdrop-blur-none' : 'backdrop-blur-sm'} border-4 border-red-600 rounded-3xl p-8 md:p-12 shadow-2xl`}>
-
-                {/* Large testimonial video */}
-                <div className="mb-8">
-                  <div className="bg-gray-900 rounded-3xl overflow-hidden shadow-2xl border-4 border-red-600 p-2 md:p-4 relative">
-                    <div className="absolute inset-0 bg-gradient-to-br from-red-600/10 to-transparent pointer-events-none z-10"></div>
+              {/* Mobile: No container, direct placement */}
+              {isMobile ? (
+                <>
+                  {/* Large testimonial video */}
+                  <div className="mb-6">
                     <LazyBunnyVideo
                       videoUrl="https://iframe.mediadelivery.net/embed/553656/c596a359-a5a2-47ea-ab73-b3d97f93b26f"
                       aspectRatio="56.25%"
@@ -502,21 +530,47 @@ const AlexMeetingV2 = () => {
                       autoplayOnVisible={false}
                       className="rounded-2xl"
                     />
-              </div>
-            </div>
+                  </div>
 
-                {/* WhatsApp messages image */}
-                <div className="mb-8 flex justify-center">
-                  <div className="relative">
-                    <div className="absolute -inset-2 bg-red-600/20 rounded-2xl blur-xl"></div>
+                  {/* WhatsApp messages image */}
+                  <div className="mb-6">
                     <img 
                       src="https://alexgorbachov.co.il/wp-content/uploads/2023/11/קולאז-ווטסאפ-לאורך.webp"
                       alt="הודעות וואטסאפ"
-                      className="relative max-w-full h-auto rounded-2xl shadow-2xl border-2 border-red-600"
+                      className="w-full h-auto rounded-2xl shadow-2xl"
                     />
                   </div>
+                </>
+              ) : (
+                <div className={`bg-gradient-to-br from-gray-800/90 to-gray-900/90 ${isMobile ? 'backdrop-blur-none' : 'backdrop-blur-sm'} border-4 border-red-600 rounded-3xl p-8 md:p-12 shadow-2xl`}>
+                  {/* Large testimonial video */}
+                  <div className="mb-8">
+                    <div className="bg-gray-900 rounded-3xl overflow-hidden shadow-2xl border-4 border-red-600 p-2 md:p-4 relative">
+                      <div className="absolute inset-0 bg-gradient-to-br from-red-600/10 to-transparent pointer-events-none z-10"></div>
+                      <LazyBunnyVideo
+                        videoUrl="https://iframe.mediadelivery.net/embed/553656/c596a359-a5a2-47ea-ab73-b3d97f93b26f"
+                        aspectRatio="56.25%"
+                        alt="Testimonial video"
+                        loadOnClickOnly={false}
+                        autoplayOnVisible={false}
+                        className="rounded-2xl"
+                      />
+                    </div>
+                  </div>
+
+                  {/* WhatsApp messages image */}
+                  <div className="mb-8 flex justify-center">
+                    <div className="relative">
+                      <div className="absolute -inset-2 bg-red-600/20 rounded-2xl blur-xl"></div>
+                      <img 
+                        src="https://alexgorbachov.co.il/wp-content/uploads/2023/11/קולאז-ווטסאפ-לאורך.webp"
+                        alt="הודעות וואטסאפ"
+                        className="relative max-w-full h-auto rounded-2xl shadow-2xl border-2 border-red-600"
+                      />
+                    </div>
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           </ConditionalScrollReveal>
         </div>
@@ -536,40 +590,62 @@ const AlexMeetingV2 = () => {
       >
         <div className="container mx-auto max-w-5xl relative z-10">
           <ConditionalScrollReveal delay={100} isMobile={isMobile}>
-            <div className="relative">
-              {/* Decorative background */}
-              <div className="absolute inset-0 bg-gradient-to-br from-red-600/10 via-gray-800 to-gray-900 rounded-3xl blur-2xl"></div>
-              
-              <div className="relative bg-gradient-to-br from-gray-800 to-gray-900 border-4 border-red-600 rounded-3xl p-8 md:p-16 shadow-2xl">
-                <div className="text-center space-y-8">
-                  <div>
-                    <h2 className="text-3xl md:text-4xl font-black text-white mb-6 leading-tight">
-                      תשאיר פרטים כאן והצוות שלי יחזור אליך
-                    </h2>
-                    <div className="w-32 h-1 bg-gradient-to-r from-red-600 to-red-800 mx-auto mb-6"></div>
-                    <p className="text-xl md:text-2xl text-gray-300 leading-relaxed mb-4">
-                      לבדוק התאמה <span className="text-white font-bold">(ללא התחייבות)</span><br />
-                      ולתת לך את כל הפרטים על התוכנית המלאה
-                    </p>
-                    <div className="inline-block bg-red-600/20 border-2 border-red-600 rounded-2xl px-8 py-4 mt-4">
-                      <p className="text-xl md:text-2xl text-white leading-relaxed font-bold">
-                        השלב הראשון זה בדיקת התאמה.
-                      </p>
-                    </div>
-                    <p className="text-xl md:text-2xl text-gray-300 mt-6">👇</p>
-                  </div>
-                  
-                  <div className="pt-4">
+            {isMobile ? (
+              <div className="text-center space-y-4">
+                <h2 className="text-2xl font-black text-white mb-4 leading-tight">
+                  תשאיר פרטים כאן והצוות שלי יחזור אליך
+                </h2>
+                <div className="w-24 h-1 bg-gradient-to-r from-red-600 to-red-800 mx-auto mb-4"></div>
+                <p className="text-base text-gray-300 leading-relaxed mb-3">
+                  לבדוק התאמה <span className="text-white font-bold">(ללא התחייבות)</span> ולתת לך את כל הפרטים על התוכנית המלאה
+                </p>
+                <p className="text-base text-white leading-relaxed font-bold mb-4">
+                  השלב הראשון זה בדיקת התאמה.
+                </p>
+                <p className="text-xl text-gray-300">👇</p>
                 <button
                   onClick={handleCTAClick}
-                      className={`bg-gradient-to-r from-red-600 to-red-700 ${isMobile ? '' : 'hover:from-red-500 hover:to-red-600 transition-all duration-300 hover:shadow-red-600/50 hover:scale-105'} text-white px-10 py-6 md:px-16 md:py-8 rounded-2xl text-xl md:text-2xl font-bold shadow-2xl transform`}
+                  className="bg-gradient-to-r from-red-600 to-red-700 text-white w-full py-4 rounded-xl text-lg font-bold shadow-xl"
                 >
-                      אני רוצה להשאיר פרטים
+                  אני רוצה להשאיר פרטים
                 </button>
+              </div>
+            ) : (
+              <div className="relative">
+                {/* Decorative background */}
+                <div className="absolute inset-0 bg-gradient-to-br from-red-600/10 via-gray-800 to-gray-900 rounded-3xl blur-2xl"></div>
+                
+                <div className="relative bg-gradient-to-br from-gray-800 to-gray-900 border-4 border-red-600 rounded-3xl p-8 md:p-16 shadow-2xl">
+                  <div className="text-center space-y-8">
+                    <div>
+                      <h2 className="text-3xl md:text-4xl font-black text-white mb-6 leading-tight">
+                        תשאיר פרטים כאן והצוות שלי יחזור אליך
+                      </h2>
+                      <div className="w-32 h-1 bg-gradient-to-r from-red-600 to-red-800 mx-auto mb-6"></div>
+                      <p className="text-xl md:text-2xl text-gray-300 leading-relaxed mb-4">
+                        לבדוק התאמה <span className="text-white font-bold">(ללא התחייבות)</span><br />
+                        ולתת לך את כל הפרטים על התוכנית המלאה
+                      </p>
+                      <div className="inline-block bg-red-600/20 border-2 border-red-600 rounded-2xl px-8 py-4 mt-4">
+                        <p className="text-xl md:text-2xl text-white leading-relaxed font-bold">
+                          השלב הראשון זה בדיקת התאמה.
+                        </p>
+                      </div>
+                      <p className="text-xl md:text-2xl text-gray-300 mt-6">👇</p>
+                    </div>
+                  
+                    <div className="pt-4">
+                      <button
+                        onClick={handleCTAClick}
+                        className="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 transition-all duration-300 hover:shadow-red-600/50 hover:scale-105 text-white px-10 py-6 md:px-16 md:py-8 rounded-2xl text-xl md:text-2xl font-bold shadow-2xl transform"
+                      >
+                        אני רוצה להשאיר פרטים
+                      </button>
+                    </div>
                   </div>
-                </div>
               </div>
             </div>
+            )}
           </ConditionalScrollReveal>
         </div>
       </section>
@@ -637,36 +713,50 @@ const AlexMeetingV2 = () => {
           </ConditionalScrollReveal>
 
           <ConditionalScrollReveal delay={300} isMobile={isMobile}>
-            <div className="text-center">
-              <div className={`bg-gradient-to-br from-gray-800/90 to-gray-900/90 ${isMobile ? 'backdrop-blur-none' : 'backdrop-blur-sm'} border-4 border-red-600 rounded-3xl p-8 md:p-12 shadow-2xl max-w-3xl mx-auto`}>
-                <p className="text-2xl md:text-3xl font-black text-white mb-8">
+            {isMobile ? (
+              <div className="text-center space-y-4">
+                <p className="text-xl font-black text-white mb-4">
                   תשאיר כאן פרטים 👇
                 </p>
                 <button
                   onClick={handleCTAClick}
-                  className="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white px-10 py-6 md:px-16 md:py-8 rounded-2xl text-xl md:text-2xl font-bold transition-all duration-300 shadow-2xl hover:shadow-red-600/50 hover:scale-105 transform"
+                  className="bg-gradient-to-r from-red-600 to-red-700 text-white w-full py-4 rounded-xl text-lg font-bold shadow-xl"
                 >
                   אני רוצה להשאיר פרטים
                 </button>
               </div>
+            ) : (
+              <div className="text-center">
+                <div className={`bg-gradient-to-br from-gray-800/90 to-gray-900/90 backdrop-blur-sm border-4 border-red-600 rounded-3xl p-8 md:p-12 shadow-2xl max-w-3xl mx-auto`}>
+                  <p className="text-2xl md:text-3xl font-black text-white mb-8">
+                    תשאיר כאן פרטים 👇
+                  </p>
+              <button
+                onClick={handleCTAClick}
+                    className="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 transition-all duration-300 hover:shadow-red-600/50 hover:scale-105 text-white px-10 py-6 md:px-16 md:py-8 rounded-2xl text-xl md:text-2xl font-bold shadow-2xl transform"
+              >
+                    אני רוצה להשאיר פרטים
+              </button>
             </div>
-            </ConditionalScrollReveal>
+              </div>
+            )}
+          </ConditionalScrollReveal>
         </div>
       </section>
 
       {/* Sticky Footer */}
       {showFooter && (
-        <div className="fixed bottom-0 left-0 right-0 bg-gradient-to-r from-red-800 to-red-900 border-t-4 border-red-600 shadow-2xl z-50 animate-in slide-in-from-bottom duration-300" dir="rtl">
-          <div className="container mx-auto px-4 py-4">
+        <div className={`fixed bottom-0 left-0 right-0 bg-gradient-to-r from-red-800 to-red-900 ${isMobile ? 'border-t-2' : 'border-t-4'} border-red-600 shadow-2xl z-50 animate-in slide-in-from-bottom duration-300`} dir="rtl">
+          <div className={`container mx-auto px-4 ${isMobile ? 'py-2' : 'py-4'}`}>
             <div className="flex flex-col md:flex-row items-center justify-between gap-4">
               <div className="text-center md:text-right">
-                <p className="text-xl md:text-2xl font-black text-white">
+                <p className={`${isMobile ? 'text-sm' : 'text-xl md:text-2xl'} font-black text-white`}>
                   בדיקת התאמה ללא התחייבות
                 </p>
               </div>
               <button
                 onClick={handleCTAClick}
-                className={`bg-white ${isMobile ? '' : 'hover:bg-gray-100 transition-all duration-300'} text-red-800 px-8 py-4 rounded-xl text-xl md:text-2xl font-bold shadow-xl whitespace-nowrap`}
+                className={`bg-white ${isMobile ? 'text-base px-4 py-2' : 'hover:bg-gray-100 transition-all duration-300 text-xl md:text-2xl px-8 py-4'} text-red-800 rounded-xl font-bold shadow-xl whitespace-nowrap`}
               >
                 אני רוצה להשאיר פרטים!
               </button>
