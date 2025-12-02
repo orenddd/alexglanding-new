@@ -117,9 +117,9 @@ const AlexMeetingV2 = () => {
           {/* Background video */}
           <div className="absolute inset-0 z-0 overflow-hidden">
             <iframe
-              src="https://iframe.mediadelivery.net/embed/399277/66a7fc53-e39d-41a8-b69f-6a115f09d411?autoplay=true&loop=true&muted=true&preload=true&responsive=true&controls=false&ui=false"
+              src="https://iframe.mediadelivery.net/embed/553656/c596a359-a5a2-47ea-ab73-b3d97f93b26f?autoplay=true&loop=true&muted=true&controls=false&responsive=true"
               loading="eager"
-              style={{
+          style={{
                 border: 0,
                 position: "absolute",
                 top: "50%",
@@ -178,7 +178,7 @@ const AlexMeetingV2 = () => {
           <div className="absolute inset-0 z-0 overflow-hidden">
             <div style={{ position: "relative", paddingTop: "56.25%", height: "100%", width: "100%", overflow: "hidden" }}>
               <iframe
-                src="https://iframe.mediadelivery.net/embed/399277/66a7fc53-e39d-41a8-b69f-6a115f09d411?autoplay=true&loop=true&muted=true&preload=true&responsive=true&controls=false&ui=false"
+                src="https://iframe.mediadelivery.net/embed/553656/c596a359-a5a2-47ea-ab73-b3d97f93b26f?autoplay=true&loop=true&muted=true&controls=false&responsive=true"
                 loading="eager"
           style={{
                   border: 0,
@@ -266,21 +266,21 @@ const AlexMeetingV2 = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
               {[
                 {
-                  videoId: '798405282',
+                  videoUrl: 'https://iframe.mediadelivery.net/embed/553656/6a666bf1-0596-42f4-8a7d-dcb22a0af771',
                   quote: 'אלכס עזר לי להכפיל את המחזור החודשי שלי',
                   keywords: ['הכפיל', 'מחזור החודשי'],
                   conversionLine1: 'סוגרת 8 לקוחות',
                   conversionLine2: 'מתוך 10 לידים'
                 },
                 {
-                  videoId: '798405315',
+                  videoUrl: 'https://iframe.mediadelivery.net/embed/553656/435b9f06-1a14-4351-8e70-998c17786c76',
                   quote: 'זאת סדנה שמחזירה את עצמה הרבה יותר מהר ממה שחשבתם',
                   keywords: ['מחזירה את עצמה', 'הרבה יותר מהר'],
                   conversionLine1: 'סוגרת 9 לקוחות',
                   conversionLine2: 'מתוך 10 לידים'
                 },
                 {
-                  videoId: '798405359',
+                  videoUrl: 'https://iframe.mediadelivery.net/embed/553656/49c25dd7-d9af-415e-b695-c23738ec23ff',
                   quote: 'פתאום אתה מבין כמה אתה יכול להגיע הרבה יותר גבוה',
                   keywords: ['הרבה יותר גבוה'],
                   conversionLine1: 'סוגר 9 לקוחות',
@@ -337,12 +337,12 @@ const AlexMeetingV2 = () => {
                 return (
                 <div key={index} className="group relative">
                   {/* Container with background */}
-                  <div className="relative rounded-3xl overflow-visible shadow-2xl transition-all duration-300 group-hover:scale-[1.02] transform bg-gradient-to-br from-blue-900/30 to-blue-800/30 backdrop-blur-sm border-2 border-blue-600/50 p-4 md:p-6">
+                  <div className="relative rounded-3xl overflow-visible shadow-2xl transition-all duration-300 group-hover:scale-[1.02] transform bg-gradient-to-br from-blue-900/30 to-blue-800/30 backdrop-blur-sm border-2 border-blue-600/50 p-6 md:p-10">
                     {/* Quote above video - diagonal and beautiful */}
-                    <div className="mb-6 text-center">
+                    <div className="mb-8 md:mb-10 text-center">
                       <div className="relative inline-block transform -rotate-1">
                         <div className="absolute inset-0 bg-gradient-to-br from-red-600/20 to-red-800/20 blur-xl rounded-2xl"></div>
-                        <p className="relative text-2xl md:text-3xl text-white font-medium leading-relaxed px-6 py-4 bg-gradient-to-br from-gray-800/90 to-gray-900/90 rounded-2xl border-2 border-red-600/50 shadow-2xl">
+                        <p className="relative text-3xl md:text-4xl text-white font-medium leading-relaxed px-8 py-6 bg-gradient-to-br from-gray-800/90 to-gray-900/90 rounded-2xl border-2 border-red-600/50 shadow-2xl">
                           "{renderQuote(item.quote, item.keywords)}"
               </p>
             </div>
@@ -351,19 +351,19 @@ const AlexMeetingV2 = () => {
                     {/* Video container */}
                     <div className="relative rounded-3xl overflow-visible">
                       {/* Conversion badge - positioned on corner, half on video, half in air */}
-                      <div className="absolute -top-2 -right-2 z-20 bg-gradient-to-br from-red-600 to-red-800 text-white rounded-2xl px-4 py-3 shadow-2xl border-2 border-white/30 transform rotate-3">
-                        <p className="text-base md:text-lg font-black text-center leading-tight">
+                      <div className="absolute -top-3 -right-3 z-20 bg-gradient-to-br from-red-600 to-red-800 text-white rounded-2xl px-5 py-4 md:px-6 md:py-5 shadow-2xl border-2 border-white/30 transform rotate-3">
+                        <p className="text-lg md:text-xl font-black text-center leading-tight">
                           {renderConversionLine1(item.conversionLine1)}
                         </p>
-                        <p className="text-sm md:text-base font-bold text-center leading-tight">
+                        <p className="text-base md:text-lg font-bold text-center leading-tight">
                           {item.conversionLine2}
                         </p>
         </div>
                       
                       <div className="relative rounded-3xl overflow-hidden">
-                        <div style={{ padding: `${getAspectRatio(item.videoId)} 0 0 0`, position: "relative" }}>
+              <div style={{ padding: "133.33% 0 0 0", position: "relative" }}>
                 <iframe
-                            src={`https://player.vimeo.com/video/${item.videoId}?autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0`}
+                            src={`${item.videoUrl}?autoplay=true&loop=true&muted=true&controls=false&responsive=true`}
                   style={{
                     position: "absolute",
                     top: 0,
@@ -562,7 +562,7 @@ const AlexMeetingV2 = () => {
                     <div className="absolute inset-0 bg-gradient-to-br from-red-600/10 to-transparent pointer-events-none"></div>
                     <div style={{ padding: "56.25% 0 0 0", position: "relative" }}>
                   <iframe
-                        src="https://player.vimeo.com/video/921965863?title=0&byline=0&portrait=0"
+                        src="https://iframe.mediadelivery.net/embed/553656/c596a359-a5a2-47ea-ab73-b3d97f93b26f?autoplay=true&loop=true&muted=true&controls=false&responsive=true"
                         style={{
                           position: "absolute",
                           top: 0,
@@ -677,32 +677,28 @@ const AlexMeetingV2 = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 mb-16">
               {/* Landscape videos (16:9) */}
               {[
-                '862454766',
-                '862454816',
-                '862454853',
-                '862454964',
-                '862454942',
-                '862454884',
-                '862454999',
-                '862455035',
-                '862455076',
-                '862455120',
-                '798405282',
-                '798405315',
-                '798405359',
-                '798405455',
-                '798405421',
-                '798405389',
-                '798405495',
-                '798405530',
-                '798405566',
-                '798405608',
-                '823245479'
-              ].map((videoId, index) => (
+                'https://iframe.mediadelivery.net/embed/553656/9ac76fba-e692-4147-924c-4775c2aef0f0',
+                'https://iframe.mediadelivery.net/embed/553656/c20492f2-93cd-4d8f-a23c-c38b420e5d69',
+                'https://iframe.mediadelivery.net/embed/553656/3d1a13f0-1bba-4a96-a485-e59a8838b24f',
+                'https://iframe.mediadelivery.net/embed/553656/40be6bf2-b8b5-4aa4-ad60-48c553c09a73',
+                'https://iframe.mediadelivery.net/embed/553656/5004200c-52f3-4b39-b07b-ed44c1035e6e',
+                'https://iframe.mediadelivery.net/embed/553656/3d06ef52-e0c7-4baf-b51d-3e475b0be786',
+                'https://iframe.mediadelivery.net/embed/553656/63655935-2035-4b1a-a04b-57bc511368cd',
+                'https://iframe.mediadelivery.net/embed/553656/bc06bed3-5415-4406-b544-86ad5181aa7f',
+                'https://iframe.mediadelivery.net/embed/553656/c879cb4f-f742-46d8-be5b-62597f7e82ce',
+                'https://iframe.mediadelivery.net/embed/553656/435b9f06-1a14-4351-8e70-998c17786c76',
+                'https://iframe.mediadelivery.net/embed/553656/435b9f06-1a14-4351-8e70-998c17786c76',
+                'https://iframe.mediadelivery.net/embed/553656/cc74f684-bd74-40ae-b3dc-b4af9b5505ae',
+                'https://iframe.mediadelivery.net/embed/553656/1651a6f4-6456-4fde-b282-cd4ae8e66050',
+                'https://iframe.mediadelivery.net/embed/553656/317a3028-1a82-4e66-8adf-0575d1c7bf86',
+                'https://iframe.mediadelivery.net/embed/553656/cf8183fb-9585-4448-ab54-eabf0945db12',
+                'https://iframe.mediadelivery.net/embed/553656/7d5f2ab6-837f-4fd7-b846-8aa6681b73c8',
+                'https://iframe.mediadelivery.net/embed/553656/dfe161a8-e2f3-4e63-8095-91fb2322f51d'
+              ].map((videoUrl, index) => (
                 <div key={index} className="group relative rounded-2xl overflow-hidden shadow-2xl transition-all duration-300 hover:scale-105 transform">
-                  <div style={{ padding: `${getAspectRatio(videoId)} 0 0 0`, position: "relative" }}>
+                  <div style={{ padding: "56.25% 0 0 0", position: "relative" }}>
                     <iframe
-                      src={`https://player.vimeo.com/video/${videoId}?autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0`}
+                      src={`${videoUrl}?autoplay=true&loop=true&muted=true&controls=false&responsive=true`}
                       style={{
                         position: "absolute",
                         top: 0,
