@@ -1,12 +1,22 @@
-import { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import ScrollReveal from "@/components/ScrollReveal";
 import MultiStepForm from "@/components/MultiStepForm";
+import { useIsMobile } from "@/hooks/use-mobile";
+import LazyBunnyVideo from "@/components/LazyBunnyVideo";
+
+// Conditional ScrollReveal wrapper - only show animation on desktop
+const ConditionalScrollReveal = ({ children, delay = 0, isMobile = false }: { children: React.ReactNode; delay?: number; isMobile?: boolean }) => {
+  if (isMobile) {
+    return <>{children}</>;
+  }
+  return <ScrollReveal delay={delay}>{children}</ScrollReveal>;
+};
 
 const AlexMeetingV2 = () => {
+  const isMobile = useIsMobile();
   const [showFooter, setShowFooter] = useState(false);
   const [showForm, setShowForm] = useState(false);
   const [utmParams, setUtmParams] = useState<Record<string, string>>({});
-  const [hideVideoControls, setHideVideoControls] = useState(true);
 
   // Portrait video IDs (vertical/portrait aspect ratio - approximately 3:4)
   const portraitVideos = [
@@ -58,52 +68,6 @@ const AlexMeetingV2 = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  useEffect(() => {
-    // Hide video player controls immediately
-    const style = document.createElement('style');
-    style.textContent = `
-      iframe[src*="mediadelivery.net"] {
-        overflow: hidden !important;
-      }
-      iframe[src*="mediadelivery.net"] * {
-        pointer-events: none !important;
-      }
-    `;
-    document.head.appendChild(style);
-    
-    // Also hide controls by selecting elements inside iframe (if accessible)
-    const hideControls = () => {
-      const iframes = document.querySelectorAll('iframe[src*="mediadelivery.net"]');
-      iframes.forEach(iframe => {
-        try {
-          const iframeDoc = (iframe as HTMLIFrameElement).contentDocument || 
-                           (iframe as HTMLIFrameElement).contentWindow?.document;
-          if (iframeDoc) {
-            const controls = iframeDoc.querySelectorAll('[class*="control"], [class*="player-control"], [id*="control"]');
-            controls.forEach(control => {
-              (control as HTMLElement).style.display = 'none';
-            });
-          }
-        } catch (e) {
-          // Cross-origin restriction, can't access iframe content
-        }
-      });
-    };
-    
-    // Try to hide controls immediately and after a short delay
-    hideControls();
-    setTimeout(hideControls, 100);
-    setTimeout(hideControls, 500);
-    
-    // Hide controls overlay after video starts playing
-    setTimeout(() => {
-      setHideVideoControls(false);
-    }, 1500);
-    
-    return () => {
-      document.head.removeChild(style);
-    };
-  }, []);
 
   return (
     <div className="min-h-screen bg-black text-white">
@@ -114,97 +78,62 @@ const AlexMeetingV2 = () => {
       >
         {/* Mobile version */}
         <div className="md:hidden relative px-4 pt-16 pb-8 min-h-screen overflow-hidden">
-          {/* Background video */}
-          <div className="absolute inset-0 z-0 overflow-hidden">
-            <iframe
-              src="https://iframe.mediadelivery.net/embed/553656/c596a359-a5a2-47ea-ab73-b3d97f93b26f?autoplay=true&loop=true&muted=true&controls=false&responsive=true"
-              loading="eager"
-          style={{
-                border: 0,
-                position: "absolute",
-                top: "50%",
-                left: "50%",
-                width: "100vw",
-                height: "56.25vw",
-                minWidth: "177.78vh",
-                minHeight: "100vh",
-                transform: "translate(-50%, -50%)",
-                pointerEvents: "none",
-                overflow: "hidden"
-              }}
-              allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture;"
-              allowFullScreen
-            ></iframe>
-            {/* Temporary overlay to hide controls */}
-            {hideVideoControls && (
-              <div className="absolute inset-0 bg-black z-10"></div>
-            )}
-            {/* Dark overlay */}
-            <div className="absolute inset-0 bg-black/80"></div>
+          {/* Background gradient */}
+          <div className="absolute inset-0 z-0 bg-gradient-to-br from-gray-900 via-black to-red-900">
+            {/* Additional gradient layers for depth */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+            <div className="absolute inset-0 bg-gradient-to-r from-red-900/20 via-transparent to-transparent"></div>
+            {/* Subtle pattern overlay */}
+            <div className="absolute inset-0 opacity-10" style={{
+              backgroundImage: `radial-gradient(circle at 2px 2px, rgba(255,255,255,0.15) 1px, transparent 0)`,
+              backgroundSize: '40px 40px'
+            }}></div>
           </div>
 
           <div className="container mx-auto max-w-7xl relative z-10">
-            <ScrollReveal delay={100}>
               <div className="mb-8">
                 {/* Logo */}
                 <img 
                   src="https://alexgorbachov.co.il/wp-content/uploads/2024/01/בלאק-פריידי-אתר-_8_.webp"
                   alt="Alex Gorbachov Logo"
-                  className="h-12 mb-6 mx-auto"
-                />
-                
-                <h2 className="text-2xl md:text-5xl font-bold leading-tight mb-4 text-center text-white">
-                  אם אנשים משלמים לך על המומחיות שלך<br />
-                  <span className="text-base md:text-xl font-normal text-gray-300">(יועץ/מאמן/מטפל/מאמן כושר/איש שיווק וכו…)</span>
-                </h2>
-                
-                <h2 className="text-2xl md:text-5xl font-bold leading-tight mb-6 text-center text-red-600">
-                  ואתה לא עושה לפחות 30,000 ש"ח בחודש
+                className="h-12 mb-6 mx-auto"
+              />
+              
+              <h2 className="text-2xl md:text-5xl font-bold leading-tight mb-4 text-center text-white">
+                אם אנשים משלמים לך על המומחיות שלך<br />
+                <span className="text-base md:text-xl font-normal text-gray-300">(יועץ/מאמן/מטפל/מאמן כושר/איש שיווק וכו…)</span>
+              </h2>
+              
+              <h2 className="text-2xl md:text-5xl font-bold leading-tight mb-6 text-center text-red-600">
+                ואתה לא עושה לפחות 30,000 ש"ח בחודש
                 </h2>
 
-                <div className="bg-gradient-to-br from-gray-800/95 to-gray-900/95 backdrop-blur-sm border-4 border-red-600 rounded-3xl p-4 mb-6 shadow-2xl">
-                  <p className="text-lg md:text-3xl font-black text-white text-center leading-tight">
-                    תמשיך לקרוא. יש סיכוי גדול שאני יכול לעזור לך.
-                  </p>
-                </div>
+              <div className="bg-gradient-to-br from-gray-800/95 to-gray-900/95 backdrop-blur-sm border-4 border-red-600 rounded-3xl p-4 mb-6 shadow-2xl">
+                <p className="text-lg md:text-3xl font-black text-white text-center leading-tight">
+                  תמשיך לקרוא. יש סיכוי גדול שאני יכול לעזור לך.
+                </p>
               </div>
-            </ScrollReveal>
+              </div>
           </div>
         </div>
 
         {/* Desktop version */}
         <div className="hidden md:flex relative px-4 py-12 min-h-screen items-center">
-          {/* Background video */}
-          <div className="absolute inset-0 z-0 overflow-hidden">
-            <div style={{ position: "relative", paddingTop: "56.25%", height: "100%", width: "100%", overflow: "hidden" }}>
-              <iframe
-                src="https://iframe.mediadelivery.net/embed/553656/c596a359-a5a2-47ea-ab73-b3d97f93b26f?autoplay=true&loop=true&muted=true&controls=false&responsive=true"
-                loading="eager"
-          style={{
-                  border: 0,
-                  position: "absolute",
-                  top: 0,
-                  left: 0,
-                  height: "100%",
-                  width: "100%",
-                  pointerEvents: "none",
-                  overflow: "hidden"
-                }}
-                allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture;"
-                allowFullScreen
-              ></iframe>
-            </div>
-            {/* Temporary overlay to hide controls */}
-            {hideVideoControls && (
-              <div className="absolute inset-0 bg-black z-10"></div>
-            )}
-            {/* Dark overlay */}
-            <div className="absolute inset-0 bg-black/80"></div>
+          {/* Background gradient */}
+          <div className="absolute inset-0 z-0 bg-gradient-to-br from-gray-900 via-black to-red-900">
+            {/* Additional gradient layers for depth */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+            <div className="absolute inset-0 bg-gradient-to-r from-red-900/20 via-transparent to-transparent"></div>
+            {/* Subtle pattern overlay */}
+            <div className="absolute inset-0 opacity-10" style={{
+              backgroundImage: `radial-gradient(circle at 2px 2px, rgba(255,255,255,0.15) 1px, transparent 0)`,
+              backgroundSize: '40px 40px'
+            }}></div>
           </div>
 
           <div className="container mx-auto max-w-7xl relative z-10">
             <div className="flex flex-col items-center justify-center text-center">
-                <ScrollReveal delay={100}>
+                <ConditionalScrollReveal delay={100} isMobile={isMobile}>
                   <div className="mb-6">
                     {/* Logo */}
                     <img 
@@ -225,10 +154,10 @@ const AlexMeetingV2 = () => {
                   <div className="bg-gradient-to-br from-gray-800/95 to-gray-900/95 backdrop-blur-sm border-4 border-red-600 rounded-3xl p-8 mb-8 shadow-2xl max-w-4xl mx-auto">
                     <p className="text-3xl md:text-4xl font-black text-white text-center leading-tight">
                       תמשיך לקרוא. יש סיכוי גדול שאני יכול לעזור לך.
-                    </p>
+                      </p>
+                    </div>
                   </div>
-                  </div>
-                </ScrollReveal>
+                </ConditionalScrollReveal>
             </div>
           </div>
         </div>
@@ -252,7 +181,7 @@ const AlexMeetingV2 = () => {
         <div className="absolute bottom-0 left-0 w-96 h-96 bg-red-800/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
         
         <div className="container mx-auto max-w-7xl relative z-10">
-          <ScrollReveal delay={100}>
+          <ConditionalScrollReveal delay={100} isMobile={isMobile}>
             <div className="text-center mb-16">
               <h2 className="text-3xl md:text-5xl font-black text-white mb-4 leading-tight">
                 לפני שאתה ממשיך לקרוא,<br />
@@ -260,13 +189,14 @@ const AlexMeetingV2 = () => {
               </h2>
               <div className="w-32 h-1 bg-gradient-to-r from-red-600 to-red-800 mx-auto mt-6"></div>
             </div>
-          </ScrollReveal>
+          </ConditionalScrollReveal>
 
-          <ScrollReveal delay={200}>
+          <ConditionalScrollReveal delay={200} isMobile={isMobile}>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
               {[
                 {
                   videoUrl: 'https://iframe.mediadelivery.net/embed/553656/6a666bf1-0596-42f4-8a7d-dcb22a0af771',
+                  thumbnailUrl: 'https://vz-553656.b-cdn.net/6a666bf1-0596-42f4-8a7d-dcb22a0af771/thumbnail.jpg', // ניתן להחליף ב-URL אמיתי
                   quote: 'אלכס עזר לי להכפיל את המחזור החודשי שלי',
                   keywords: ['הכפיל', 'מחזור החודשי'],
                   conversionLine1: 'סוגרת 8 לקוחות',
@@ -274,6 +204,7 @@ const AlexMeetingV2 = () => {
                 },
                 {
                   videoUrl: 'https://iframe.mediadelivery.net/embed/553656/435b9f06-1a14-4351-8e70-998c17786c76',
+                  thumbnailUrl: 'https://vz-553656.b-cdn.net/435b9f06-1a14-4351-8e70-998c17786c76/thumbnail.jpg', // ניתן להחליף ב-URL אמיתי
                   quote: 'זאת סדנה שמחזירה את עצמה הרבה יותר מהר ממה שחשבתם',
                   keywords: ['מחזירה את עצמה', 'הרבה יותר מהר'],
                   conversionLine1: 'סוגרת 9 לקוחות',
@@ -281,6 +212,7 @@ const AlexMeetingV2 = () => {
                 },
                 {
                   videoUrl: 'https://iframe.mediadelivery.net/embed/553656/49c25dd7-d9af-415e-b695-c23738ec23ff',
+                  thumbnailUrl: 'https://vz-553656.b-cdn.net/49c25dd7-d9af-415e-b695-c23738ec23ff/thumbnail.jpg', // ניתן להחליף ב-URL אמיתי
                   quote: 'פתאום אתה מבין כמה אתה יכול להגיע הרבה יותר גבוה',
                   keywords: ['הרבה יותר גבוה'],
                   conversionLine1: 'סוגר 9 לקוחות',
@@ -361,37 +293,29 @@ const AlexMeetingV2 = () => {
         </div>
                       
                       <div className="relative rounded-3xl overflow-hidden">
-              <div style={{ padding: "133.33% 0 0 0", position: "relative" }}>
-                <iframe
-                            src={`${item.videoUrl}?autoplay=true&loop=true&muted=true&controls=false&responsive=true`}
-                  style={{
-                    position: "absolute",
-                    top: 0,
-                    left: 0,
-                    width: "100%",
-                    height: "100%"
-                  }}
-                  frameBorder="0"
-                  allow="autoplay; fullscreen; picture-in-picture"
-                  allowFullScreen
-                            className="relative z-0"
-                ></iframe>
-              </div>
+                        <LazyBunnyVideo
+                          videoUrl={item.videoUrl}
+                          aspectRatio="133.33%"
+                          alt={item.quote}
+                          loadOnClickOnly={false}
+                          autoplayOnVisible={false}
+                          className="rounded-3xl"
+                        />
                       </div>
                     </div>
                   </div>
-                </div>
+              </div>
                 );
               })}
             </div>
-          </ScrollReveal>
+          </ConditionalScrollReveal>
         </div>
       </section>
 
       {/* Section 1 - Combined */}
       <section className="py-24 px-4 bg-gradient-to-b from-white via-gray-50 to-white" dir="rtl">
         <div className="container mx-auto max-w-6xl">
-          <ScrollReveal delay={100}>
+          <ConditionalScrollReveal delay={100} isMobile={isMobile}>
             <div className="text-center mb-12">
               <h2 className="text-3xl md:text-5xl font-black text-black leading-tight mb-6">
                 אתה יודע לעשות את העבודה..<br />
@@ -400,9 +324,9 @@ const AlexMeetingV2 = () => {
               </h2>
               <div className="w-32 h-1 bg-gradient-to-r from-red-600 to-red-800 mx-auto"></div>
             </div>
-          </ScrollReveal>
+          </ConditionalScrollReveal>
           
-          <ScrollReveal delay={200}>
+          <ConditionalScrollReveal delay={200} isMobile={isMobile}>
             <div className="bg-white border-4 border-red-600 rounded-3xl p-8 md:p-16 shadow-2xl relative overflow-hidden">
               {/* Decorative background elements */}
               <div className="absolute top-0 right-0 w-64 h-64 bg-red-600/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
@@ -453,7 +377,7 @@ const AlexMeetingV2 = () => {
                 </div>
               </div>
             </div>
-          </ScrollReveal>
+            </ConditionalScrollReveal>
         </div>
       </section>
 
@@ -471,7 +395,7 @@ const AlexMeetingV2 = () => {
         }}
       >
         <div className="container mx-auto max-w-7xl relative z-10">
-          <ScrollReveal delay={100}>
+          <ConditionalScrollReveal delay={100} isMobile={isMobile}>
             <div className="grid md:grid-cols-2 gap-12 items-center">
               {/* Image - Left side */}
               <div className="flex justify-center order-2 md:order-1">
@@ -512,7 +436,7 @@ const AlexMeetingV2 = () => {
                 </div>
               </div>
             </div>
-          </ScrollReveal>
+          </ConditionalScrollReveal>
         </div>
       </section>
 
@@ -529,7 +453,7 @@ const AlexMeetingV2 = () => {
         }}
       >
         <div className="container mx-auto max-w-7xl relative z-10">
-          <ScrollReveal delay={100}>
+          <ConditionalScrollReveal delay={100} isMobile={isMobile}>
             <div className="space-y-12">
               <div className="text-center space-y-8">
                 <h2 className="text-3xl md:text-5xl font-black text-white leading-tight">
@@ -559,22 +483,14 @@ const AlexMeetingV2 = () => {
                 {/* Large testimonial video */}
                 <div className="mb-8">
                   <div className="bg-gray-900 rounded-3xl overflow-hidden shadow-2xl border-4 border-red-600 p-4 relative">
-                    <div className="absolute inset-0 bg-gradient-to-br from-red-600/10 to-transparent pointer-events-none"></div>
-                    <div style={{ padding: "56.25% 0 0 0", position: "relative" }}>
-                  <iframe
-                        src="https://iframe.mediadelivery.net/embed/553656/c596a359-a5a2-47ea-ab73-b3d97f93b26f?autoplay=true&loop=true&muted=true&controls=false&responsive=true"
-                        style={{
-                          position: "absolute",
-                          top: 0,
-                          left: 0,
-                          width: "100%",
-                          height: "100%"
-                        }}
-                    frameBorder="0"
-                    allow="autoplay; fullscreen; picture-in-picture"
-                    allowFullScreen
-                  ></iframe>
-                </div>
+                    <div className="absolute inset-0 bg-gradient-to-br from-red-600/10 to-transparent pointer-events-none z-10"></div>
+                    <LazyBunnyVideo
+                      videoUrl="https://iframe.mediadelivery.net/embed/553656/c596a359-a5a2-47ea-ab73-b3d97f93b26f"
+                      aspectRatio="56.25%"
+                      alt="Testimonial video"
+                      loadOnClickOnly={true}
+                      className="rounded-3xl"
+                    />
               </div>
             </div>
 
@@ -591,7 +507,7 @@ const AlexMeetingV2 = () => {
                 </div>
               </div>
             </div>
-          </ScrollReveal>
+          </ConditionalScrollReveal>
         </div>
       </section>
 
@@ -608,7 +524,7 @@ const AlexMeetingV2 = () => {
         }}
       >
         <div className="container mx-auto max-w-5xl relative z-10">
-          <ScrollReveal delay={100}>
+          <ConditionalScrollReveal delay={100} isMobile={isMobile}>
             <div className="relative">
               {/* Decorative background */}
               <div className="absolute inset-0 bg-gradient-to-br from-red-600/10 via-gray-800 to-gray-900 rounded-3xl blur-2xl"></div>
@@ -643,7 +559,7 @@ const AlexMeetingV2 = () => {
                 </div>
               </div>
             </div>
-          </ScrollReveal>
+          </ConditionalScrollReveal>
         </div>
       </section>
 
@@ -660,7 +576,7 @@ const AlexMeetingV2 = () => {
         }}
       >
         <div className="container mx-auto max-w-7xl relative z-10">
-          <ScrollReveal delay={100}>
+          <ConditionalScrollReveal delay={100} isMobile={isMobile}>
             <div className="text-center mb-16">
               <h2 className="text-4xl md:text-6xl font-black text-white mb-4 leading-tight">
                 הגיע הזמן שנראיין גם אותך…
@@ -670,10 +586,10 @@ const AlexMeetingV2 = () => {
                 אנשים אמיתיים. תוצאות אמיתיות.
               </p>
             </div>
-          </ScrollReveal>
+          </ConditionalScrollReveal>
 
           {/* Video testimonials grid */}
-          <ScrollReveal delay={200}>
+          <ConditionalScrollReveal delay={200} isMobile={isMobile}>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 mb-16">
               {/* Landscape videos (16:9) */}
               {[
@@ -696,28 +612,20 @@ const AlexMeetingV2 = () => {
                 'https://iframe.mediadelivery.net/embed/553656/dfe161a8-e2f3-4e63-8095-91fb2322f51d'
               ].map((videoUrl, index) => (
                 <div key={index} className="group relative rounded-2xl overflow-hidden shadow-2xl transition-all duration-300 hover:scale-105 transform">
-                  <div style={{ padding: "56.25% 0 0 0", position: "relative" }}>
-                    <iframe
-                      src={`${videoUrl}?autoplay=true&loop=true&muted=true&controls=false&responsive=true`}
-                      style={{
-                        position: "absolute",
-                        top: 0,
-                        left: 0,
-                        width: "100%",
-                        height: "100%"
-                      }}
-                      frameBorder="0"
-                      allow="autoplay; fullscreen; picture-in-picture"
-                      allowFullScreen
-                      className="relative z-0"
-                    ></iframe>
-                  </div>
-                </div>
+                  <LazyBunnyVideo
+                    videoUrl={videoUrl}
+                    aspectRatio="56.25%"
+                    alt={`Testimonial video ${index + 1}`}
+                    loadOnClickOnly={false}
+                    autoplayOnVisible={false}
+                    className="rounded-2xl"
+                />
+              </div>
               ))}
             </div>
-          </ScrollReveal>
+          </ConditionalScrollReveal>
 
-          <ScrollReveal delay={300}>
+          <ConditionalScrollReveal delay={300} isMobile={isMobile}>
             <div className="text-center">
               <div className="bg-gradient-to-br from-gray-800/90 to-gray-900/90 backdrop-blur-sm border-4 border-red-600 rounded-3xl p-8 md:p-12 shadow-2xl max-w-3xl mx-auto">
                 <p className="text-2xl md:text-3xl font-black text-white mb-8">
@@ -731,7 +639,7 @@ const AlexMeetingV2 = () => {
                 </button>
               </div>
             </div>
-          </ScrollReveal>
+            </ConditionalScrollReveal>
         </div>
       </section>
 
