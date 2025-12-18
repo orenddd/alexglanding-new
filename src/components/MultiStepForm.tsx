@@ -18,9 +18,11 @@ interface FormData {
 interface MultiStepFormProps {
   onClose: () => void;
   utmParams?: Record<string, string>;
+  isSimpleForm?: boolean;
+  customWebhook?: string;
 }
 
-const MultiStepForm = ({ onClose, utmParams = {} }: MultiStepFormProps) => {
+const MultiStepForm = ({ onClose, utmParams = {}, isSimpleForm = false, customWebhook }: MultiStepFormProps) => {
   const [step, setStep] = useState(1);
   const [formData, setFormData] = useState<FormData>({
     name: "",
@@ -30,19 +32,24 @@ const MultiStepForm = ({ onClose, utmParams = {} }: MultiStepFormProps) => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const sendWebhook = async (data: FormData) => {
+  const sendWebhook = async (data: any) => {
     try {
       const dataWithTimestamp = {
         ...data,
         ...utmParams,
+        source: isSimpleForm ? "BestSellerOTO_SimpleForm" : "MultiStepForm",
         timestamp: new Date().toISOString()
       };
-      await fetch("https://hook.eu1.make.com/sj4zul1qe9hs840ilwvy4op09mld222x", {
+      
+      const webhookUrl = customWebhook || "https://hook.eu1.make.com/sj4zul1qe9hs840ilwvy4op09mld222x";
+      
+      await fetch(webhookUrl, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify(dataWithTimestamp),
+        keepalive: true
       });
     } catch (error) {
       console.error("Webhook error:", error);
@@ -59,7 +66,12 @@ const MultiStepForm = ({ onClose, utmParams = {} }: MultiStepFormProps) => {
     setIsSubmitting(true);
     await sendWebhook(formData);
     setIsSubmitting(false);
-    setStep(2);
+    
+    if (isSimpleForm) {
+      window.location.href = "/typ-free-lesson";
+    } else {
+      setStep(2);
+    }
   };
 
   const handleOccupationSelect = async (occupation: string) => {
@@ -181,7 +193,7 @@ const MultiStepForm = ({ onClose, utmParams = {} }: MultiStepFormProps) => {
                 disabled={isSubmitting}
                 className="w-full bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white py-6 text-xl font-bold"
               >
-                {isSubmitting ? "שולח..." : "המשך לשאלון →"}
+                {isSubmitting ? "שולח..." : isSimpleForm ? "אני רוצה לשמוע פרטים" : "המשך לשאלון →"}
               </Button>
             </form>
           </div>

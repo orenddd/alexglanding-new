@@ -178,67 +178,6 @@ const FreeLesson = () => {
     setCurrentStep(4);
   };
 
-  const handleMeetingSelect = async (answer: string) => {
-    const updatedData = { ...formData, wantsMeeting: answer };
-    setFormData(updatedData);
-    setIsSubmitting(true);
-    await sendToWebhook({ 
-      step: "wants_meeting",
-      timestamp: new Date().toISOString(),
-      name: formData.name, 
-      email: formData.email,
-      phone: formData.phone,
-      isBusinessOwner: formData.isBusinessOwner,
-      wantsToImprove: formData.wantsToImprove,
-      wantsMeeting: answer,
-      ...utmParams
-    });
-    setIsSubmitting(false);
-    
-    if (answer === "כן") {
-      setCurrentStep(5); // Go to revenue/leads/closing questions
-    } else {
-      setCurrentStep(6); // Go to retry screen
-    }
-  };
-
-  const handleRetryYes = async () => {
-    const updatedData = { ...formData, wantsMeeting: "כן" };
-    setFormData(updatedData);
-    setIsSubmitting(true);
-    await sendToWebhook({ 
-      step: "retry_yes",
-      timestamp: new Date().toISOString(),
-      name: formData.name, 
-      email: formData.email,
-      phone: formData.phone,
-      isBusinessOwner: formData.isBusinessOwner,
-      wantsToImprove: formData.wantsToImprove,
-      wantsMeeting: "כן - after retry",
-      ...utmParams
-    });
-    setIsSubmitting(false);
-    setCurrentStep(5); // Go to revenue/leads/closing questions
-  };
-
-  const handleRetryNo = async () => {
-    setIsSubmitting(true);
-    await sendToWebhook({ 
-      step: "retry_no",
-      timestamp: new Date().toISOString(),
-      name: formData.name, 
-      email: formData.email,
-      phone: formData.phone,
-      isBusinessOwner: formData.isBusinessOwner,
-      wantsToImprove: formData.wantsToImprove,
-      wantsMeeting: "לא - gave up",
-      ...utmParams
-    });
-    setIsSubmitting(false);
-    // Redirect to thank you page
-    window.location.href = "/typ-free-lesson";
-  };
-
   const handleRevenueSelect = async (revenue: string) => {
     const updatedData = { ...formData, revenue };
     setFormData(updatedData);
@@ -247,16 +186,15 @@ const FreeLesson = () => {
       step: "revenue",
       timestamp: new Date().toISOString(),
       name: formData.name, 
-      email: formData.email,
+      email: formData.email, 
       phone: formData.phone,
       isBusinessOwner: formData.isBusinessOwner,
       wantsToImprove: formData.wantsToImprove,
-      wantsMeeting: formData.wantsMeeting,
       revenue,
       ...utmParams
     });
     setIsSubmitting(false);
-    setCurrentStep(7);
+    setCurrentStep(5);
   };
 
   const handleLeadsSelect = async (leads: string) => {
@@ -274,18 +212,17 @@ const FreeLesson = () => {
       step: "leads",
       timestamp: new Date().toISOString(),
       name: formData.name, 
-      email: formData.email,
+      email: formData.email, 
       phone: formData.phone,
       isBusinessOwner: formData.isBusinessOwner,
       wantsToImprove: formData.wantsToImprove,
-      wantsMeeting: formData.wantsMeeting,
       revenue: formData.revenue, 
       leads,
       score: totalScore,
       ...utmParams
     });
     setIsSubmitting(false);
-    setCurrentStep(8);
+    setCurrentStep(6);
   };
 
   const handleClosingRateSelect = async (closingRate: string) => {
@@ -296,11 +233,10 @@ const FreeLesson = () => {
       step: "closing_rate",
       timestamp: new Date().toISOString(),
       name: formData.name, 
-      email: formData.email,
+      email: formData.email, 
       phone: formData.phone,
       isBusinessOwner: formData.isBusinessOwner,
       wantsToImprove: formData.wantsToImprove,
-      wantsMeeting: formData.wantsMeeting,
       revenue: formData.revenue, 
       leads: formData.leads, 
       closingRate,
@@ -314,13 +250,19 @@ const FreeLesson = () => {
     localStorage.setItem('userEmail', formData.email);
     localStorage.setItem('userPhone', formData.phone);
     
-    // Redirect to typ-wants-call page with user data
+    // Redirect to best-seller-one-time-offer page with all user data
     const params = new URLSearchParams({
       name: formData.name,
       email: formData.email,
-      phone: formData.phone
+      phone: formData.phone,
+      isBusinessOwner: formData.isBusinessOwner,
+      wantsToImprove: formData.wantsToImprove,
+      revenue: formData.revenue,
+      leads: formData.leads,
+      closingRate: closingRate,
+      ...utmParams
     });
-    window.location.href = `/typ-wants-call?${params.toString()}`;
+    window.location.href = `/best-seller-one-time-offer?${params.toString()}`;
   };
 
   return (
@@ -333,7 +275,7 @@ const FreeLesson = () => {
             <div className="h-2 bg-gray-800">
               <div 
                 className="h-full bg-gradient-to-r from-yellow-400 to-red-600 transition-all duration-500"
-                style={{ width: `${(currentStep / 8) * 100}%` }}
+                style={{ width: `${(currentStep / 6) * 100}%` }}
               />
             </div>
 
@@ -471,56 +413,8 @@ const FreeLesson = () => {
                 </div>
               )}
 
-              {/* Step 4: Want Meeting */}
+              {/* Step 4: Revenue */}
               {currentStep === 4 && (
-                <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-                  <div className="bg-gradient-to-r from-yellow-400 to-yellow-500 text-black p-6 rounded-t-2xl shadow-lg">
-                    <h3 className="text-3xl font-black text-center mb-4">
-                      הצעה מיוחדת! 🎁
-                    </h3>
-                    <div className="text-center">
-                      <p className="text-2xl font-bold mb-2">
-                        רגע לפני שאתה עובר להדרכה יש לנו הצעה מיוחדת עבורך
-                      </p>
-                      <p className="text-xl font-semibold mb-2">
-                        שיחה אישית עם מאמן מכירות מקצועי
-                      </p>
-                      <p className="text-lg">
-                        (לשיפור משמעותי באחוזי הסגירה שלך)
-                      </p>
-                    </div>
-                  </div>
-                  
-                  <div className="bg-white border-4 border-yellow-400 p-6 rounded-b-2xl shadow-lg">
-                    <div className="bg-blue-50 border-2 border-blue-200 rounded-xl p-4 mb-6">
-                      <p className="text-lg text-blue-800 text-center leading-relaxed">
-                        <span className="font-bold">שימו לב:</span> זוהי הזדמנות חד-פעמית לקבל הדרכה אישית בשווי של מאות שקלים בחינם!
-                      </p>
-                    </div>
-                    
-                    <div className="space-y-4">
-                      <button
-                        onClick={() => handleMeetingSelect("כן")}
-                        disabled={isSubmitting}
-                        className="w-full bg-gradient-to-r from-green-500 to-green-600 hover:from-green-400 hover:to-green-500 text-white py-6 rounded-xl text-xl font-bold transition-all duration-300 transform hover:scale-105 disabled:opacity-50 shadow-lg border-2 border-green-700"
-                      >
-                        כן, אני רוצה לקבל את השיחה החינמית!
-                      </button>
-                      
-                      <button
-                        onClick={() => handleMeetingSelect("לא")}
-                        disabled={isSubmitting}
-                        className="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 py-4 rounded-xl text-lg font-normal transition-all duration-300 disabled:opacity-50 border-2 border-gray-300"
-                      >
-                        לא, אני מוותר על ההזדמנות, תעביר אותי להדרכה
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* Step 5: Revenue */}
-              {currentStep === 5 && (
                 <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
                   <h3 className="text-3xl font-black text-center text-red-600 mb-6">
                     יופי! 🎯
@@ -557,56 +451,8 @@ const FreeLesson = () => {
                 </div>
               )}
 
-              {/* Step 6: Retry Screen */}
-              {currentStep === 6 && (
-                <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-                  <div className="bg-gradient-to-r from-yellow-400 to-yellow-500 text-black p-6 rounded-t-2xl shadow-lg">
-                    <h3 className="text-3xl font-black text-center mb-4">
-                      הצעה אחרונה! ⚠️
-                    </h3>
-                    <div className="text-center">
-                      <p className="text-2xl font-bold mb-2">
-                        אתה בטוח שאתה לא רוצה את השיחה?
-                      </p>
-                    </div>
-                  </div>
-                  
-                  <div className="bg-white border-4 border-yellow-400 p-6 rounded-b-2xl shadow-lg">
-                    <div className="bg-blue-50 border-2 border-blue-200 rounded-xl p-6 mb-6">
-                      <p className="text-xl text-blue-800 text-center leading-relaxed mb-4">
-                        זו יכולה להיות הזדמנות מטורפת בשבילך לשפר את אחוזי הסגירה שלך.
-                      </p>
-                      <p className="text-xl text-blue-800 text-center leading-relaxed mb-4">
-                        אנחנו מתחילים בשיחת טלפון פשוטה וללא עלות, כך שאין לך מה להפסיד
-                      </p>
-                      <p className="text-xl text-blue-800 text-center leading-relaxed font-bold text-green-600">
-                        (מקסימום תעלה את אחוזי הסגירה שלך)
-                      </p>
-                    </div>
-                    
-                    <div className="space-y-4">
-                      <button
-                        onClick={handleRetryYes}
-                        disabled={isSubmitting}
-                        className="w-full bg-gradient-to-r from-green-500 to-green-600 hover:from-green-400 hover:to-green-500 text-white py-6 rounded-xl text-xl font-bold transition-all duration-300 transform hover:scale-105 disabled:opacity-50 shadow-lg border-2 border-green-700"
-                      >
-                        כן אני רוצה את השיחה
-                      </button>
-                      
-                      <button
-                        onClick={handleRetryNo}
-                        disabled={isSubmitting}
-                        className="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 py-4 rounded-xl text-lg font-normal transition-all duration-300 disabled:opacity-50 border-2 border-gray-300"
-                      >
-                        לא, תעביר אותי להדרכה
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* Step 7: Leads */}
-              {currentStep === 7 && (
+              {/* Step 5: Leads */}
+              {currentStep === 5 && (
                 <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
                   <h3 className="text-3xl font-black text-center text-red-600 mb-6">
                     מצוין! 🔥
@@ -643,8 +489,8 @@ const FreeLesson = () => {
                 </div>
               )}
 
-              {/* Step 8: Closing Rate */}
-              {currentStep === 8 && (
+              {/* Step 6: Closing Rate */}
+              {currentStep === 6 && (
                 <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
                   <h3 className="text-3xl font-black text-center text-red-600 mb-6">
                     שאלה אחרונה! 🎉

@@ -16,6 +16,9 @@ import TypWantsCall from "./pages/TypWantsCall";
 import Salesman from "./pages/Salesman";
 import SalesmanOrg from "./pages/Salesman-org";
 import TypSalesman from "./pages/TypSalesman";
+import AlexWebinar from "./pages/AlexWebinar";
+import TypAlexWebinar from "./pages/TypAlexWebinar";
+import BestSellerOTO from "./pages/BestSellerOTO";
 import NotFound from "./pages/NotFound";
 
 const App = () => (
@@ -37,6 +40,9 @@ const App = () => (
         <Route path="/salesman" element={<Salesman />} />
         <Route path="/salesman-org" element={<SalesmanOrg />} />
         <Route path="/typ-salesman" element={<TypSalesman />} />
+        <Route path="/alex-webinar" element={<AlexWebinar />} />
+        <Route path="/typ-alex-webinar" element={<TypAlexWebinar />} />
+        <Route path="/best-seller-one-time-offer" element={<BestSellerOTO />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
