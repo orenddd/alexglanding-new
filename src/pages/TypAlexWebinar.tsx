@@ -11,11 +11,11 @@ const TypAlexWebinar = () => {
     }
   }, []);
 
-  const WEBINAR_DATE = "25/01/2025";
+  const WEBINAR_DATE = "30/12/2025";
   const WEBINAR_TIME = "20:00";
   
   // Google Calendar Link
-  const googleCalendarUrl = `https://www.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("וובינר לייב עם אלכס גורבצוב: מנגנון האל-כשל לפתיחת עסק")}&details=${encodeURIComponent("מצטרפים לשידור חי שבו נלמד איך להקים עסק בישראל ללא סיכון.")}&dates=20250125T180000Z/20250125T200000Z&location=Zoom`;
+  const googleCalendarUrl = `https://www.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("וובינר לייב עם אלכס גורבצוב: מנגנון האל-כשל לפתיחת עסק")}&details=${encodeURIComponent("מצטרפים לשידור חי שבו נלמד איך להקים עסק בישראל ללא סיכון.")}&dates=20251230T180000Z/20251230T200000Z&location=Zoom`;
 
   const premiumStyles = `
     .gold-text-gradient {

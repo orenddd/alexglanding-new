@@ -172,7 +172,7 @@ const AlexWebinar = () => {
   const [utmParams, setUtmParams] = useState<Record<string, string>>({});
   const [showStickyFooter, setShowStickyFooter] = useState(false);
 
-  const WEBINAR_DATE = "25/01/2025";
+  const WEBINAR_DATE = "30/12/2025";
   const WEBINAR_TIME = "20:00";
   const WEBINAR_LOCATION = "זום";
 
