@@ -641,136 +641,144 @@ const AlexWebinar = () => {
           showStickyFooter ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0'
         }`}
       >
-        <div className="bg-black/80 backdrop-blur-2xl border-t border-yellow-500/30 p-4 shadow-[0_-10px_40px_rgba(0,0,0,0.5)]">
-          <div className="container mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="text-center md:text-right">
-              <p className="text-white font-black text-lg lg:text-xl">וובינר לייב: איך להקים עסק ללא סיכון</p>
-              <p className="text-yellow-500 font-bold">{WEBINAR_DATE} | {WEBINAR_TIME}</p>
+        <div className="bg-black/95 backdrop-blur-2xl border-t border-yellow-500/30 py-3 md:py-4 shadow-[0_-10px_40px_rgba(0,0,0,0.7)]">
+          <div className="container mx-auto px-4 flex items-center gap-3">
+            <div className="text-right min-w-0 w-[65%] md:flex-1">
+              <p className="text-white font-black text-sm md:text-xl truncate leading-tight">וובינר לייב: איך להקים עסק ללא סיכון</p>
+              <div className="flex items-center gap-2 text-yellow-500 font-bold text-[10px] md:text-sm mt-0.5">
+                <span className="flex h-1.5 w-1.5 relative">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-red-600"></span>
+                </span>
+                <span>{WEBINAR_DATE} | {WEBINAR_TIME}</span>
               </div>
+            </div>
               
+            <div className="w-[35%] md:w-auto md:min-w-[180px]">
               <button
                 onClick={handleCTAClick}
-              className="premium-button !py-3 !px-8 !text-lg shadow-[0_0_20px_rgba(212,175,55,0.3)] whitespace-nowrap"
-            >
-              <span>שמור לי מקום עכשיו</span>
-              <div className="icon-circle !w-8 !h-8">
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                className="premium-button !py-2.5 md:!py-3 !px-1 md:!px-8 !text-[11px] md:!text-lg !gap-1.5 shadow-[0_0_20px_rgba(212,175,55,0.3)] whitespace-nowrap w-full justify-center"
+              >
+                <span>שמור מקום</span>
+                <div className="icon-circle !w-4 !h-4 md:!w-8 md:!h-8">
+                  <svg className="w-2.5 h-2.5 md:w-4 md:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                   </svg>
-              </div>
+                </div>
               </button>
             </div>
           </div>
+        </div>
       </div>
 
       {/* Registration Dialog */}
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-        <DialogContent className="sm:max-w-[550px] bg-zinc-950 border-yellow-500/30 p-0 overflow-hidden" dir="rtl">
+        <DialogContent className="w-[92%] max-w-[450px] bg-zinc-950 border-yellow-500/30 p-0 overflow-hidden max-h-[85vh] overflow-y-auto text-white" dir="rtl">
           <div className="relative">
-            <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-yellow-600 via-amber-400 to-yellow-600" />
+            <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-yellow-600 via-amber-400 to-yellow-600" />
             
-            <div className="p-10 space-y-8">
-              <div className="text-center space-y-4">
-                <h2 className="text-3xl lg:text-4xl font-black text-white">
+            <div className="p-5 md:p-8 space-y-5 md:space-y-6">
+              <div className="text-center space-y-2 md:space-y-3">
+                <h2 className="text-xl md:text-2xl lg:text-3xl font-black text-white">
                 הירשם לוובינר החינמי
               </h2>
-                <div className="bg-yellow-500/10 border border-yellow-500/30 rounded-2xl p-4">
-                  <p className="text-gray-300 font-medium">
+                <div className="bg-yellow-500/10 border border-yellow-500/30 rounded-xl p-2.5 md:p-3">
+                  <p className="text-gray-300 text-xs md:text-sm font-medium">
                   📅 {WEBINAR_DATE} | ⏰ {WEBINAR_TIME} | 📍 {WEBINAR_LOCATION}
                 </p>
               </div>
             </div>
 
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="space-y-2">
-                  <label className="block text-sm font-bold text-gray-400 mr-1 uppercase tracking-wider">
-                  שם מלא *
-                </label>
-                <Input
-                  type="text"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleInputChange}
-                  placeholder="הכנס את שמך המלא"
-                  required
-                    className="h-14 bg-white/5 border-white/10 text-white placeholder:text-gray-600 focus:border-yellow-500/50 rounded-xl"
-                />
-              </div>
+              <form onSubmit={handleSubmit} className="space-y-3 md:space-y-4">
+                <div className="space-y-0">
+                  <Input
+                    type="text"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleInputChange}
+                    placeholder="מה השם שלך? *"
+                    required
+                    className="h-11 md:h-12 bg-white/5 border-white/10 text-white placeholder:text-gray-500 focus:border-yellow-500/50 rounded-lg text-sm md:text-base"
+                  />
+                </div>
 
-                <div className="space-y-2">
-                  <label className="block text-sm font-bold text-gray-400 mr-1 uppercase tracking-wider">
-                  טלפון *
-                </label>
-                <Input
-                  type="tel"
-                  name="phone"
-                  value={formData.phone}
-                  onChange={handleInputChange}
-                  placeholder="05X-XXX-XXXX"
-                  required
-                  className="h-14 bg-white/5 border-white/10 text-white placeholder:text-gray-600 focus:border-yellow-500/50 rounded-xl"
-                />
-              </div>
+                <div className="space-y-0">
+                  <Input
+                    type="tel"
+                    name="phone"
+                    value={formData.phone}
+                    onChange={handleInputChange}
+                    placeholder="מספר טלפון לקישור לזום? *"
+                    required
+                    className="h-11 md:h-12 bg-white/5 border-white/10 text-white placeholder:text-gray-500 focus:border-yellow-500/50 rounded-lg text-sm md:text-base text-right"
+                    style={{ direction: formData.phone ? 'ltr' : 'rtl' }}
+                  />
+                </div>
 
-              <div className="space-y-2">
-                <label className="block text-sm font-bold text-gray-400 mr-1 uppercase tracking-wider">
-                  גיל *
-                </label>
-                <Input
-                  type="number"
-                  name="age"
-                  value={formData.age}
-                  onChange={handleInputChange}
-                  placeholder="מה הגיל שלך?"
-                  required
-                  className="h-14 bg-white/5 border-white/10 text-white placeholder:text-gray-600 focus:border-yellow-500/50 rounded-xl"
-                />
-              </div>
+                <div className="space-y-0">
+                  <Input
+                    type="number"
+                    name="age"
+                    value={formData.age}
+                    onChange={handleInputChange}
+                    placeholder="מה הגיל שלך? *"
+                    required
+                    className="h-11 md:h-12 bg-white/5 border-white/10 text-white placeholder:text-gray-500 focus:border-yellow-500/50 rounded-lg text-sm md:text-base"
+                  />
+                </div>
 
-              <div className="space-y-2">
-                  <label className="block text-sm font-bold text-gray-400 mr-1 uppercase tracking-wider">
-                  אימייל *
-                </label>
-                <Input
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleInputChange}
-                  placeholder="your@email.com"
-                  required
-                    className="h-14 bg-white/5 border-white/10 text-white placeholder:text-gray-600 focus:border-yellow-500/50 rounded-xl"
-                />
-              </div>
+                <div className="space-y-0">
+                  <Input
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleInputChange}
+                    placeholder="מה המייל שלך? *"
+                    required
+                    className="h-11 md:h-12 bg-white/5 border-white/10 text-white placeholder:text-gray-500 focus:border-yellow-500/50 rounded-lg text-sm md:text-base"
+                  />
+                </div>
 
-                <div className="flex items-center gap-4 bg-white/5 p-4 rounded-xl border border-white/5 group cursor-pointer hover:border-yellow-500/30 transition-colors">
-                <input
-                  type="checkbox"
+                <div className="flex items-center gap-2.5 md:gap-3 bg-white/5 p-2.5 md:p-3 rounded-lg border border-white/5 group cursor-pointer hover:border-yellow-500/30 transition-colors">
+                  <input
+                    type="checkbox"
                     id="marketingConsent"
-                  name="marketingConsent"
-                  checked={formData.marketingConsent}
-                  onChange={handleInputChange}
-                  required
-                    className="w-5 h-5 rounded border-gray-700 bg-gray-900 text-yellow-500 focus:ring-yellow-500 cursor-pointer"
-                />
-                  <label htmlFor="marketingConsent" className="text-sm text-gray-400 cursor-pointer select-none">
-                  אני מאשר/ת לקבל עדכונים ותכנים שיווקיים מאלכס גורבצוב *
-                </label>
-              </div>
+                    name="marketingConsent"
+                    checked={formData.marketingConsent}
+                    onChange={handleInputChange}
+                    required
+                    className="w-3.5 h-3.5 md:w-4 md:h-4 rounded border-gray-700 bg-gray-900 text-yellow-500 focus:ring-yellow-500 cursor-pointer"
+                  />
+                  <label htmlFor="marketingConsent" className="text-[10px] md:text-xs text-gray-400 cursor-pointer select-none leading-tight">
+                    אני מאשר/ת לקבל עדכונים ותכנים שיווקיים מאלכס גורבצוב *
+                  </label>
+                </div>
 
-              <button
-                type="submit"
+                <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-3 flex items-start gap-2.5">
+                  <div className="text-blue-400 mt-0.5">
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                  <p className="text-[11px] md:text-xs text-blue-200/90 font-medium leading-relaxed">
+                    הקישור לזום יישלח אליכם בטלפון ובמייל! וודאו ששמתם את הפרטים הנכונים
+                  </p>
+                </div>
+
+                <button
+                  type="submit"
                 disabled={isSubmitting}
-                  className="w-full h-16 bg-gradient-to-r from-yellow-600 to-amber-600 hover:from-yellow-500 hover:to-amber-500 text-white font-black text-xl rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-xl shadow-yellow-900/20 active:scale-95"
+                  className="w-full h-12 md:h-14 bg-gradient-to-r from-yellow-600 to-amber-600 hover:from-yellow-500 hover:to-amber-500 text-white font-black text-base md:text-lg rounded-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-xl shadow-yellow-900/20 active:scale-95 mt-2"
                 >
                   {isSubmitting ? (
                     <div className="flex items-center justify-center gap-2">
-                      <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                      <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
                       <span>שולח...</span>
                     </div>
                   ) : "שמור לי מקום בוובינר!"}
               </button>
 
-                <p className="text-xs text-gray-600 text-center font-medium">
+                <p className="text-[9px] md:text-[10px] text-gray-600 text-center font-medium">
                   ההרשמה חינמית לחלוטין. אין תשלום ואין התחייבות.
               </p>
             </form>
