@@ -3,6 +3,7 @@ import ScrollReveal from "@/components/ScrollReveal";
 import { useIsMobile } from "@/hooks/use-mobile";
 import LazyBunnyVideo from "@/components/LazyBunnyVideo";
 import MultiStepForm from "@/components/MultiStepForm";
+import { Input } from "@/components/ui/input";
 
 const BestSellerOTO = () => {
   const isMobile = useIsMobile();
@@ -13,16 +14,49 @@ const BestSellerOTO = () => {
   const [redirectCountdown, setRedirectCountdown] = useState(5);
 
   useEffect(() => {
-    let timer: NodeJS.Timeout;
-    if (isRedirecting && redirectCountdown > 0) {
-      timer = setInterval(() => {
-        setRedirectCountdown((prev) => prev - 1);
-      }, 1000);
-    } else if (isRedirecting && redirectCountdown === 0) {
+    const timer = setInterval(() => {
+      setTimeLeft((prev) => (prev > 0 ? prev - 1 : 0));
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const [formData, setFormData] = useState({
+    name: '',
+    phone: '',
+    email: ''
+  });
+
+  useEffect(() => {
+    if (isRedirecting) {
+      setFormData({
+        name: userData.name || userData.userName || userData['שם'] || '',
+        phone: userData.phone || userData.userPhone || userData['טלפון'] || '',
+        email: userData.email || userData.userEmail || userData['אימייל'] || ''
+      });
+    }
+  }, [isRedirecting, userData]);
+
+  const handleConfirmDetails = async () => {
+    try {
+      await fetch("https://hook.eu1.make.com/apg7sroa6joigv5biq4f5uucdwjpkma5", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          source: "BestSellerOTO_Confirm",
+          ...userData,
+          ...formData,
+          timestamp: new Date().toISOString(),
+        }),
+        keepalive: true
+      });
+      window.location.href = "/typ-free-lesson";
+    } catch (error) {
+      console.error("Error sending to webhook:", error);
       window.location.href = "/typ-free-lesson";
     }
-    return () => clearInterval(timer);
-  }, [isRedirecting, redirectCountdown]);
+  };
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -47,33 +81,7 @@ const BestSellerOTO = () => {
   }, []);
 
   const handleCTAClick = async () => {
-    // Normalize keys to lowercase for check
-    const hasDetails = (userData.name || userData.userName || userData['שם']) && 
-                       (userData.email || userData.userEmail || userData['אימייל']) && 
-                       (userData.phone || userData.userPhone || userData['טלפון']);
-
-    if (hasDetails) {
-      setIsRedirecting(true);
-      try {
-        await fetch("https://hook.eu1.make.com/apg7sroa6joigv5biq4f5uucdwjpkma5", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            source: "BestSellerOTO_Button",
-            ...userData,
-            timestamp: new Date().toISOString(),
-          }),
-          keepalive: true
-        });
-      } catch (error) {
-        console.error("Error sending to webhook:", error);
-      }
-    } else {
-      // Show form if details are missing
-      setShowForm(true);
-    }
+    setIsRedirecting(true);
   };
 
   const handleSkipClick = () => {
@@ -327,22 +335,64 @@ const BestSellerOTO = () => {
 
       {/* Redirecting Popup */}
       {isRedirecting && (
-        <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/90 backdrop-blur-md">
-          <div className="bg-gradient-to-br from-gray-900 to-[#0a0a0a] border-2 border-red-600 p-8 md:p-12 rounded-[2rem] max-w-lg w-full text-center shadow-[0_0_50px_rgba(220,38,38,0.3)] animate-scale-in">
-            <div className="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-[0_0_20px_rgba(34,197,94,0.4)]">
-              <svg className="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/90 backdrop-blur-md overflow-y-auto">
+          <div className="bg-gradient-to-br from-gray-900 to-[#0a0a0a] border border-red-600/50 p-6 md:p-10 rounded-[2rem] max-w-md w-full text-center shadow-[0_0_50px_rgba(220,38,38,0.2)] animate-scale-in my-auto">
+            <div className="w-14 h-14 md:w-20 md:h-20 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4 md:mb-6 shadow-[0_0_20px_rgba(34,197,94,0.3)]">
+              <svg className="w-7 h-7 md:w-10 md:h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7" />
               </svg>
             </div>
-            <h2 className="text-3xl md:text-4xl font-black mb-4 text-white">מעולה!</h2>
-            <p className="text-xl md:text-2xl text-gray-300 mb-8 leading-relaxed">
-              יש לנו כבר את הפרטים שלך במערכת.<br />
-              נדבר בקרוב.
+            
+            <h2 className="text-2xl md:text-4xl font-black mb-2 md:mb-4 text-white">מעולה!</h2>
+            <p className="text-lg md:text-xl text-gray-300 mb-6 md:mb-8 leading-snug">
+              זה הזמן לוודא שהפרטים נכונים 👇
             </p>
-            <div className="bg-white/5 rounded-2xl p-4 border border-white/10">
-              <p className="text-lg md:text-xl text-red-500 font-bold">
-                הנך מועבר לשיעור במתנה בעוד {redirectCountdown} שניות...
+
+            <div className="space-y-3 md:space-y-4 mb-6 md:mb-8 text-right" dir="rtl">
+              <div>
+                <label className="block text-xs font-medium text-gray-500 mb-1 pr-1">שם מלא</label>
+                <Input 
+                  value={formData.name} 
+                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  className="bg-white/5 border-white/10 text-white text-base h-11 md:h-12 text-right focus:border-red-600/50 transition-colors rounded-xl"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-gray-500 mb-1 pr-1">טלפון</label>
+                <Input 
+                  value={formData.phone} 
+                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                  className="bg-white/5 border-white/10 text-white text-base h-11 md:h-12 text-right focus:border-red-600/50 transition-colors rounded-xl"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-gray-500 mb-1 pr-1">אימייל</label>
+                <Input 
+                  value={formData.email} 
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  className="bg-white/5 border-white/10 text-white text-base h-11 md:h-12 text-right focus:border-red-600/50 transition-colors rounded-xl"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-3">
+              <button 
+                onClick={handleConfirmDetails}
+                className="w-full bg-red-600 hover:bg-red-500 text-white text-lg md:text-xl font-black py-3.5 md:py-4 rounded-xl md:rounded-2xl transition-all hover:scale-[1.01] active:scale-95 shadow-lg shadow-red-600/20"
+              >
+                אישור ושליחה
+              </button>
+              
+              <p className="text-gray-500 text-[11px] md:text-xs">
+                לאחר השליחה תועברו לשיעור ההתנגדיות במתנה.
               </p>
+
+              <button 
+                onClick={() => setIsRedirecting(false)}
+                className="text-gray-600 hover:text-gray-400 text-xs md:text-sm font-medium transition-colors pt-2"
+              >
+                ביטול וחזרה
+              </button>
             </div>
           </div>
         </div>
