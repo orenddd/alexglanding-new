@@ -151,6 +151,63 @@ const premiumStyles = `
   }
 `;
 
+const Countdown = ({ variant = "light" }: { variant?: "light" | "dark" }) => {
+  const calculateTimeLeft = () => {
+    // 30/12/2025 at 20:00
+    const targetDate = new Date(2025, 11, 30, 20, 0, 0);
+    const now = new Date();
+    const difference = targetDate.getTime() - now.getTime();
+
+    if (difference <= 0) return { days: 0, hours: 0, minutes: 0, seconds: 0 };
+
+    return {
+      days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+      hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
+      minutes: Math.floor((difference / 1000 / 60) % 60),
+      seconds: Math.floor((difference / 1000) % 60)
+    };
+  };
+
+  const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setTimeLeft(calculateTimeLeft());
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  return (
+    <div className="flex gap-4 lg:gap-8 justify-center items-center text-center mb-6" dir="ltr">
+      {[
+        { label: 'ימים', value: timeLeft.days },
+        { label: 'שעות', value: timeLeft.hours },
+        { label: 'דקות', value: timeLeft.minutes },
+        { label: 'שניות', value: timeLeft.seconds }
+      ].map((item, i) => (
+        <div key={i} className="flex flex-col items-center">
+          <div className={`backdrop-blur-md border rounded-xl p-3 min-w-[70px] md:min-w-[90px] shadow-lg ${
+            variant === 'dark' 
+              ? 'bg-black/5 border-black/20' 
+              : 'bg-white/5 border-yellow-500/20'
+          }`}>
+            <span className={`text-3xl md:text-5xl font-black block leading-none ${
+              variant === 'dark' ? 'text-black' : 'gold-text-gradient'
+            }`}>
+              {String(item.value).padStart(2, '0')}
+            </span>
+            <span className={`text-[10px] md:text-xs uppercase font-bold mt-1 block ${
+              variant === 'dark' ? 'text-black/60' : 'text-yellow-500/80'
+            }`}>
+              {item.label}
+            </span>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+};
+
 interface FormData {
   name: string;
   email: string;
@@ -357,18 +414,34 @@ const AlexWebinar = () => {
 
         <div className="container mx-auto px-4 relative z-10 pt-20 pb-32">
           <ScrollReveal>
-            <div className="flex flex-col items-center text-center space-y-12">
+            <div className="flex flex-col items-center text-center space-y-10">
+              <div className="bg-red-600 text-white font-black text-2xl lg:text-4xl px-10 py-4 rounded-full shadow-[0_0_30px_rgba(220,38,38,0.5)] animate-pulse border-2 border-white/20">
+                הזדמנות אחרונה להירשם!
+              </div>
+              
               {/* Main Headline */}
-              <div className="space-y-6 max-w-5xl">
-                <h1 className="text-5xl lg:text-8xl font-black leading-[1.1] tracking-tight">
-                  <span className="block text-white">איך (כמעט) כל אחד יכול</span>
-                  <span className="block gold-text-gradient py-4">להקים עסק</span>
+              <div className="space-y-8 max-w-5xl">
+                <h1 className="text-4xl lg:text-7xl font-black leading-[1.2] tracking-tight">
+                  <span className="block text-white mb-2 underline decoration-yellow-500/50 decoration-4 underline-offset-8">לצפייה בחינם:</span>
+                  <span className="block gold-text-gradient leading-tight">
+                    איך אפשר להקים עסק במדינת ישראל בלי סיכון ובלי לקחת הלוואות מהבנק
+                  </span>
                 </h1>
                 
-                <h2 className="text-2xl lg:text-4xl font-medium text-gray-300 leading-relaxed max-w-4xl mx-auto">
-                  בלי סיכון, בלי התחייבויות מיותרות ובלי לשעבד את נשמתו <br className="hidden lg:block" />
-                  <span className="text-white border-b-2 border-yellow-500/50">לתוכנית ליווי ב-50 אלף שקל</span>
-                  </h2>
+                <div className="relative inline-block px-8 py-4 bg-yellow-500 text-black font-black text-2xl lg:text-4xl rounded-2xl transform -rotate-1 shadow-2xl mt-4">
+                  בלי 8 שנות תואר, בלי ניסיון קודם ובלי קורות חיים
+                </div>
+              </div>
+
+              <Countdown />
+
+              {/* Webinar Info */}
+              <div className="flex flex-wrap justify-center gap-4 lg:gap-8 text-white/90 text-lg lg:text-2xl font-bold bg-white/5 backdrop-blur-sm border border-white/10 px-8 py-4 rounded-full">
+                <span className="flex items-center gap-2">📅 יום שלישי | {WEBINAR_DATE}</span>
+                <span className="hidden lg:block text-yellow-500/50">|</span>
+                <span className="flex items-center gap-2">⏰ {WEBINAR_TIME}</span>
+                <span className="hidden lg:block text-yellow-500/50">|</span>
+                <span className="flex items-center gap-2">📍 {WEBINAR_LOCATION}</span>
               </div>
               
               {/* No Sell Promise */}
@@ -381,22 +454,84 @@ const AlexWebinar = () => {
                 </div>
               </div>
 
-              {/* CTA Button */}
-              <div className="pt-8 space-y-6">
+              {/* Form Section directly in page */}
+              <div id="registration-form" className="w-full max-w-xl mx-auto pt-12">
+                <div className="glass-card p-8 rounded-[2.5rem] border-yellow-500/30 shadow-2xl relative overflow-hidden">
+                  <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-yellow-600 via-amber-400 to-yellow-600" />
+                  
+                  <div className="space-y-8">
+                    <div className="text-center space-y-4">
+                      <div className="bg-red-600 text-white font-black text-xl lg:text-2xl px-6 py-2 rounded-xl shadow-lg border-2 border-white/20 animate-bounce inline-block mb-4">
+                        מספר המקומות שנשארו: 32
+                      </div>
+                      <h2 className="text-2xl lg:text-4xl font-black text-white">הירשם לוובינר החינמי</h2>
+                      <p className="text-yellow-500 font-bold">הזן פרטים לקבלת הקישור לזום:</p>
+                    </div>
+
+                    <form onSubmit={handleSubmit} className="space-y-4">
+                      <Input
+                        type="text"
+                        name="name"
+                        value={formData.name}
+                        onChange={handleInputChange}
+                        placeholder="מה השם שלך? *"
+                        required
+                        className="h-14 bg-white/5 border-white/10 text-white placeholder:text-gray-500 focus:border-yellow-500/50 rounded-xl text-lg"
+                      />
+                      <Input
+                        type="tel"
+                        name="phone"
+                        value={formData.phone}
+                        onChange={handleInputChange}
+                        placeholder="מספר טלפון לקישור לזום? *"
+                        required
+                        className="h-14 bg-white/5 border-white/10 text-white placeholder:text-gray-500 focus:border-yellow-500/50 rounded-xl text-lg text-right"
+                        style={{ direction: formData.phone ? 'ltr' : 'rtl' }}
+                      />
+                      <Input
+                        type="number"
+                        name="age"
+                        value={formData.age}
+                        onChange={handleInputChange}
+                        placeholder="מה הגיל שלך? *"
+                        required
+                        className="h-14 bg-white/5 border-white/10 text-white placeholder:text-gray-500 focus:border-yellow-500/50 rounded-xl text-lg"
+                      />
+                      <Input
+                        type="email"
+                        name="email"
+                        value={formData.email}
+                        onChange={handleInputChange}
+                        placeholder="מה המייל שלך? *"
+                        required
+                        className="h-14 bg-white/5 border-white/10 text-white placeholder:text-gray-500 focus:border-yellow-500/50 rounded-xl text-lg"
+                      />
+
+                      <div className="flex items-center gap-3 bg-white/5 p-4 rounded-xl border border-white/5 group cursor-pointer hover:border-yellow-500/30 transition-colors">
+                        <input
+                          type="checkbox"
+                          id="marketingConsentHero"
+                          name="marketingConsent"
+                          checked={formData.marketingConsent}
+                          onChange={handleInputChange}
+                          required
+                          className="w-5 h-5 rounded border-gray-700 bg-gray-900 text-yellow-500 focus:ring-yellow-500 cursor-pointer"
+                        />
+                        <label htmlFor="marketingConsentHero" className="text-sm text-gray-400 cursor-pointer select-none">
+                          אני מאשר/ת לקבל עדכונים ותכנים שיווקיים מאלכס גורבצוב *
+                        </label>
+                      </div>
+
                 <button
-                  onClick={handleCTAClick}
-                  className="premium-button shadow-[0_0_30px_rgba(212,175,55,0.3)]"
-                >
-                  <span>כן! אני רוצה לשמור מקום בוובינר</span>
-                  <div className="icon-circle">
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                            </svg>
-                  </div>
+                        type="submit"
+                        disabled={isSubmitting}
+                        className="w-full h-16 bg-gradient-to-r from-yellow-600 to-amber-600 hover:from-yellow-500 hover:to-amber-500 text-white font-black text-xl lg:text-2xl rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-2xl shadow-yellow-900/20 active:scale-95 mt-4"
+                      >
+                        {isSubmitting ? "שולח..." : "שמור לי מקום בוובינר!"}
                   </button>
-                <p className="text-yellow-500/80 font-bold text-lg animate-pulse tracking-wide">
-                  ⚡ מספר המקומות מוגבל - אל תפספס!
-                </p>
+                    </form>
+                  </div>
+                </div>
               </div>
             </div>
           </ScrollReveal>
@@ -427,15 +562,12 @@ const AlexWebinar = () => {
             
             <div className="grid md:grid-cols-3 gap-10 max-w-7xl mx-auto">
               {[
-                { emoji: "💰", text: <>איך הקמתי עסק של <strong className="text-yellow-400">6 מיליון שקל בשנה</strong> בלי להגיע מבית עשיר ובלי לסכן את הכסף שלא היה לי</> },
-                { emoji: "🎯", text: <>מהי <strong className="text-yellow-400">המיומנות</strong> שאם תלמדו אותה תוכלו להקים איזה עסק שאתם רוצים?</> },
-                { emoji: "💎", text: <>מה יגרום לזה שאנשים יהיו מוכנים <strong className="text-yellow-400">לשלם לכם הרבה מאוד כסף</strong>?</> }
+                { text: <>איך הקמתי עסק של <strong className="text-yellow-400">6 מיליון שקל בשנה</strong> בלי להגיע מבית עשיר ובלי לסכן את הכסף שלא היה לי</> },
+                { text: <>מהי <strong className="text-yellow-400">המיומנות</strong> שאם תלמדו אותה תוכלו להקים איזה עסק שאתם רוצים?</> },
+                { text: <>מה יגרום לזה שאנשים יהיו מוכנים <strong className="text-yellow-400">לשלם לכם הרבה מאוד כסף</strong>?</> }
               ].map((item, idx) => (
-                <div key={idx} className="glass-card p-10 rounded-3xl group">
-                  <div className="text-6xl mb-8 transform group-hover:scale-110 group-hover:rotate-12 transition-transform duration-300">
-                    {item.emoji}
-                </div>
-                  <p className="text-gray-200 text-xl leading-relaxed font-medium">
+                <div key={idx} className="glass-card p-10 rounded-3xl group flex items-center justify-center text-center">
+                  <p className="text-gray-200 text-2xl lg:text-3xl leading-relaxed font-bold">
                     {item.text}
                   </p>
                 </div>
@@ -482,18 +614,76 @@ const AlexWebinar = () => {
                 </p>
               </div>
               
-                <div className="text-center pt-12">
+                <div className="text-center pt-12 space-y-8 flex flex-col items-center">
+                  <Countdown variant="dark" />
+                  <div className="bg-red-600 text-white font-black text-xl lg:text-2xl px-6 py-2 rounded-xl shadow-lg border-2 border-white/20 animate-bounce">
+                    מספר המקומות שנשארו: 32
+                  </div>
+                  <div className="w-full max-w-xl">
+                    <div className="bg-white p-8 rounded-[2.5rem] border-2 border-gray-200 shadow-2xl relative overflow-hidden text-right">
+                      <div className="absolute top-0 left-0 w-full h-2 bg-yellow-500" />
+                      <form onSubmit={handleSubmit} className="space-y-4">
+                        <Input
+                          type="text"
+                          name="name"
+                          value={formData.name}
+                          onChange={handleInputChange}
+                          placeholder="מה השם שלך? *"
+                          required
+                          className="h-14 bg-gray-50 border-gray-200 text-black placeholder:text-gray-400 focus:border-yellow-500 rounded-xl text-lg"
+                        />
+                        <Input
+                          type="tel"
+                          name="phone"
+                          value={formData.phone}
+                          onChange={handleInputChange}
+                          placeholder="מספר טלפון לקישור לזום? *"
+                          required
+                          className="h-14 bg-gray-50 border-gray-200 text-black placeholder:text-gray-400 focus:border-yellow-500 rounded-xl text-lg text-right"
+                          style={{ direction: formData.phone ? 'ltr' : 'rtl' }}
+                        />
+                        <Input
+                          type="number"
+                          name="age"
+                          value={formData.age}
+                          onChange={handleInputChange}
+                          placeholder="מה הגיל שלך? *"
+                          required
+                          className="h-14 bg-gray-50 border-gray-200 text-black placeholder:text-gray-400 focus:border-yellow-500 rounded-xl text-lg"
+                        />
+                        <Input
+                          type="email"
+                          name="email"
+                          value={formData.email}
+                          onChange={handleInputChange}
+                          placeholder="מה המייל שלך? *"
+                          required
+                          className="h-14 bg-gray-50 border-gray-200 text-black placeholder:text-gray-400 focus:border-yellow-500 rounded-xl text-lg"
+                        />
+                        <div className="flex items-center gap-3 bg-gray-50 p-4 rounded-xl border border-gray-100">
+                          <input
+                            type="checkbox"
+                            id="marketingConsentMiddle"
+                            name="marketingConsent"
+                            checked={formData.marketingConsent}
+                            onChange={handleInputChange}
+                            required
+                            className="w-5 h-5 rounded border-gray-300 text-yellow-500 focus:ring-yellow-500"
+                          />
+                          <label htmlFor="marketingConsentMiddle" className="text-sm text-gray-600">
+                            אני מאשר/ת לקבל עדכונים ותכנים שיווקיים מאלכס גורבצוב *
+                          </label>
+                        </div>
                 <button
-                  onClick={handleCTAClick}
-                    className="premium-button scale-110 shadow-[0_10px_30px_rgba(212,175,55,0.4)]"
-                  >
-                    <span>שמור לי מקום בוובינר - חינם!</span>
-                    <div className="icon-circle">
-                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                    </svg>
-                    </div>
+                          type="submit"
+                          disabled={isSubmitting}
+                          className="w-full h-16 bg-black text-white font-black text-xl lg:text-2xl rounded-xl transition-all shadow-xl active:scale-95"
+                        >
+                          {isSubmitting ? "שולח..." : "שמור לי מקום בוובינר!"}
                 </button>
+                      </form>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -509,20 +699,13 @@ const AlexWebinar = () => {
       <ScrollReveal>
             <div className="max-w-6xl mx-auto">
               <div className="grid lg:grid-cols-2 gap-16 items-center">
-                {/* Images Container */}
-                <div className="relative space-y-8">
-                  <div className="absolute -top-10 -right-10 w-64 h-64 bg-yellow-600/10 rounded-full blur-[100px]" />
-                  <div className="relative rounded-[2rem] overflow-hidden border-4 border-yellow-500/20 shadow-2xl transform hover:scale-[1.02] transition-transform duration-500">
+                {/* Image Container */}
+                <div className="relative">
+                  <div className="absolute -inset-4 bg-yellow-500/20 blur-2xl rounded-full" />
+                  <div className="relative rounded-[2rem] overflow-hidden border-4 border-yellow-500/20 shadow-2xl">
                     <img
-                      src="https://alexgorbachov.co.il/wp-content/uploads/2024/01/1.webp"
+                      src="https://alexgorbachov.co.il/wp-content/uploads/2023/09/Screenshot_6-1.png"
                       alt="אלכס גורבצ׳וב"
-                      className="w-full h-auto"
-                    />
-                  </div>
-                  <div className="relative rounded-[2rem] overflow-hidden border-4 border-yellow-500/20 shadow-2xl -mt-20 lg:-mt-32 mr-auto w-3/4 transform hover:scale-[1.05] transition-transform duration-500 z-10 bg-black">
-                    <img
-                      src="/lovable-uploads/הספר-עותק.png"
-                      alt="הספר - הזאב מפתח תקווה"
                       className="w-full h-auto"
                     />
                   </div>
@@ -612,18 +795,77 @@ const AlexWebinar = () => {
                 ))}
                   </div>
 
-              <div className="pt-12">
+              <div className="pt-12 space-y-12 flex flex-col items-center">
+                <Countdown />
+                <div className="bg-red-600 text-white font-black text-2xl lg:text-3xl px-8 py-3 rounded-xl shadow-lg border-2 border-white/20 animate-bounce">
+                  מספר המקומות שנשארו: 32
+                </div>
+                <div className="w-full max-w-xl">
+                  <div className="glass-card p-8 rounded-[2.5rem] border-yellow-500/30 shadow-2xl relative overflow-hidden text-right">
+                    <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-yellow-600 via-amber-400 to-yellow-600" />
+                    <h3 className="text-2xl lg:text-3xl font-black text-white text-center mb-6">הבטח את מקומך עכשיו!</h3>
+                    <form onSubmit={handleSubmit} className="space-y-4">
+                      <Input
+                        type="text"
+                        name="name"
+                        value={formData.name}
+                        onChange={handleInputChange}
+                        placeholder="מה השם שלך? *"
+                        required
+                        className="h-14 bg-white/5 border-white/10 text-white placeholder:text-gray-500 focus:border-yellow-500/50 rounded-xl text-lg"
+                      />
+                      <Input
+                        type="tel"
+                        name="phone"
+                        value={formData.phone}
+                        onChange={handleInputChange}
+                        placeholder="מספר טלפון לקישור לזום? *"
+                        required
+                        className="h-14 bg-white/5 border-white/10 text-white placeholder:text-gray-500 focus:border-yellow-500/50 rounded-xl text-lg text-right"
+                        style={{ direction: formData.phone ? 'ltr' : 'rtl' }}
+                      />
+                      <Input
+                        type="number"
+                        name="age"
+                        value={formData.age}
+                        onChange={handleInputChange}
+                        placeholder="מה הגיל שלך? *"
+                        required
+                        className="h-14 bg-white/5 border-white/10 text-white placeholder:text-gray-500 focus:border-yellow-500/50 rounded-xl text-lg"
+                      />
+                      <Input
+                        type="email"
+                        name="email"
+                        value={formData.email}
+                        onChange={handleInputChange}
+                        placeholder="מה המייל שלך? *"
+                        required
+                        className="h-14 bg-white/5 border-white/10 text-white placeholder:text-gray-500 focus:border-yellow-500/50 rounded-xl text-lg"
+                      />
+                      <div className="flex items-center gap-3 bg-white/5 p-4 rounded-xl border border-white/5">
+                        <input
+                          type="checkbox"
+                          id="marketingConsentFinal"
+                          name="marketingConsent"
+                          checked={formData.marketingConsent}
+                          onChange={handleInputChange}
+                          required
+                          className="w-5 h-5 rounded border-gray-700 bg-gray-900 text-yellow-500 focus:ring-yellow-500"
+                        />
+                        <label htmlFor="marketingConsentFinal" className="text-sm text-gray-400">
+                          אני מאשר/ת לקבל עדכונים ותכנים שיווקיים מאלכס גורבצוב *
+                        </label>
+                      </div>
                 <button
-                  onClick={handleCTAClick}
-                  className="premium-button scale-125 hover:scale-[1.3] active:scale-110"
-                >
-                  <span>שמור לי מקום בוובינר!</span>
-                  <div className="icon-circle">
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                    </svg>
-                  </div>
+                        type="submit"
+                        disabled={isSubmitting}
+                        className="w-full h-16 bg-gradient-to-r from-yellow-600 to-amber-600 hover:from-yellow-500 hover:to-amber-500 text-white font-black text-xl lg:text-2xl rounded-xl transition-all shadow-2xl active:scale-95"
+                      >
+                        {isSubmitting ? "שולח..." : "שמור לי מקום בוובינר!"}
                 </button>
+                    </form>
+                  </div>
+                </div>
               </div>
             </div>
           </ScrollReveal>
@@ -656,7 +898,7 @@ const AlexWebinar = () => {
               
             <div className="w-[35%] md:w-auto md:min-w-[180px]">
               <button
-                onClick={handleCTAClick}
+                onClick={() => document.getElementById('registration-form')?.scrollIntoView({ behavior: 'smooth' })}
                 className="premium-button !py-2.5 md:!py-3 !px-1 md:!px-8 !text-[11px] md:!text-lg !gap-1.5 shadow-[0_0_20px_rgba(212,175,55,0.3)] whitespace-nowrap w-full justify-center"
               >
                 <span>שמור מקום</span>
