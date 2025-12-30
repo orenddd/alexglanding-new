@@ -49,6 +49,7 @@ const premiumStyles = `
 
 const Webinarentrence = () => {
   const [phone, setPhone] = useState("");
+  const [name, setName] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [utmParams, setUtmParams] = useState<Record<string, string>>({});
 
@@ -58,8 +59,13 @@ const Webinarentrence = () => {
   useEffect(() => {
     const searchParams = new URLSearchParams(window.location.search);
     const phoneParam = searchParams.get("phone");
+    const nameParam = searchParams.get("name");
+    
     if (phoneParam) {
       setPhone(phoneParam);
+    }
+    if (nameParam) {
+      setName(nameParam);
     }
 
     // Capture UTM params for the webhook
@@ -74,14 +80,15 @@ const Webinarentrence = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (phone) {
+    if (phone && name) {
       setIsSubmitting(true);
       try {
         await fetch(WEBHOOK_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ 
-            phone, 
+            phone,
+            name,
             type: "webinar_entrance",
             ...utmParams
           }),
@@ -134,7 +141,15 @@ const Webinarentrence = () => {
                 </div>
                 
                 <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="space-y-2">
+                  <div className="space-y-4">
+                    <Input
+                      type="text"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="השם שלך *"
+                      required
+                      className="h-16 bg-white/5 border-white/10 text-white placeholder:text-gray-500 focus:border-yellow-500/50 rounded-xl text-xl text-center font-bold"
+                    />
                     <Input
                       type="tel"
                       value={phone}
