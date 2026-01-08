@@ -132,7 +132,7 @@ const MultiStepForm = ({ onClose, utmParams = {}, isSimpleForm = false, customWe
           isBestSeller 
             ? "from-[#1a0505] via-[#0a0a0a] to-black border-red-600/50 shadow-[0_20px_60px_rgba(220,38,38,0.3)]" 
             : "from-blue-950 via-gray-900 to-black border-blue-800 shadow-[0_20px_60px_rgba(30,58,138,0.3)]"
-        } rounded-[2.5rem] p-8 md:p-12 max-w-2xl w-full max-h-[90vh] overflow-y-auto border-2`} 
+        } rounded-[2rem] md:rounded-[2.5rem] p-6 md:p-12 max-w-2xl w-full max-h-[90vh] overflow-y-auto border-2`} 
         onClick={(e) => e.stopPropagation()}
         dir="rtl"
       >

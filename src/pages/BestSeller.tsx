@@ -99,17 +99,17 @@ const BestSeller = () => {
         
         <div className="container mx-auto max-w-4xl relative z-10">
           <ScrollReveal>
-            <div className="bg-white p-10 md:p-20 shadow-[0_20px_80px_rgba(0,0,0,0.5)] rounded-[3rem] border-4 border-red-600/10 relative overflow-hidden">
+            <div className="bg-white p-6 md:p-20 shadow-[0_20px_80px_rgba(0,0,0,0.5)] rounded-[2.5rem] md:rounded-[3rem] border-4 border-red-600/10 relative overflow-hidden">
               {/* Decorative side accent */}
-              <div className="absolute top-0 right-0 w-3 h-full bg-red-600"></div>
+              <div className="absolute top-0 right-0 w-2 md:w-3 h-full bg-red-600"></div>
               
-              <div className="space-y-12 text-2xl md:text-3xl leading-relaxed text-gray-900 text-right font-assistant">
+              <div className="space-y-8 md:space-y-12 text-xl md:text-3xl leading-relaxed text-gray-900 text-right font-assistant">
                 <p>
                   היום <span className="font-black border-b-4 border-red-600/20">כולם נהיו מנטורים</span>. זורקים לאוויר מילים מפוצצות כמו "ראפור", "שיקוף", "נטרול התנגדויות" ו"פולואפ".
                 </p>
                 
-                <div className="bg-gray-50 border-r-8 border-red-600 p-8 md:p-12 rounded-2xl">
-                  <p className="text-black font-black text-3xl md:text-4xl leading-tight">
+                <div className="bg-gray-50 border-r-8 border-red-600 p-6 md:p-12 rounded-2xl">
+                  <p className="text-black font-black text-2xl md:text-4xl leading-tight">
                     על הנייר? זה נשמע נהדר. <br />
                     כולם למדו את התיאוריה, כולם שיננו את הסיסמאות וכולם בטוחים שהם יודעים למכור.
                   </p>
@@ -129,9 +129,9 @@ const BestSeller = () => {
                   וכשזה לא קורה? הם משכנעים את עצמם שזה בסדר <span className="underline decoration-red-600 decoration-4 underline-offset-8 font-bold">לרדוף אחרי הלקוח</span> שבועיים וקוראים לזה פולואפ, כשבתכלס.. זו פשוט ההוכחה שהם לא הצליחו לייצר ביטחון בשיחה הראשונה.
                 </p>
                 
-                <div className="bg-black text-white p-12 rounded-[2.5rem] shadow-2xl relative">
-                  <div className="absolute -top-4 -right-4 bg-red-600 text-white px-6 py-2 rounded-full font-black text-sm uppercase tracking-widest">חשוב</div>
-                  <p className="font-black text-3xl md:text-5xl leading-tight italic">
+                <div className="bg-black text-white p-8 md:p-12 rounded-[2rem] md:rounded-[2.5rem] shadow-2xl relative">
+                  <div className="absolute -top-4 -right-2 md:-right-4 bg-red-600 text-white px-4 md:px-6 py-2 rounded-full font-black text-xs md:text-sm uppercase tracking-widest">חשוב</div>
+                  <p className="font-black text-2xl md:text-5xl leading-tight italic">
                     זה בדיוק המלכוד. <br />
                     יש היום הצפה של ידע, אבל <span className="text-red-500 underline underline-offset-4">אפס פרקטיקה</span>.
                   </p>
@@ -201,9 +201,9 @@ const BestSeller = () => {
               </div>
 
               {/* Rest of the Text - Centered & Refined */}
-              <div className="max-w-4xl mx-auto text-center space-y-24">
-                <div className="bg-white/5 border border-white/10 p-10 md:p-16 rounded-[3rem] relative shadow-xl">
-                  <p className="text-white text-xl md:text-3xl font-medium italic leading-relaxed">
+              <div className="max-w-4xl mx-auto text-center space-y-16 md:space-y-24">
+                <div className="bg-white/5 border border-white/10 p-6 md:p-16 rounded-[2rem] md:rounded-[3rem] relative shadow-xl">
+                  <p className="text-white text-lg md:text-3xl font-medium italic leading-relaxed">
                     "במקום ללמד אתכם להיות תוכים שמדקלמים תסריטים, <br className="hidden md:block" />
                     שיטת ה-BEST SELLER של אלכס גורבצ׳וב מלמדת אתכם את <br className="hidden md:block" />
                     שפת המכירות החדשה. <br className="hidden md:block" />
@@ -212,7 +212,7 @@ const BestSeller = () => {
                   </p>
                 </div>
 
-                <div className="space-y-20 text-lg md:text-2xl text-white leading-relaxed font-assistant">
+                <div className="space-y-12 md:space-y-20 text-base md:text-2xl text-white leading-relaxed font-assistant">
                   <p>
                     אנחנו לא מנסים "לדחוף" מוצר. <br />
                     אנחנו לומדים לאבחן את הצורך האמיתי של האדם שמולנו, <br />
@@ -220,7 +220,7 @@ const BestSeller = () => {
                     ולהוביל אותו למצב שבו הוא זה שמוכר לעצמו את הפתרון.
                   </p>
 
-                  <div className="pt-20 border-t border-white/5 space-y-20">
+                  <div className="pt-12 md:pt-20 border-t border-white/5 space-y-12 md:space-y-20">
                     <p>
                       תחשבו על זה רגע כמו דייט: <br />
                       כשאתם יוצאים לדייט, אתם יודעים בסוף הערב אם יש שם פוטנציאל או לא. <br />
@@ -234,22 +234,22 @@ const BestSeller = () => {
                   </div>
                 </div>
                 
-                <p className="text-white font-black text-2xl md:text-4xl leading-tight bg-gradient-to-b from-red-600/20 to-red-600/5 p-12 rounded-[3rem] border border-red-600/30 shadow-2xl">
+                <p className="text-white font-black text-xl md:text-4xl leading-tight bg-gradient-to-b from-red-600/20 to-red-600/5 p-8 md:p-12 rounded-[2rem] md:rounded-[3rem] border border-red-600/30 shadow-2xl">
                   אז למה בעסקים אתם משקרים לעצמכם <br />
                   וקוראים לזה פולואפ?
                 </p>
 
-                <div className="pt-20 space-y-16">
-                  <p className="text-xl md:text-3xl text-white leading-relaxed font-assistant">
+                <div className="pt-12 md:pt-20 space-y-12 md:space-y-16">
+                  <p className="text-lg md:text-3xl text-white leading-relaxed font-assistant">
                     בשיטה הזו, אנחנו מגיעים לבהירות מוחלטת בשיחה עצמה. <br />
-                    <span className="text-white font-black text-2xl md:text-4xl mt-8 block">
+                    <span className="text-white font-black text-xl md:text-4xl mt-6 md:mt-8 block">
                       או שיש התאמה ויוצאים לדרך, <br />
                       או שנפרדים כידידים.
                     </span>
                   </p>
                   
-                  <div className="inline-block bg-gradient-to-r from-red-600 to-red-800 p-10 md:p-14 rounded-[3rem] shadow-2xl mt-12">
-                    <p className="text-white font-black text-2xl md:text-4xl leading-tight">
+                  <div className="inline-block bg-gradient-to-r from-red-600 to-red-800 p-8 md:p-14 rounded-[2rem] md:rounded-[3rem] shadow-2xl mt-8 md:mt-12">
+                    <p className="text-white font-black text-xl md:text-4xl leading-tight">
                       הגיע הזמן למחוק את הצורך בפולואפ <br />
                       כדי שהזמן שלכם יתפנה לעשות כסף.
                     </p>
@@ -290,38 +290,38 @@ const BestSeller = () => {
             </div>
 
             <div className="max-w-3xl mx-auto space-y-10 mb-20">
-              <div className="bg-white border border-gray-200 p-10 rounded-[3rem] shadow-xl hover:shadow-2xl transition-all flex flex-col md:flex-row items-center gap-8 text-center md:text-right">
-                <div className="w-20 h-20 bg-red-600 rounded-2xl flex-shrink-0 flex items-center justify-center shadow-lg shadow-red-600/30">
-                  <Users className="w-10 h-10 text-white" />
+              <div className="bg-white border border-gray-200 p-6 md:p-10 rounded-[2rem] md:rounded-[3rem] shadow-xl hover:shadow-2xl transition-all flex flex-col md:flex-row items-center gap-8 text-center md:text-right">
+                <div className="w-16 h-16 md:w-20 md:h-20 bg-red-600 rounded-2xl flex-shrink-0 flex items-center justify-center shadow-lg shadow-red-600/30">
+                  <Users className="w-8 h-8 md:w-10 md:h-10 text-white" />
                 </div>
                 <div>
-                  <h4 className="text-3xl font-black mb-4 text-black">4 מפגשים פרונטליים</h4>
-                  <p className="text-gray-600 text-xl leading-relaxed">סדנה של 16 שעות לימוד מרוכזות באנרגיה גבוהה. יוצאים מהמסכים, מגיעים לכיתה, יוצרים קשרים ומרגישים את הדינמיקה האנושית.</p>
+                  <h4 className="text-2xl md:text-3xl font-black mb-3 md:mb-4 text-black">4 מפגשים פרונטליים</h4>
+                  <p className="text-gray-600 text-lg md:text-xl leading-relaxed">סדנה של 16 שעות לימוד מרוכזות באנרגיה גבוהה. יוצאים מהמסכים, מגיעים לכיתה, יוצרים קשרים ומרגישים את הדינמיקה האנושית.</p>
                 </div>
               </div>
               
-              <div className="bg-white border border-gray-200 p-10 rounded-[3rem] shadow-xl hover:shadow-2xl transition-all flex flex-col md:flex-row items-center gap-8 text-center md:text-right">
-                <div className="w-20 h-20 bg-red-600 rounded-2xl flex-shrink-0 flex items-center justify-center shadow-lg shadow-red-600/30">
-                  <MessageSquare className="w-10 h-10 text-white" />
+              <div className="bg-white border border-gray-200 p-6 md:p-10 rounded-[2rem] md:rounded-[3rem] shadow-xl hover:shadow-2xl transition-all flex flex-col md:flex-row items-center gap-8 text-center md:text-right">
+                <div className="w-16 h-16 md:w-20 md:h-20 bg-red-600 rounded-2xl flex-shrink-0 flex items-center justify-center shadow-lg shadow-red-600/30">
+                  <MessageSquare className="w-8 h-8 md:w-10 md:h-10 text-white" />
                 </div>
                 <div>
-                  <h4 className="text-3xl font-black mb-4 text-black">סימולציות חיות</h4>
-                  <p className="text-gray-600 text-xl leading-relaxed">בכל מפגש אתם מתרגלים את השיטה מול המשתתפים ומול הצוות. אתם תטעו בכיתה, כדי שברגע האמת מול הלקוח - זה יהיה מושלם.</p>
+                  <h4 className="text-2xl md:text-3xl font-black mb-3 md:mb-4 text-black">סימולציות חיות</h4>
+                  <p className="text-gray-600 text-lg md:text-xl leading-relaxed">בכל מפגש אתם מתרגלים את השיטה מול המשתתפים ומול הצוות. אתם תטעו בכיתה, כדי שברגע האמת מול הלקוח - זה יהיה מושלם.</p>
                 </div>
               </div>
 
-              <div className="bg-white border border-gray-200 p-10 rounded-[3rem] shadow-xl hover:shadow-2xl transition-all flex flex-col md:flex-row items-center gap-8 text-center md:text-right">
-                <div className="w-20 h-20 bg-red-600 rounded-2xl flex-shrink-0 flex items-center justify-center shadow-lg shadow-red-600/30">
-                  <Star className="w-10 h-10 text-white" />
+              <div className="bg-white border border-gray-200 p-6 md:p-10 rounded-[2rem] md:rounded-[3rem] shadow-xl hover:shadow-2xl transition-all flex flex-col md:flex-row items-center gap-8 text-center md:text-right">
+                <div className="w-16 h-16 md:w-20 md:h-20 bg-red-600 rounded-2xl flex-shrink-0 flex items-center justify-center shadow-lg shadow-red-600/30">
+                  <Star className="w-8 h-8 md:w-10 md:h-10 text-white" />
                 </div>
                 <div>
-                  <h4 className="text-3xl font-black mb-4 text-black">אימון אישי 1:1</h4>
-                  <p className="text-gray-600 text-xl leading-relaxed">לכל משתתף כדי לקבל דיוק אישי על הסגנון, החסמים ונקודות התורפה שלו. אנחנו מוודאים שהשיטה יושבת עליכם כמו כפפה.</p>
+                  <h4 className="text-2xl md:text-3xl font-black mb-3 md:mb-4 text-black">אימון אישי 1:1</h4>
+                  <p className="text-gray-600 text-lg md:text-xl leading-relaxed">לכל משתתף כדי לקבל דיוק אישי על הסגנון, החסמים ונקודות התורפה שלו. אנחנו מוודאים שהשיטה יושבת עליכם כמו כפפה.</p>
                 </div>
               </div>
             </div>
 
-            <div className="text-center bg-[#0a0a0a] border-2 border-red-600/20 p-12 md:p-20 rounded-[4rem] shadow-2xl relative overflow-hidden">
+            <div className="text-center bg-[#0a0a0a] border-2 border-red-600/20 p-8 md:p-20 rounded-[3rem] md:rounded-[4rem] shadow-2xl relative overflow-hidden">
               <div className="absolute inset-0 opacity-10 pointer-events-none" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.4' fill-rule='evenodd'%3E%3Ccircle cx='3' cy='3' r='3'/%3E%3C/g%3E%3C/svg%3E")` }}></div>
               <p className="text-xl md:text-3xl font-bold mb-12 leading-relaxed text-white relative z-10">
                 אי אפשר ללמוד לשחות בוואטסאפ ואי אפשר ללמוד למכור מלצפות בסרטונים. <br />
@@ -370,11 +370,11 @@ const BestSeller = () => {
                 { icon: <Users className="w-10 h-10 md:w-12 md:h-12" />, value: "אלפי", label: "בוגרים שהוכשרו" },
                 { icon: <Star className="w-10 h-10 md:w-12 md:h-12" />, value: "פי 3", label: "גידול במכירות" }
               ].map((item, idx) => (
-                <div key={idx} className="flex flex-col items-center justify-center text-center p-8 md:p-10 bg-white/5 border border-white/10 rounded-[2.5rem] backdrop-blur-sm hover:border-red-600/30 transition-all duration-300 group h-full">
-                  <div className="text-red-600 mb-6 group-hover:scale-110 transition-transform duration-500">
+                <div key={idx} className="flex flex-col items-center justify-center text-center p-6 md:p-10 bg-white/5 border border-white/10 rounded-[2rem] md:rounded-[2.5rem] backdrop-blur-sm hover:border-red-600/30 transition-all duration-300 group h-full">
+                  <div className="text-red-600 mb-4 md:mb-6 group-hover:scale-110 transition-transform duration-500">
                     {item.icon}
                   </div>
-                  <div className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-3 tracking-tighter">
+                  <div className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-2 md:mb-3 tracking-tighter">
                     {item.value}
                   </div>
                   <div className="text-lg md:text-xl font-bold text-gray-400 leading-tight">
@@ -424,15 +424,15 @@ const BestSeller = () => {
                   <div className="absolute -top-6 -right-3 z-20 bg-yellow-500 text-black text-lg font-black px-6 py-3 rounded-2xl shadow-2xl rotate-3 group-hover:rotate-0 transition-transform">
                     {item.conversion}
                   </div>
-                  <div className="bg-white/5 border border-white/10 rounded-[3rem] overflow-hidden p-4 group-hover:bg-white/10 transition-all duration-500">
-                    <div className="p-6">
-                      <p className="text-center text-xl md:text-2xl font-medium italic text-white">"{item.quote}"</p>
+                  <div className="bg-white/5 border border-white/10 rounded-[2rem] md:rounded-[3rem] overflow-hidden p-3 md:p-4 group-hover:bg-white/10 transition-all duration-500">
+                    <div className="p-4 md:p-6">
+                      <p className="text-center text-lg md:text-2xl font-medium italic text-white">"{item.quote}"</p>
                     </div>
                     <LazyBunnyVideo
                       videoUrl={item.videoUrl}
                       aspectRatio="133.33%"
                       alt={item.quote}
-                      className="rounded-[2.5rem]"
+                      className="rounded-[1.5rem] md:rounded-[2.5rem]"
                     />
                   </div>
                 </div>
@@ -472,7 +472,7 @@ const BestSeller = () => {
                   <img 
                     src="https://alexgorbachov.co.il/wp-content/uploads/2023/11/קולאז-ווטסאפ-לאורך.webp"
                     alt="הודעות וואטסאפ של בוגרים"
-                    className="relative w-full h-auto rounded-[4rem] shadow-2xl border border-white/10 hover:border-red-600/30 transition-all duration-700"
+                    className="relative w-full h-auto rounded-[2rem] md:rounded-[4rem] shadow-2xl border border-white/10 hover:border-red-600/30 transition-all duration-700"
                   />
                 </div>
               </ScrollReveal>
@@ -484,14 +484,14 @@ const BestSeller = () => {
                 <img 
                   src="https://alexgorbachov.co.il/wp-content/uploads/2023/09/Screenshot_6-1.png"
                   alt="תוצאות בוגרים 1"
-                  className="w-full h-auto rounded-[3rem] shadow-2xl border border-white/10"
+                  className="w-full h-auto rounded-[2rem] md:rounded-[3rem] shadow-2xl border border-white/10"
                 />
               </ScrollReveal>
               <ScrollReveal delay={400}>
                 <img 
                   src="https://alexgorbachov.co.il/wp-content/uploads/2023/09/Screenshot_8-1.png"
                   alt="תוצאות בוגרים 2"
-                  className="w-full h-auto rounded-[3rem] shadow-2xl border border-white/10"
+                  className="w-full h-auto rounded-[2rem] md:rounded-[3rem] shadow-2xl border border-white/10"
                 />
               </ScrollReveal>
             </div>
@@ -528,53 +528,53 @@ const BestSeller = () => {
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
               {/* Pro */}
-              <div className="bg-green-50/50 border-2 border-green-200 p-12 md:p-16 rounded-[4rem] space-y-10 shadow-xl">
-                <h3 className="text-4xl font-black text-green-600 flex items-center gap-4">
-                  <CheckCircle2 className="w-10 h-10" />
+              <div className="bg-green-50/50 border-2 border-green-200 p-8 md:p-16 rounded-[2.5rem] md:rounded-[4rem] space-y-8 md:space-y-10 shadow-xl">
+                <h3 className="text-3xl md:text-4xl font-black text-green-600 flex items-center gap-4">
+                  <CheckCircle2 className="w-8 h-8 md:w-10 md:h-10" />
                   למי הסדנה הזו חובה?
                 </h3>
-                <ul className="space-y-8">
-                  <li className="flex gap-6 text-2xl leading-relaxed">
-                    <span className="text-green-600 font-black text-3xl">✅</span>
+                <ul className="space-y-6 md:space-y-8">
+                  <li className="flex gap-4 md:gap-6 text-xl md:text-2xl leading-relaxed text-right">
+                    <span className="text-green-600 font-black text-2xl md:text-3xl">✅</span>
                     <span className="text-gray-700 font-medium">לבעלי עסקים שיודעים שיש להם מוצר זהב ביד, אבל נמאס להם לראות כסף נשאר על הרצפה בגלל שיחות שלא נסגרות.</span>
                   </li>
-                  <li className="flex gap-6 text-2xl leading-relaxed">
-                    <span className="text-green-600 font-black text-3xl">✅</span>
+                  <li className="flex gap-4 md:gap-6 text-xl md:text-2xl leading-relaxed text-right">
+                    <span className="text-green-600 font-black text-2xl md:text-3xl">✅</span>
                     <span className="text-gray-700 font-medium">לשכירים רעבים שרוצים להפוך לאנשי המכירות המובילים בצוות שלהם ולשלש את המשכורת.</span>
                   </li>
-                  <li className="flex gap-6 text-2xl leading-relaxed">
-                    <span className="text-green-600 font-black text-3xl">✅</span>
+                  <li className="flex gap-4 md:gap-6 text-xl md:text-2xl leading-relaxed text-right">
+                    <span className="text-green-600 font-black text-2xl md:text-3xl">✅</span>
                     <span className="text-gray-700 font-medium">לאנשי עשייה שמבינים שכדי להצליח צריך לתרגל, לטעות וליישם, ולא רק לשבת בקהל ולהנהן.</span>
                   </li>
                 </ul>
               </div>
 
               {/* Con */}
-              <div className="bg-red-50/50 border-2 border-red-100 p-12 md:p-16 rounded-[4rem] space-y-10 shadow-xl">
-                <h3 className="text-4xl font-black text-red-600 flex items-center gap-4">
-                  <XCircle className="w-10 h-10" />
+              <div className="bg-red-50/50 border-2 border-red-100 p-8 md:p-16 rounded-[2.5rem] md:rounded-[4rem] space-y-8 md:space-y-10 shadow-xl">
+                <h3 className="text-3xl md:text-4xl font-black text-red-600 flex items-center gap-4">
+                  <XCircle className="w-8 h-8 md:w-10 md:h-10" />
                   למי זה ממש לא מתאים?
                 </h3>
-                <ul className="space-y-8">
-                  <li className="flex gap-6 text-2xl leading-relaxed">
-                    <span className="text-red-600 font-black text-3xl">❌</span>
+                <ul className="space-y-6 md:space-y-8">
+                  <li className="flex gap-4 md:gap-6 text-xl md:text-2xl leading-relaxed text-right">
+                    <span className="text-red-600 font-black text-2xl md:text-3xl">❌</span>
                     <span className="text-gray-700 font-medium">למחפשי "כפתורי קסם": אם אתם חושבים שיש משפט אחד שיגרום ללקוחות לשלוף אשראי בלי שתצטרכו להתאמץ – זה לא המקום בשבילכם.</span>
                   </li>
-                  <li className="flex gap-6 text-2xl leading-relaxed">
-                    <span className="text-red-600 font-black text-3xl">❌</span>
+                  <li className="flex gap-4 md:gap-6 text-xl md:text-2xl leading-relaxed text-right">
+                    <span className="text-red-600 font-black text-2xl md:text-3xl">❌</span>
                     <span className="text-gray-700 font-medium">לאנשים עם אגו: אם אתם לא מוכנים לקבל ביקורת, לעשות סימולציות מול כולם וללמוד משהו חדש – חבל על הזמן שלכם.</span>
                   </li>
-                  <li className="flex gap-6 text-2xl leading-relaxed">
-                    <span className="text-red-600 font-black text-3xl">❌</span>
+                  <li className="flex gap-4 md:gap-6 text-xl md:text-2xl leading-relaxed text-right">
+                    <span className="text-red-600 font-black text-2xl md:text-3xl">❌</span>
                     <span className="text-gray-700 font-medium">למאשימי הלידים: אם אתם בטוחים שהבעיה היא תמיד בלקוח/בשיווק/במזג האוויר ולא בכם – השיטה הזו לא תעבוד לכם.</span>
                   </li>
                 </ul>
               </div>
             </div>
 
-            <div className="mt-20 text-center max-w-5xl mx-auto">
-              <div className="bg-gray-100 p-12 rounded-[3rem] border border-gray-200 shadow-inner">
-                <p className="text-3xl md:text-4xl font-black italic text-gray-800 leading-relaxed">
+            <div className="mt-16 md:mt-20 text-center max-w-5xl mx-auto">
+              <div className="bg-gray-100 p-8 md:p-12 rounded-[2.5rem] md:rounded-[3rem] border border-gray-200 shadow-inner">
+                <p className="text-2xl md:text-4xl font-black italic text-gray-800 leading-relaxed">
                   אם אתם מזהים את עצמכם בקבוצה השנייה – בבקשה אל תירשמו. <br />
                   אבל אם אתם מוכנים לעבוד קשה כדי לקבל תוצאות יוצאות דופן, מקומכם איתנו.
                 </p>
@@ -594,26 +594,26 @@ const BestSeller = () => {
             </div>
 
             <div className="max-w-3xl mx-auto space-y-10">
-              <div className="bg-gradient-to-br from-gray-900 to-black border border-white/10 p-10 rounded-[3rem] relative group hover:border-yellow-500/50 transition-all duration-500 flex flex-col md:flex-row items-center gap-8 text-center md:text-right">
-                <div className="text-6xl md:text-7xl opacity-40 group-hover:opacity-100 transition-all flex-shrink-0">🎁</div>
+              <div className="bg-gradient-to-br from-gray-900 to-black border border-white/10 p-6 md:p-10 rounded-[2rem] md:rounded-[3rem] relative group hover:border-yellow-500/50 transition-all duration-500 flex flex-col md:flex-row items-center gap-8 text-center md:text-right">
+                <div className="text-5xl md:text-7xl opacity-40 group-hover:opacity-100 transition-all flex-shrink-0">🎁</div>
                 <div>
-                  <h4 className="text-2xl md:text-3xl font-black mb-4 text-yellow-500">הקורס הדיגיטלי</h4>
+                  <h4 className="text-2xl md:text-3xl font-black mb-3 md:mb-4 text-yellow-500">הקורס הדיגיטלי</h4>
                   <p className="text-gray-300 text-lg md:text-xl leading-relaxed">גישה מלאה להקלטות הקורס הדיגיטלי כדי שתוכלו לחזור על החומר בכל רגע נתון, גם שנה אחרי שהסדנה נגמרת. הסיכומים שלכם מיותרים, הכל נמצא כאן.</p>
                 </div>
               </div>
 
-              <div className="bg-gradient-to-br from-gray-900 to-black border border-white/10 p-10 rounded-[3rem] relative group hover:border-yellow-500/50 transition-all duration-500 flex flex-col md:flex-row items-center gap-8 text-center md:text-right">
-                <div className="text-6xl md:text-7xl opacity-40 group-hover:opacity-100 transition-all flex-shrink-0">🎁</div>
+              <div className="bg-gradient-to-br from-gray-900 to-black border border-white/10 p-6 md:p-10 rounded-[2rem] md:rounded-[3rem] relative group hover:border-yellow-500/50 transition-all duration-500 flex flex-col md:flex-row items-center gap-8 text-center md:text-right">
+                <div className="text-5xl md:text-7xl opacity-40 group-hover:opacity-100 transition-all flex-shrink-0">🎁</div>
                 <div>
-                  <h4 className="text-2xl md:text-3xl font-black mb-4 text-yellow-500">ערכת "שליף" למכירות</h4>
+                  <h4 className="text-2xl md:text-3xl font-black mb-3 md:mb-4 text-yellow-500">ערכת "שליף" למכירות</h4>
                   <p className="text-gray-300 text-lg md:text-xl leading-relaxed">תבניות מוכנות לטיפול בהתנגדויות, צ'ק-ליסטים לניהול שיחה ותסריטי עבודה שמותאמים לשיטה החדשה. פשוט להדפיס ולשים מול העיניים.</p>
                 </div>
               </div>
 
-              <div className="bg-gradient-to-br from-gray-900 to-black border border-white/10 p-10 rounded-[3rem] relative group hover:border-yellow-500/50 transition-all duration-500 flex flex-col md:flex-row items-center gap-8 text-center md:text-right">
-                <div className="text-6xl md:text-7xl opacity-40 group-hover:opacity-100 transition-all flex-shrink-0">🎁</div>
+              <div className="bg-gradient-to-br from-gray-900 to-black border border-white/10 p-6 md:p-10 rounded-[2rem] md:rounded-[3rem] relative group hover:border-yellow-500/50 transition-all duration-500 flex flex-col md:flex-row items-center gap-8 text-center md:text-right">
+                <div className="text-5xl md:text-7xl opacity-40 group-hover:opacity-100 transition-all flex-shrink-0">🎁</div>
                 <div>
-                  <h4 className="text-2xl md:text-3xl font-black mb-4 text-yellow-500">קהילת בוגרים וליווי</h4>
+                  <h4 className="text-2xl md:text-3xl font-black mb-3 md:mb-4 text-yellow-500">קהילת בוגרים וליווי</h4>
                   <p className="text-gray-300 text-lg md:text-xl leading-relaxed">גישה לקבוצה סגורה של בוגרי התוכנית להתייעצות שוטפת, שיתוף הצלחות ופידבק על שיחות אמיתיות מהשטח.</p>
                 </div>
               </div>
@@ -657,7 +657,7 @@ const BestSeller = () => {
                     <div className="w-16 h-16 bg-red-600 text-white text-3xl font-black rounded-full flex items-center justify-center mx-auto relative z-10 shadow-xl shadow-red-600/30 group-hover:scale-110 transition-transform border-4 border-white">
                       {item.step}
                     </div>
-                    <div className="bg-white border border-gray-200 p-8 rounded-[2.5rem] shadow-lg group-hover:shadow-xl transition-all h-full">
+                    <div className="bg-white border border-gray-200 p-6 md:p-8 rounded-[2rem] md:rounded-[2.5rem] shadow-lg group-hover:shadow-xl transition-all h-full">
                       <h4 className="text-2xl font-black mb-4 text-black">{item.title}</h4>
                       <p className="text-gray-600 text-lg leading-relaxed">{item.desc}</p>
                     </div>
@@ -697,7 +697,7 @@ const BestSeller = () => {
                   a: "זה תלוי ביישום שלכם, אבל השיטה היא מיידית. משתתפים שלנו מדווחים על סגירת עסקאות כבר במהלך שבועות הסדנה ואפילו אחרי השיעור הראשון. זה לא תיאוריה לעתיד הרחוק, זה כסף עכשיו."
                 }
               ].map((item, index) => (
-                <AccordionItem key={index} value={`item-${index}`} className="bg-white/5 border border-white/10 rounded-[1.5rem] px-6 md:px-10">
+                <AccordionItem key={index} value={`item-${index}`} className="bg-white/5 border border-white/10 rounded-[1.5rem] px-4 md:px-10">
                   <AccordionTrigger className="text-xl md:text-2xl font-black text-right hover:text-red-500 hover:no-underline py-8 text-white leading-tight">
                     {item.q}
                   </AccordionTrigger>
@@ -726,7 +726,7 @@ const BestSeller = () => {
               className="group relative w-full md:w-auto transition-all hover:scale-105 active:scale-95 mb-10"
             >
               <div className="absolute -inset-1 bg-gradient-to-r from-red-600 to-yellow-600 rounded-2xl blur opacity-70 group-hover:opacity-100 animate-pulse-glow transition duration-1000"></div>
-              <div className="relative px-12 py-7 bg-red-600 hover:bg-red-500 text-white text-xl md:text-3xl font-black rounded-2xl transition-all flex items-center justify-center gap-6 shadow-xl">
+              <div className="relative px-6 py-6 md:px-12 md:py-7 bg-red-600 hover:bg-red-500 text-white text-xl md:text-3xl font-black rounded-2xl transition-all flex items-center justify-center gap-6 shadow-xl">
                 <span>אני רוצה לבדוק התאמה לתוכנית</span>
                 <ArrowRight className="w-10 h-10 group-hover:translate-x-[-10px] transition-transform" />
               </div>
