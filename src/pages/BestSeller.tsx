@@ -33,7 +33,7 @@ const BestSeller = () => {
       </div>
 
       {/* Hero Section */}
-      <section className="relative pt-20 pb-32 md:pt-40 md:pb-48 px-4 overflow-hidden border-b border-white/5 bg-[#050505]">
+      <section className="relative pt-20 pb-16 md:pt-40 md:pb-48 px-[5px] md:px-4 overflow-hidden border-b border-white/5 bg-[#050505]">
         {/* Background Image with Overlay */}
         <div className="absolute inset-0 z-0">
           <img 
@@ -93,13 +93,13 @@ const BestSeller = () => {
       </section>
 
       {/* Section 2: Reality Check - DARK BG WITH WHITE CONTAINER */}
-      <section className="pt-32 pb-8 md:pt-48 md:pb-12 px-4 relative bg-[#080808] text-black overflow-hidden">
+      <section className="pt-8 pb-8 md:pt-48 md:pb-12 px-[5px] md:px-4 relative bg-[#080808] text-black overflow-hidden">
         {/* Texture overlay for the dark section */}
         <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2v-4h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2v-4h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")` }}></div>
         
         <div className="container mx-auto max-w-4xl relative z-10">
           <ScrollReveal>
-            <div className="bg-white p-6 md:p-20 shadow-[0_20px_80px_rgba(0,0,0,0.5)] rounded-[2.5rem] md:rounded-[3rem] border-4 border-red-600/10 relative overflow-hidden">
+            <div className="bg-white px-[5px] py-10 md:p-20 shadow-[0_20px_80px_rgba(0,0,0,0.5)] rounded-[2.5rem] md:rounded-[3rem] border-4 border-red-600/10 relative overflow-hidden">
               {/* Decorative side accent */}
               <div className="absolute top-0 right-0 w-2 md:w-3 h-full bg-red-600"></div>
               
@@ -152,11 +152,10 @@ const BestSeller = () => {
       </section>
 
       {/* Section 3: The Method - DARK SECTION */}
-      <section className="pt-8 pb-32 md:pt-12 md:pb-48 px-4 relative bg-[#0a0a0a] overflow-hidden">
+      <section className="pt-8 pb-16 md:pt-12 md:pb-48 px-[5px] md:px-4 relative bg-[#0a0a0a] overflow-hidden">
         <div className="container mx-auto max-w-6xl relative z-10">
-          <ScrollReveal>
-            {/* Header */}
-            <div className="text-center mb-24">
+          <div className="text-center mb-24">
+            <ScrollReveal>
               <p className="text-2xl md:text-4xl text-white font-black mb-8 leading-relaxed">
                 הגיע הזמן להפסיק לנסות "לשכנע", <br />
                 ולהתחיל להוביל.
@@ -164,14 +163,13 @@ const BestSeller = () => {
               <div className="w-24 h-1 bg-red-600 mx-auto mb-8"></div>
               <span className="text-xl md:text-2xl text-white block mb-4">הכירו את שיטת</span>
               <h2 className="text-6xl md:text-9xl font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-500 to-yellow-200 uppercase tracking-tighter">BEST SELLER</h2>
-            </div>
+            </ScrollReveal>
+          </div>
 
-            {/* Refactored Method Section with Specific Image Placement */}
-            <div className="mt-24">
-              {/* Top Part: Image on Right, Text on Left */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-20">
-                {/* Image Side - RIGHT */}
-                <div className="order-1 lg:order-2">
+          <div className="mt-24">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-20">
+              <div className="order-1 lg:order-2">
+                <ScrollReveal delay={200}>
                   <div className="relative">
                     <div className="absolute inset-0 bg-gradient-to-t from-red-600/20 to-transparent blur-[80px] rounded-full scale-90"></div>
                     <img 
@@ -182,27 +180,31 @@ const BestSeller = () => {
                     <div className="absolute -bottom-10 -right-10 w-32 h-32 bg-yellow-500/10 blur-3xl rounded-full"></div>
                     <div className="absolute -top-10 -left-10 w-32 h-32 bg-red-600/10 blur-3xl rounded-full"></div>
                   </div>
-                </div>
-
-              {/* Text Side - LEFT */}
-              <div className="order-2 lg:order-1 space-y-12 text-3xl md:text-5xl leading-tight text-white text-right font-assistant">
-                <p className="font-black">
-                  השיטה שלנו בנויה על <br className="hidden md:block" />
-                  עיקרון אחד פשוט: 
-                </p>
-                <p>
-                  אנחנו לא ״דוחפים״ את המוצר ללקוח, <br className="hidden md:block" />
-                  אנחנו <span className="text-white underline decoration-red-600 underline-offset-8">מאבחנים אותו</span>, וגורמים לו להבין בעצמו שהוא חייב את הפתרון.
-                </p>
-                <p className="text-yellow-500 font-black">
-                  ואם לא? הכל בסדר.
-                </p>
-              </div>
+                </ScrollReveal>
               </div>
 
-              {/* Rest of the Text - Centered & Refined */}
-              <div className="max-w-4xl mx-auto text-center space-y-16 md:space-y-24">
-                <div className="bg-white/5 border border-white/10 p-6 md:p-16 rounded-[2rem] md:rounded-[3rem] relative shadow-xl">
+              <div className="order-2 lg:order-1">
+                <ScrollReveal delay={100}>
+                  <div className="space-y-12 text-3xl md:text-5xl leading-tight text-white text-right font-assistant">
+                    <p className="font-black">
+                      השיטה שלנו בנויה על <br className="hidden md:block" />
+                      עיקרון אחד פשוט: 
+                    </p>
+                    <p>
+                      אנחנו לא ״דוחפים״ את המוצר ללקוח, <br className="hidden md:block" />
+                      אנחנו <span className="text-white underline decoration-red-600 underline-offset-8">מאבחנים אותו</span>, וגורמים לו להבין בעצמו שהוא חייב את הפתרון.
+                    </p>
+                    <p className="text-yellow-500 font-black">
+                      ואם לא? הכל בסדר.
+                    </p>
+                  </div>
+                </ScrollReveal>
+              </div>
+            </div>
+
+            <div className="max-w-4xl mx-auto text-center space-y-16 md:space-y-24">
+              <ScrollReveal delay={100}>
+                <div className="bg-white/5 border border-white/10 px-[5px] py-10 md:p-16 rounded-[2rem] md:rounded-[3rem] relative shadow-xl">
                   <p className="text-white text-lg md:text-3xl font-medium italic leading-relaxed">
                     "במקום ללמד אתכם להיות תוכים שמדקלמים תסריטים, <br className="hidden md:block" />
                     שיטת ה-BEST SELLER של אלכס גורבצ׳וב מלמדת אתכם את <br className="hidden md:block" />
@@ -211,61 +213,73 @@ const BestSeller = () => {
                     כמו שיחה בין חברים."
                   </p>
                 </div>
+              </ScrollReveal>
 
-                <div className="space-y-12 md:space-y-20 text-base md:text-2xl text-white leading-relaxed font-assistant">
+              <div className="space-y-12 md:space-y-20 text-base md:text-2xl text-white leading-relaxed font-assistant">
+                <ScrollReveal delay={100}>
                   <p>
                     אנחנו לא מנסים "לדחוף" מוצר. <br />
                     אנחנו לומדים לאבחן את הצורך האמיתי של האדם שמולנו, <br />
                     <span className="text-red-500 font-bold">לפרק את הפחדים שלו</span> עוד לפני שהם הופכים להתנגדויות <br />
                     ולהוביל אותו למצב שבו הוא זה שמוכר לעצמו את הפתרון.
                   </p>
+                </ScrollReveal>
 
-                  <div className="pt-12 md:pt-20 border-t border-white/5 space-y-12 md:space-y-20">
+                <div className="pt-12 md:pt-20 border-t border-white/5 space-y-12 md:space-y-20">
+                  <ScrollReveal delay={100}>
                     <p>
                       תחשבו על זה רגע כמו דייט: <br />
                       כשאתם יוצאים לדייט, אתם יודעים בסוף הערב אם יש שם פוטנציאל או לא. <br />
                       אתם מרגישים אם זה "זה".
                     </p>
-                    
+                  </ScrollReveal>
+                  
+                  <ScrollReveal delay={100}>
                     <p>
                       אם הצד השני אומר לכם בסוף הדייט "אני צריך לחשוב על זה"... <br />
                       אתם יכולים כבר להבין לבד שזה כנראה לא יקרה.
                     </p>
-                  </div>
+                  </ScrollReveal>
                 </div>
-                
-                <p className="text-white font-black text-xl md:text-4xl leading-tight bg-gradient-to-b from-red-600/20 to-red-600/5 p-8 md:p-12 rounded-[2rem] md:rounded-[3rem] border border-red-600/30 shadow-2xl">
+              </div>
+              
+              <ScrollReveal delay={100}>
+                <p className="text-white font-black text-xl md:text-4xl leading-tight bg-gradient-to-b from-red-600/20 to-red-600/5 px-[5px] py-10 md:p-12 rounded-[2rem] md:rounded-[3rem] border border-red-600/30 shadow-2xl">
                   אז למה בעסקים אתם משקרים לעצמכם <br />
                   וקוראים לזה פולואפ?
                 </p>
+              </ScrollReveal>
 
-                <div className="pt-12 md:pt-20 space-y-12 md:space-y-16">
+              <div className="pt-12 md:pt-20 space-y-12 md:space-y-16">
+                <ScrollReveal delay={100}>
                   <p className="text-lg md:text-3xl text-white leading-relaxed font-assistant">
-                    בשיטה הזו, אנחנו מגיעים לבהירות מוחלטת בשיחה עצמה. <br />
+                    בשיטה הזו, אנחנו מגיעים לבהירות מוחלקת בשיחה עצמה. <br />
                     <span className="text-white font-black text-xl md:text-4xl mt-6 md:mt-8 block">
                       או שיש התאמה ויוצאים לדרך, <br />
                       או שנפרדים כידידים.
                     </span>
                   </p>
-                  
-                  <div className="inline-block bg-gradient-to-r from-red-600 to-red-800 p-8 md:p-14 rounded-[2rem] md:rounded-[3rem] shadow-2xl mt-8 md:mt-12">
+                </ScrollReveal>
+                
+                <ScrollReveal delay={100}>
+                  <div className="inline-block bg-gradient-to-r from-red-600 to-red-800 px-[5px] py-10 md:p-14 rounded-[2rem] md:rounded-[3rem] shadow-2xl mt-8 md:mt-12">
                     <p className="text-white font-black text-xl md:text-4xl leading-tight">
                       הגיע הזמן למחוק את הצורך בפולואפ <br />
                       כדי שהזמן שלכם יתפנה לעשות כסף.
                     </p>
                   </div>
-                </div>
+                </ScrollReveal>
               </div>
             </div>
-          </ScrollReveal>
+          </div>
         </div>
       </section>
 
       {/* Section 4: Workshop Details - LIGHT SECTION */}
-      <section className="py-32 md:py-48 px-4 relative overflow-hidden bg-gray-50 text-black">
+      <section className="py-16 md:py-48 px-[5px] md:px-4 relative overflow-hidden bg-gray-50 text-black">
         <div className="container mx-auto max-w-4xl relative z-10">
-          <ScrollReveal>
-            <div className="text-center mb-24">
+          <div className="text-center mb-24">
+            <ScrollReveal>
               <h2 className="text-3xl md:text-5xl font-black mb-6 leading-tight text-black max-w-4xl mx-auto">
                 אז איך תכלס לומדים את השיטה <br className="hidden md:block" />
                 והופכים למכונת סגירות
@@ -287,10 +301,12 @@ const BestSeller = () => {
                   </div>
                 </div>
               </div>
-            </div>
+            </ScrollReveal>
+          </div>
 
-            <div className="max-w-3xl mx-auto space-y-10 mb-20">
-              <div className="bg-white border border-gray-200 p-6 md:p-10 rounded-[2rem] md:rounded-[3rem] shadow-xl hover:shadow-2xl transition-all flex flex-col md:flex-row items-center gap-8 text-center md:text-right">
+          <div className="max-w-3xl mx-auto space-y-10 mb-20">
+            <ScrollReveal delay={100}>
+              <div className="bg-white border border-gray-200 p-[15px] md:p-10 rounded-[2rem] md:rounded-[3rem] shadow-xl hover:shadow-2xl transition-all flex flex-col md:flex-row items-center gap-8 text-center md:text-right">
                 <div className="w-16 h-16 md:w-20 md:h-20 bg-red-600 rounded-2xl flex-shrink-0 flex items-center justify-center shadow-lg shadow-red-600/30">
                   <Users className="w-8 h-8 md:w-10 md:h-10 text-white" />
                 </div>
@@ -299,8 +315,10 @@ const BestSeller = () => {
                   <p className="text-gray-600 text-lg md:text-xl leading-relaxed">סדנה של 16 שעות לימוד מרוכזות באנרגיה גבוהה. יוצאים מהמסכים, מגיעים לכיתה, יוצרים קשרים ומרגישים את הדינמיקה האנושית.</p>
                 </div>
               </div>
-              
-              <div className="bg-white border border-gray-200 p-6 md:p-10 rounded-[2rem] md:rounded-[3rem] shadow-xl hover:shadow-2xl transition-all flex flex-col md:flex-row items-center gap-8 text-center md:text-right">
+            </ScrollReveal>
+            
+            <ScrollReveal delay={200}>
+              <div className="bg-white border border-gray-200 p-[15px] md:p-10 rounded-[2rem] md:rounded-[3rem] shadow-xl hover:shadow-2xl transition-all flex flex-col md:flex-row items-center gap-8 text-center md:text-right">
                 <div className="w-16 h-16 md:w-20 md:h-20 bg-red-600 rounded-2xl flex-shrink-0 flex items-center justify-center shadow-lg shadow-red-600/30">
                   <MessageSquare className="w-8 h-8 md:w-10 md:h-10 text-white" />
                 </div>
@@ -309,8 +327,10 @@ const BestSeller = () => {
                   <p className="text-gray-600 text-lg md:text-xl leading-relaxed">בכל מפגש אתם מתרגלים את השיטה מול המשתתפים ומול הצוות. אתם תטעו בכיתה, כדי שברגע האמת מול הלקוח - זה יהיה מושלם.</p>
                 </div>
               </div>
+            </ScrollReveal>
 
-              <div className="bg-white border border-gray-200 p-6 md:p-10 rounded-[2rem] md:rounded-[3rem] shadow-xl hover:shadow-2xl transition-all flex flex-col md:flex-row items-center gap-8 text-center md:text-right">
+            <ScrollReveal delay={300}>
+              <div className="bg-white border border-gray-200 p-[15px] md:p-10 rounded-[2rem] md:rounded-[3rem] shadow-xl hover:shadow-2xl transition-all flex flex-col md:flex-row items-center gap-8 text-center md:text-right">
                 <div className="w-16 h-16 md:w-20 md:h-20 bg-red-600 rounded-2xl flex-shrink-0 flex items-center justify-center shadow-lg shadow-red-600/30">
                   <Star className="w-8 h-8 md:w-10 md:h-10 text-white" />
                 </div>
@@ -319,8 +339,10 @@ const BestSeller = () => {
                   <p className="text-gray-600 text-lg md:text-xl leading-relaxed">לכל משתתף כדי לקבל דיוק אישי על הסגנון, החסמים ונקודות התורפה שלו. אנחנו מוודאים שהשיטה יושבת עליכם כמו כפפה.</p>
                 </div>
               </div>
-            </div>
+            </ScrollReveal>
+          </div>
 
+          <ScrollReveal delay={100}>
             <div className="text-center bg-[#0a0a0a] border-2 border-red-600/20 p-8 md:p-20 rounded-[3rem] md:rounded-[4rem] shadow-2xl relative overflow-hidden">
               <div className="absolute inset-0 opacity-10 pointer-events-none" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.4' fill-rule='evenodd'%3E%3Ccircle cx='3' cy='3' r='3'/%3E%3C/g%3E%3C/svg%3E")` }}></div>
               <p className="text-xl md:text-3xl font-bold mb-12 leading-relaxed text-white relative z-10">
@@ -353,24 +375,28 @@ const BestSeller = () => {
       </section>
 
       {/* Section 5: Results & Testimonials - DARK SECTION */}
-      <section className="py-32 md:py-48 px-4 relative bg-[#050505] overflow-hidden">
+
+      {/* Section 5: Results & Testimonials - DARK SECTION */}
+      <section className="py-16 md:py-48 px-[5px] md:px-4 relative bg-[#050505] overflow-hidden">
         <div className="container mx-auto max-w-7xl relative z-10">
-          <ScrollReveal>
-            <div className="text-center mb-24">
+          <div className="text-center mb-24">
+            <ScrollReveal>
               <h2 className="text-4xl md:text-7xl font-black text-white mb-8">אנחנו לא מוכרים סיפורים. <br className="hidden md:block" /> אנחנו מוכרים תוצאות.</h2>
               <p className="text-xl md:text-3xl text-gray-400 font-bold max-w-5xl mx-auto leading-relaxed">
                 אלפי בוגרים, בעלי עסקים ושכירים, כבר הפסיקו לרדוף והתחילו לסגור. <br />
                 הנה מה שקורה כשיש לך סיסטם ביד:
               </p>
-            </div>
+            </ScrollReveal>
+          </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-32 max-w-5xl mx-auto px-4">
+          <ScrollReveal delay={200}>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-32 max-w-5xl mx-auto px-[5px] md:px-4">
               {[
                 { icon: <TrendingUp className="w-10 h-10 md:w-12 md:h-12" />, value: "100%", label: "פרקטיקה מעשית" },
                 { icon: <Users className="w-10 h-10 md:w-12 md:h-12" />, value: "אלפי", label: "בוגרים שהוכשרו" },
                 { icon: <Star className="w-10 h-10 md:w-12 md:h-12" />, value: "פי 3", label: "גידול במכירות" }
               ].map((item, idx) => (
-                <div key={idx} className="flex flex-col items-center justify-center text-center p-6 md:p-10 bg-white/5 border border-white/10 rounded-[2rem] md:rounded-[2.5rem] backdrop-blur-sm hover:border-red-600/30 transition-all duration-300 group h-full">
+                <div key={idx} className="flex flex-col items-center justify-center text-center p-4 md:p-10 bg-white/5 border border-white/10 rounded-[2rem] md:rounded-[2.5rem] backdrop-blur-sm hover:border-red-600/30 transition-all duration-300 group h-full">
                   <div className="text-red-600 mb-4 md:mb-6 group-hover:scale-110 transition-transform duration-500">
                     {item.icon}
                   </div>
@@ -383,25 +409,27 @@ const BestSeller = () => {
                 </div>
               ))}
             </div>
+          </ScrollReveal>
 
-            {/* Wide Video Testimonial 1 */}
-            <div className="max-w-4xl mx-auto mb-20">
-              <ScrollReveal delay={100}>
-                <div className="bg-white/5 border-4 border-red-600 rounded-[3rem] overflow-hidden shadow-2xl p-2 md:p-4">
-                  <div className="aspect-video relative rounded-[2rem] overflow-hidden">
-                    <iframe
-                      src="https://player.vimeo.com/video/921965863?title=0&byline=0&portrait=0"
-                      className="absolute inset-0 w-full h-full"
-                      frameBorder="0"
-                      allow="autoplay; fullscreen; picture-in-picture"
-                      allowFullScreen
-                    ></iframe>
-                  </div>
+          {/* Wide Video Testimonial 1 */}
+          <div className="max-w-4xl mx-auto mb-20">
+            <ScrollReveal delay={100}>
+              <div className="bg-white/5 border-4 border-red-600 rounded-[3rem] overflow-hidden shadow-2xl p-2 md:p-4">
+                <div className="aspect-video relative rounded-[2rem] overflow-hidden">
+                  <iframe
+                    src="https://player.vimeo.com/video/921965863?title=0&byline=0&portrait=0"
+                    className="absolute inset-0 w-full h-full"
+                    frameBorder="0"
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    allowFullScreen
+                  ></iframe>
                 </div>
-              </ScrollReveal>
-            </div>
+              </div>
+            </ScrollReveal>
+          </div>
 
-            {/* Video testimonials */}
+          {/* Video testimonials */}
+          <ScrollReveal delay={100}>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-24">
               {[
                 {
@@ -438,13 +466,17 @@ const BestSeller = () => {
                 </div>
               ))}
             </div>
+          </ScrollReveal>
 
-            {/* Additional Video Testimonials from ThankYou99Meeting */}
-            <div className="text-center mb-16 mt-32">
+          {/* Additional Video Testimonials from ThankYou99Meeting */}
+          <div className="text-center mb-16 mt-32">
+            <ScrollReveal>
               <h3 className="text-3xl md:text-5xl font-black text-white mb-6">עוד סיפורי הצלחה מהשטח</h3>
               <p className="text-xl md:text-2xl text-gray-400">כשאתה עובד עם שיטה, התוצאות פשוט מגיעות</p>
-            </div>
+            </ScrollReveal>
+          </div>
 
+          <ScrollReveal delay={200}>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-24">
               {[
                 "921996875", "921997024", "921996791", "921997034",
@@ -463,72 +495,74 @@ const BestSeller = () => {
                 </div>
               ))}
             </div>
-
-            {/* WhatsApp Collage */}
-            <div className="max-w-5xl mx-auto mb-24">
-              <ScrollReveal delay={300}>
-                <div className="relative group">
-                  <div className="absolute -inset-4 bg-red-600/20 blur-[80px] rounded-full opacity-50 group-hover:opacity-80 transition-opacity"></div>
-                  <img 
-                    src="https://alexgorbachov.co.il/wp-content/uploads/2023/11/קולאז-ווטסאפ-לאורך.webp"
-                    alt="הודעות וואטסאפ של בוגרים"
-                    className="relative w-full h-auto rounded-[2rem] md:rounded-[4rem] shadow-2xl border border-white/10 hover:border-red-600/30 transition-all duration-700"
-                  />
-                </div>
-              </ScrollReveal>
-            </div>
-
-            {/* Additional Results/Testimonials Screenshots */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-6xl mx-auto">
-              <ScrollReveal delay={200}>
-                <img 
-                  src="https://alexgorbachov.co.il/wp-content/uploads/2023/09/Screenshot_6-1.png"
-                  alt="תוצאות בוגרים 1"
-                  className="w-full h-auto rounded-[2rem] md:rounded-[3rem] shadow-2xl border border-white/10"
-                />
-              </ScrollReveal>
-              <ScrollReveal delay={400}>
-                <img 
-                  src="https://alexgorbachov.co.il/wp-content/uploads/2023/09/Screenshot_8-1.png"
-                  alt="תוצאות בוגרים 2"
-                  className="w-full h-auto rounded-[2rem] md:rounded-[3rem] shadow-2xl border border-white/10"
-                />
-              </ScrollReveal>
-            </div>
-
-            {/* Wide Video Testimonial 2 (Interview with Alex) */}
-            <div className="max-w-4xl mx-auto mt-20">
-              <ScrollReveal delay={100}>
-                <div className="bg-white/5 border-4 border-red-600 rounded-[3rem] overflow-hidden shadow-2xl p-2 md:p-4">
-                  <div className="aspect-video relative rounded-[2rem] overflow-hidden">
-                    <iframe
-                      src="https://player.vimeo.com/video/864397454?title=0&byline=0&portrait=0"
-                      className="absolute inset-0 w-full h-full"
-                      frameBorder="0"
-                      allow="autoplay; fullscreen; picture-in-picture"
-                      allowFullScreen
-                    ></iframe>
-                  </div>
-                </div>
-              </ScrollReveal>
-            </div>
           </ScrollReveal>
+
+          {/* WhatsApp Collage */}
+          <div className="max-w-5xl mx-auto mb-24">
+            <ScrollReveal delay={100}>
+              <div className="relative group">
+                <div className="absolute -inset-4 bg-red-600/20 blur-[80px] rounded-full opacity-50 group-hover:opacity-80 transition-opacity"></div>
+                <img 
+                  src="https://alexgorbachov.co.il/wp-content/uploads/2023/11/קולאז-ווטסאפ-לאורך.webp"
+                  alt="הודעות וואטסאפ של בוגרים"
+                  className="relative w-full h-auto rounded-[2rem] md:rounded-[4rem] shadow-2xl border border-white/10 hover:border-red-600/30 transition-all duration-700"
+                />
+              </div>
+            </ScrollReveal>
+          </div>
+
+          {/* Additional Results/Testimonials Screenshots */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-6xl mx-auto">
+            <ScrollReveal delay={200}>
+              <img 
+                src="https://alexgorbachov.co.il/wp-content/uploads/2023/09/Screenshot_6-1.png"
+                alt="תוצאות בוגרים 1"
+                className="w-full h-auto rounded-[2rem] md:rounded-[3rem] shadow-2xl border border-white/10"
+              />
+            </ScrollReveal>
+            <ScrollReveal delay={400}>
+              <img 
+                src="https://alexgorbachov.co.il/wp-content/uploads/2023/09/Screenshot_8-1.png"
+                alt="תוצאות בוגרים 2"
+                className="w-full h-auto rounded-[2rem] md:rounded-[3rem] shadow-2xl border border-white/10"
+              />
+            </ScrollReveal>
+          </div>
+
+          {/* Wide Video Testimonial 2 (Interview with Alex) */}
+          <div className="max-w-4xl mx-auto mt-20">
+            <ScrollReveal delay={100}>
+              <div className="bg-white/5 border-4 border-red-600 rounded-[3rem] overflow-hidden shadow-2xl p-2 md:p-4">
+                <div className="aspect-video relative rounded-[2rem] overflow-hidden">
+                  <iframe
+                    src="https://player.vimeo.com/video/864397454?title=0&byline=0&portrait=0"
+                    className="absolute inset-0 w-full h-full"
+                    frameBorder="0"
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    allowFullScreen
+                  ></iframe>
+                </div>
+              </div>
+            </ScrollReveal>
+          </div>
         </div>
       </section>
 
       {/* Section 6: Suitability - LIGHT SECTION */}
-      <section className="py-32 md:py-48 px-4 relative overflow-hidden bg-white text-black">
+      <section className="py-16 md:py-48 px-[5px] md:px-4 relative overflow-hidden bg-white text-black">
         <div className="container mx-auto max-w-6xl relative z-10">
-          <ScrollReveal>
-            <div className="text-center mb-24">
+          <div className="text-center mb-24">
+            <ScrollReveal>
               <h2 className="text-4xl md:text-7xl font-black mb-8">רגע לפני שאתם משאירים פרטים…</h2>
               <p className="text-2xl md:text-4xl text-red-600 font-bold mb-6">חשוב שתדעו: הסדנה הזו לא מתאימה לכל אחד.</p>
               <p className="text-xl md:text-3xl text-gray-500 mt-6 max-w-4xl mx-auto leading-relaxed">אנחנו עובדים רק עם אנשים שבאים לעבוד. כדי לשמור על רמה גבוהה בכיתה, אנחנו מסננים בקפידה את המשתתפים.</p>
-            </div>
+            </ScrollReveal>
+          </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-              {/* Pro */}
-              <div className="bg-green-50/50 border-2 border-green-200 p-8 md:p-16 rounded-[2.5rem] md:rounded-[4rem] space-y-8 md:space-y-10 shadow-xl">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            {/* Pro */}
+            <ScrollReveal delay={100}>
+              <div className="bg-green-50/50 border-2 border-green-200 p-4 md:p-16 rounded-[2.5rem] md:rounded-[4rem] space-y-8 md:space-y-10 shadow-xl">
                 <h3 className="text-3xl md:text-4xl font-black text-green-600 flex items-center gap-4">
                   <CheckCircle2 className="w-8 h-8 md:w-10 md:h-10" />
                   למי הסדנה הזו חובה?
@@ -548,9 +582,11 @@ const BestSeller = () => {
                   </li>
                 </ul>
               </div>
+            </ScrollReveal>
 
-              {/* Con */}
-              <div className="bg-red-50/50 border-2 border-red-100 p-8 md:p-16 rounded-[2.5rem] md:rounded-[4rem] space-y-8 md:space-y-10 shadow-xl">
+            {/* Con */}
+            <ScrollReveal delay={200}>
+              <div className="bg-red-50/50 border-2 border-red-100 p-4 md:p-16 rounded-[2.5rem] md:rounded-[4rem] space-y-8 md:space-y-10 shadow-xl">
                 <h3 className="text-3xl md:text-4xl font-black text-red-600 flex items-center gap-4">
                   <XCircle className="w-8 h-8 md:w-10 md:h-10" />
                   למי זה ממש לא מתאים?
@@ -570,10 +606,12 @@ const BestSeller = () => {
                   </li>
                 </ul>
               </div>
-            </div>
+            </ScrollReveal>
+          </div>
 
+          <ScrollReveal delay={100}>
             <div className="mt-16 md:mt-20 text-center max-w-5xl mx-auto">
-              <div className="bg-gray-100 p-8 md:p-12 rounded-[2.5rem] md:rounded-[3rem] border border-gray-200 shadow-inner">
+              <div className="bg-gray-100 p-4 md:p-12 rounded-[2.5rem] md:rounded-[3rem] border border-gray-200 shadow-inner">
                 <p className="text-2xl md:text-4xl font-black italic text-gray-800 leading-relaxed">
                   אם אתם מזהים את עצמכם בקבוצה השנייה – בבקשה אל תירשמו. <br />
                   אבל אם אתם מוכנים לעבוד קשה כדי לקבל תוצאות יוצאות דופן, מקומכם איתנו.
@@ -583,17 +621,20 @@ const BestSeller = () => {
           </ScrollReveal>
         </div>
       </section>
+
       {/* Section 7: Bonuses - DARK SECTION */}
-      <section className="py-32 md:py-48 px-4 relative bg-[#0a0a0a] overflow-hidden">
+      <section className="py-16 md:py-48 px-[5px] md:px-4 relative bg-[#0a0a0a] overflow-hidden">
         <div className="container mx-auto max-w-4xl relative z-10">
-          <ScrollReveal>
-            <div className="text-center mb-24">
+          <div className="text-center mb-24">
+            <ScrollReveal>
               <h2 className="text-4xl md:text-6xl font-black mb-8">לא עוזבים אתכם לבד לרגע.</h2>
               <p className="text-xl md:text-3xl text-yellow-500 font-bold mb-6">בהצטרפות תקבלו את המעטפת המלאה ליישום שיטת ה-BEST SELLER.</p>
               <p className="text-lg md:text-2xl text-gray-400 mt-6 max-w-3xl mx-auto leading-relaxed">המטרה היא לא לתת לכם סתם מתנות, אלא לתת לכם כלים שלא ישאירו לכם ברירה אלא להצליח.</p>
-            </div>
+            </ScrollReveal>
+          </div>
 
-            <div className="max-w-3xl mx-auto space-y-10">
+          <div className="max-w-3xl mx-auto space-y-10">
+            <ScrollReveal delay={100}>
               <div className="bg-gradient-to-br from-gray-900 to-black border border-white/10 p-6 md:p-10 rounded-[2rem] md:rounded-[3rem] relative group hover:border-yellow-500/50 transition-all duration-500 flex flex-col md:flex-row items-center gap-8 text-center md:text-right">
                 <div className="text-5xl md:text-7xl opacity-40 group-hover:opacity-100 transition-all flex-shrink-0">🎁</div>
                 <div>
@@ -601,7 +642,9 @@ const BestSeller = () => {
                   <p className="text-gray-300 text-lg md:text-xl leading-relaxed">גישה מלאה להקלטות הקורס הדיגיטלי כדי שתוכלו לחזור על החומר בכל רגע נתון, גם שנה אחרי שהסדנה נגמרת. הסיכומים שלכם מיותרים, הכל נמצא כאן.</p>
                 </div>
               </div>
+            </ScrollReveal>
 
+            <ScrollReveal delay={200}>
               <div className="bg-gradient-to-br from-gray-900 to-black border border-white/10 p-6 md:p-10 rounded-[2rem] md:rounded-[3rem] relative group hover:border-yellow-500/50 transition-all duration-500 flex flex-col md:flex-row items-center gap-8 text-center md:text-right">
                 <div className="text-5xl md:text-7xl opacity-40 group-hover:opacity-100 transition-all flex-shrink-0">🎁</div>
                 <div>
@@ -609,7 +652,9 @@ const BestSeller = () => {
                   <p className="text-gray-300 text-lg md:text-xl leading-relaxed">תבניות מוכנות לטיפול בהתנגדויות, צ'ק-ליסטים לניהול שיחה ותסריטי עבודה שמותאמים לשיטה החדשה. פשוט להדפיס ולשים מול העיניים.</p>
                 </div>
               </div>
+            </ScrollReveal>
 
+            <ScrollReveal delay={300}>
               <div className="bg-gradient-to-br from-gray-900 to-black border border-white/10 p-6 md:p-10 rounded-[2rem] md:rounded-[3rem] relative group hover:border-yellow-500/50 transition-all duration-500 flex flex-col md:flex-row items-center gap-8 text-center md:text-right">
                 <div className="text-5xl md:text-7xl opacity-40 group-hover:opacity-100 transition-all flex-shrink-0">🎁</div>
                 <div>
@@ -617,43 +662,45 @@ const BestSeller = () => {
                   <p className="text-gray-300 text-lg md:text-xl leading-relaxed">גישה לקבוצה סגורה של בוגרי התוכנית להתייעצות שוטפת, שיתוף הצלחות ופידבק על שיחות אמיתיות מהשטח.</p>
                 </div>
               </div>
-            </div>
-          </ScrollReveal>
+            </ScrollReveal>
+          </div>
         </div>
       </section>
 
       {/* Section 8: The Process - LIGHT SECTION */}
-      <section className="py-32 md:py-48 px-4 relative overflow-hidden bg-gray-50 text-black">
+      <section className="py-16 md:py-48 px-[5px] md:px-4 relative overflow-hidden bg-gray-50 text-black">
         <div className="container mx-auto max-w-5xl relative z-10">
-          <ScrollReveal>
-            <div className="text-center mb-20">
+          <div className="text-center mb-20">
+            <ScrollReveal>
               <h2 className="text-4xl md:text-6xl font-black mb-8 leading-tight">אז איך מתקדמים מפה? <br className="hidden md:block" /> (בלי לחץ)</h2>
               <p className="text-lg md:text-2xl text-gray-500 font-bold max-w-3xl mx-auto leading-relaxed">אנחנו יודעים שזה צעד משמעותי, ואנחנו לא מצפים מכם לשלוף אשראי באינטרנט. התהליך אצלנו עובד קצת אחרת:</p>
-            </div>
+            </ScrollReveal>
+          </div>
 
-            <div className="relative">
-              {/* Progress Line */}
-              <div className="absolute top-1/2 left-0 w-full h-1 bg-gray-200 -translate-y-1/2 hidden lg:block"></div>
-              
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 relative">
-                {[
-                  {
-                    step: "1",
-                    title: "משאירים פרטים",
-                    desc: "ממלאים את הטופס הקצר פה למטה (שם, טלפון, מייל). זה לוקח בדיוק 10 שניות."
-                  },
-                  {
-                    step: "2",
-                    title: "שיחת התאמה קצרה",
-                    desc: "אחד היועצים שלנו ירים אליכם טלפון. המטרה היא להבין אם אתם מתאימים לסדנה ואם הסדנה מתאימה למטרות שלכם."
-                  },
-                  {
-                    step: "3",
-                    title: "קבלת החלטה",
-                    desc: "אם יש התאמה? מעולה, נשריין לכם מקום במחזור הקרוב. אם לא? ניפרד כידידים. הכל באווירה טובה ובלי התחייבות."
-                  }
-                ].map((item, index) => (
-                  <div key={index} className="text-center space-y-6 group">
+          <div className="relative">
+            {/* Progress Line */}
+            <div className="absolute top-1/2 left-0 w-full h-1 bg-gray-200 -translate-y-1/2 hidden lg:block"></div>
+            
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 relative">
+              {[
+                {
+                  step: "1",
+                  title: "משאירים פרטים",
+                  desc: "ממלאים את הטופס הקצר פה למטה (שם, טלפון, מייל). זה לוקח בדיוק 10 שניות."
+                },
+                {
+                  step: "2",
+                  title: "שיחת התאמה קצרה",
+                  desc: "אחד היועצים שלנו ירים אליכם טלפון. המטרה היא להבין אם אתם מתאימים לסדנה ואם הסדנה מתאימה למטרות שלכם."
+                },
+                {
+                  step: "3",
+                  title: "קבלת החלטה",
+                  desc: "אם יש התאמה? מעולה, נשריין לכם מקום במחזור הקרוב. אם לא? ניפרד כידידים. הכל באווירה טובה ובלי התחייבות."
+                }
+              ].map((item, index) => (
+                <ScrollReveal key={index} delay={index * 100}>
+                  <div className="text-center space-y-6 group">
                     <div className="w-16 h-16 bg-red-600 text-white text-3xl font-black rounded-full flex items-center justify-center mx-auto relative z-10 shadow-xl shadow-red-600/30 group-hover:scale-110 transition-transform border-4 border-white">
                       {item.step}
                     </div>
@@ -662,18 +709,23 @@ const BestSeller = () => {
                       <p className="text-gray-600 text-lg leading-relaxed">{item.desc}</p>
                     </div>
                   </div>
-                ))}
-              </div>
+                </ScrollReveal>
+              ))}
             </div>
-          </ScrollReveal>
+          </div>
         </div>
       </section>
 
       {/* Section 9: FAQ - DARK SECTION */}
-      <section className="py-32 md:py-48 px-4 relative bg-[#050505] overflow-hidden">
+      <section className="py-16 md:py-48 px-[5px] md:px-4 relative bg-[#050505] overflow-hidden">
         <div className="container mx-auto max-w-4xl relative z-10">
-          <ScrollReveal>
-            <h2 className="text-4xl md:text-6xl font-black text-center mb-20 text-white">שאלות ותשובות</h2>
+          <div className="text-center mb-20">
+            <ScrollReveal>
+              <h2 className="text-4xl md:text-6xl font-black text-center text-white">שאלות ותשובות</h2>
+            </ScrollReveal>
+          </div>
+          
+          <ScrollReveal delay={100}>
             <Accordion type="single" collapsible className="space-y-4">
               {[
                 {
@@ -697,7 +749,7 @@ const BestSeller = () => {
                   a: "זה תלוי ביישום שלכם, אבל השיטה היא מיידית. משתתפים שלנו מדווחים על סגירת עסקאות כבר במהלך שבועות הסדנה ואפילו אחרי השיעור הראשון. זה לא תיאוריה לעתיד הרחוק, זה כסף עכשיו."
                 }
               ].map((item, index) => (
-                <AccordionItem key={index} value={`item-${index}`} className="bg-white/5 border border-white/10 rounded-[1.5rem] px-4 md:px-10">
+                <AccordionItem key={index} value={`item-${index}`} className="bg-white/5 border border-white/10 rounded-[1.5rem] px-[10px] md:px-10">
                   <AccordionTrigger className="text-xl md:text-2xl font-black text-right hover:text-red-500 hover:no-underline py-8 text-white leading-tight">
                     {item.q}
                   </AccordionTrigger>
@@ -712,7 +764,7 @@ const BestSeller = () => {
       </section>
 
       {/* Section 10: Final CTA - LIGHT SECTION */}
-      <section className="py-32 md:py-48 px-4 relative overflow-hidden bg-white text-black border-t border-gray-100">
+      <section className="py-16 md:py-48 px-[5px] md:px-4 relative overflow-hidden bg-white text-black border-t border-gray-100">
         <div className="container mx-auto max-w-4xl text-center relative z-10">
           <ScrollReveal>
             <h2 className="text-4xl md:text-7xl font-black mb-10 leading-tight">הבחירה בידיים שלכם.</h2>
@@ -743,7 +795,7 @@ const BestSeller = () => {
       </section>
 
       {/* Footer */}
-      <footer className="py-12 border-t border-white/5 px-4 text-center text-gray-600">
+      <footer className="py-12 border-t border-white/5 px-[5px] md:px-4 text-center text-gray-600">
         <img 
           src="/lovable-uploads/LOGO.webp" 
           alt="אלכס גורבצ'וב" 
