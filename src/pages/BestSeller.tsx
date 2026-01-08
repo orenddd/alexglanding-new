@@ -99,7 +99,7 @@ const BestSeller = () => {
         
         <div className="container mx-auto max-w-4xl relative z-10">
           <ScrollReveal>
-            <div className="bg-white px-[5px] py-10 md:p-20 shadow-[0_20px_80px_rgba(0,0,0,0.5)] rounded-[2.5rem] md:rounded-[3rem] border-4 border-red-600/10 relative overflow-hidden">
+            <div className="bg-white px-4 py-10 md:p-20 shadow-[0_20px_80px_rgba(0,0,0,0.5)] rounded-[2.5rem] md:rounded-[3rem] border-4 border-red-600/10 relative overflow-hidden">
               {/* Decorative side accent */}
               <div className="absolute top-0 right-0 w-2 md:w-3 h-full bg-red-600"></div>
               
@@ -204,7 +204,7 @@ const BestSeller = () => {
 
             <div className="max-w-4xl mx-auto text-center space-y-16 md:space-y-24">
               <ScrollReveal delay={100}>
-                <div className="bg-white/5 border border-white/10 px-[5px] py-10 md:p-16 rounded-[2rem] md:rounded-[3rem] relative shadow-xl">
+                <div className="bg-white/5 border border-white/10 px-4 py-10 md:p-16 rounded-[2rem] md:rounded-[3rem] relative shadow-xl">
                   <p className="text-white text-lg md:text-3xl font-medium italic leading-relaxed">
                     "במקום ללמד אתכם להיות תוכים שמדקלמים תסריטים, <br className="hidden md:block" />
                     שיטת ה-BEST SELLER של אלכס גורבצ׳וב מלמדת אתכם את <br className="hidden md:block" />
@@ -244,7 +244,7 @@ const BestSeller = () => {
               </div>
               
               <ScrollReveal delay={100}>
-                <p className="text-white font-black text-xl md:text-4xl leading-tight bg-gradient-to-b from-red-600/20 to-red-600/5 px-[5px] py-10 md:p-12 rounded-[2rem] md:rounded-[3rem] border border-red-600/30 shadow-2xl">
+                <p className="text-white font-black text-xl md:text-4xl leading-tight bg-gradient-to-b from-red-600/20 to-red-600/5 px-4 py-10 md:p-12 rounded-[2rem] md:rounded-[3rem] border border-red-600/30 shadow-2xl">
                   אז למה בעסקים אתם משקרים לעצמכם <br />
                   וקוראים לזה פולואפ?
                 </p>
@@ -262,7 +262,7 @@ const BestSeller = () => {
                 </ScrollReveal>
                 
                 <ScrollReveal delay={100}>
-                  <div className="inline-block bg-gradient-to-r from-red-600 to-red-800 px-[5px] py-10 md:p-14 rounded-[2rem] md:rounded-[3rem] shadow-2xl mt-8 md:mt-12">
+                  <div className="inline-block bg-gradient-to-r from-red-600 to-red-800 px-4 py-10 md:p-14 rounded-[2rem] md:rounded-[3rem] shadow-2xl mt-8 md:mt-12">
                     <p className="text-white font-black text-xl md:text-4xl leading-tight">
                       הגיע הזמן למחוק את הצורך בפולואפ <br />
                       כדי שהזמן שלכם יתפנה לעשות כסף.
@@ -382,7 +382,7 @@ const BestSeller = () => {
           <div className="text-center mb-24">
             <ScrollReveal>
               <h2 className="text-4xl md:text-7xl font-black text-white mb-8">אנחנו לא מוכרים סיפורים. <br className="hidden md:block" /> אנחנו מוכרים תוצאות.</h2>
-              <p className="text-xl md:text-3xl text-gray-400 font-bold max-w-5xl mx-auto leading-relaxed">
+              <p className="text-xl md:text-3xl text-gray-400 font-bold max-w-5xl mx-auto leading-relaxed px-4">
                 אלפי בוגרים, בעלי עסקים ושכירים, כבר הפסיקו לרדוף והתחילו לסגור. <br />
                 הנה מה שקורה כשיש לך סיסטם ביד:
               </p>
@@ -390,7 +390,7 @@ const BestSeller = () => {
           </div>
 
           <ScrollReveal delay={200}>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-32 max-w-5xl mx-auto px-[5px] md:px-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-32 max-w-5xl mx-auto px-4">
               {[
                 { icon: <TrendingUp className="w-10 h-10 md:w-12 md:h-12" />, value: "100%", label: "פרקטיקה מעשית" },
                 { icon: <Users className="w-10 h-10 md:w-12 md:h-12" />, value: "אלפי", label: "בוגרים שהוכשרו" },
