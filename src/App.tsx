@@ -21,6 +21,7 @@ import TypAlexWebinar from "./pages/TypAlexWebinar";
 import Webinarentrence from "./pages/Webinarentrence";
 import BestSellerOTO from "./pages/BestSellerOTO";
 import BestSeller from "./pages/BestSeller";
+import TypBestSeller from "./pages/TypBestSeller";
 import NotFound from "./pages/NotFound";
 
 const App = () => (
@@ -47,6 +48,7 @@ const App = () => (
         <Route path="/webinarentrence" element={<Webinarentrence />} />
         <Route path="/best-seller" element={<BestSeller />} />
         <Route path="/best-seller-one-time-offer" element={<BestSellerOTO />} />
+        <Route path="/typ-best-seller" element={<TypBestSeller />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
