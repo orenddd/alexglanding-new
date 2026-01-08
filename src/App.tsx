@@ -46,9 +46,9 @@ const App = () => (
         <Route path="/alex-webinar" element={<AlexWebinar />} />
         <Route path="/typ-alex-webinar" element={<TypAlexWebinar />} />
         <Route path="/webinarentrence" element={<Webinarentrence />} />
-        <Route path="/best-seller" element={<BestSeller />} />
+        <Route path="/lp-best-seller" element={<BestSeller />} />
         <Route path="/best-seller-one-time-offer" element={<BestSellerOTO />} />
-        <Route path="/typ-best-seller" element={<TypBestSeller />} />
+        <Route path="/best-seller" element={<TypBestSeller />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>

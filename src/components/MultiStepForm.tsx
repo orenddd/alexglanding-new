@@ -119,7 +119,7 @@ const MultiStepForm = ({ onClose, utmParams = {}, isSimpleForm = false, customWe
     
     // Navigate to thank you page
     if (isBestSeller) {
-      window.location.href = "/typ-best-seller";
+      window.location.href = "/best-seller";
     } else {
       window.location.href = "/thank-you-99meeting";
     }
