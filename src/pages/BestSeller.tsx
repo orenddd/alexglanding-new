@@ -811,7 +811,7 @@ const BestSeller = () => {
           utmParams={userData} 
           isSimpleForm={false}
           variant="best-seller"
-          customWebhook="https://hook.eu1.make.com/sj4zul1qe9hs840ilwvy4op09mld222x"
+          customWebhook="https://hook.eu1.make.com/x17bgh1lyi5q5nf8f3uy3va1ywzdklny"
         />
       )}
     </div>

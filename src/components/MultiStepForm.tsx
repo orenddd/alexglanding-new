@@ -38,11 +38,13 @@ const MultiStepForm = ({ onClose, utmParams = {}, isSimpleForm = false, customWe
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const sendWebhook = async (data: any) => {
+  const sendWebhook = async (data: any, stepNumber: number) => {
     try {
       const dataWithTimestamp = {
         ...data,
         ...utmParams,
+        formStep: stepNumber,
+        formVariant: variant,
         source: isSimpleForm ? "BestSellerOTO_SimpleForm" : "MultiStepForm",
         timestamp: new Date().toISOString()
       };
@@ -70,7 +72,7 @@ const MultiStepForm = ({ onClose, utmParams = {}, isSimpleForm = false, customWe
     }
 
     setIsSubmitting(true);
-    await sendWebhook(formData);
+    await sendWebhook(formData, 1);
     setIsSubmitting(false);
     
     if (isSimpleForm) {
@@ -83,7 +85,7 @@ const MultiStepForm = ({ onClose, utmParams = {}, isSimpleForm = false, customWe
   const handleOccupationSelect = async (occupation: string) => {
     const updatedData = { ...formData, occupation };
     setFormData(updatedData);
-    await sendWebhook(updatedData);
+    await sendWebhook(updatedData, 2);
     
     if (occupation === "אחר") {
       // Stay on step 2 to show the "other" input field
@@ -101,21 +103,21 @@ const MultiStepForm = ({ onClose, utmParams = {}, isSimpleForm = false, customWe
 
     const updatedData = { ...formData, occupation: `אחר: ${formData.occupationOther}` };
     setFormData(updatedData);
-    await sendWebhook(updatedData);
+    await sendWebhook(updatedData, 2);
     setStep(3);
   };
 
   const handleLeadsPerMonthSelect = async (leads: string) => {
     const updatedData = { ...formData, leadsPerMonth: leads };
     setFormData(updatedData);
-    await sendWebhook(updatedData);
+    await sendWebhook(updatedData, 3);
     setStep(4);
   };
 
   const handleClosingRateSelect = async (rate: string) => {
     const updatedData = { ...formData, closingRate: rate };
     setFormData(updatedData);
-    await sendWebhook(updatedData);
+    await sendWebhook(updatedData, 4);
     
     // Navigate to thank you page
     if (isBestSeller) {
