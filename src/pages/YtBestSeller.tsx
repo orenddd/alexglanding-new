@@ -61,7 +61,7 @@ const YtBestSeller = () => {
             timestamp: new Date().toISOString(),
           }),
         });
-        window.location.href = "/typ-salesman";
+        window.location.href = "/best-seller";
       } catch (error) {
         console.error("Error sending to webhook:", error);
       }
