@@ -28,7 +28,7 @@ const YtBestSeller = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [utmParams, setUtmParams] = useState<Record<string, string>>({});
 
-  const WEBHOOK_URL = "https://hook.eu1.make.com/s7yl3vhuk9arcbkotxwiw2brrjna7ebb";
+  const WEBHOOK_URL = "https://hook.eu1.make.com/w4jd2iaj2u3tctaq5zju2jm9g5dgd3fl";
 
   // Extract UTM parameters from URL
   useEffect(() => {
