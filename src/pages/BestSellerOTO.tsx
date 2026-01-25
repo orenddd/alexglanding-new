@@ -36,6 +36,23 @@ const BestSellerOTO = () => {
     }
   }, [isRedirecting, userData]);
 
+  const getTrainingUrl = (data: any) => {
+    const baseUrl = "https://guide-nashine-git-main-orends-projects.vercel.app/training/a1b462fc-5458-4811-bdb2-3ad27ce962e9";
+    
+    // Extract parameters from data
+    const name = data.name || data.userName || data['שם'] || '';
+    const phone = data.phone || data.userPhone || data['טלפון'] || '';
+    const email = data.email || data.userEmail || data['אימייל'] || '';
+
+    const params = new URLSearchParams();
+    if (name) params.append('name', name);
+    if (phone) params.append('phone', phone);
+    if (email) params.append('email', email);
+
+    const queryString = params.toString();
+    return queryString ? `${baseUrl}?${queryString}` : baseUrl;
+  };
+
   const handleConfirmDetails = async () => {
     try {
       await fetch("https://hook.eu1.make.com/apg7sroa6joigv5biq4f5uucdwjpkma5", {
@@ -51,10 +68,10 @@ const BestSellerOTO = () => {
         }),
         keepalive: true
       });
-      window.location.href = "/typ-free-lesson";
+      window.location.href = getTrainingUrl(formData);
     } catch (error) {
       console.error("Error sending to webhook:", error);
-      window.location.href = "/typ-free-lesson";
+      window.location.href = getTrainingUrl(formData);
     }
   };
 
@@ -85,7 +102,7 @@ const BestSellerOTO = () => {
   };
 
   const handleSkipClick = () => {
-    window.location.href = "/typ-free-lesson";
+    window.location.href = getTrainingUrl(userData);
   };
 
   return (

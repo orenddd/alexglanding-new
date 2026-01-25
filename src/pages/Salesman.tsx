@@ -271,7 +271,7 @@ const Salesman = () => {
     })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
 
     // Initialize pixel with advanced matching only when form data is available
-    const advancedMatching = {};
+    const advancedMatching: any = {};
     
     // Only add advanced matching parameters if they have values
     if (formData.email) advancedMatching.em = formData.email;
