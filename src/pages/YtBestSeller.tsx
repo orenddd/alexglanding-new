@@ -157,9 +157,9 @@ const YtBestSeller = () => {
             <div className="relative w-full max-w-[400px] mx-auto mb-12">
               <div className="absolute inset-0 bg-gradient-to-t from-red-600/30 via-yellow-500/10 to-transparent blur-[80px] rounded-full transform scale-110"></div>
               <img 
-                src="https://alexgorbachov.co.il/wp-content/uploads/2025/10/httpsalexgorbachov.co_.ilwp-contentuploads202501Alex-Pic1.jpg-1-1.png" 
+                src="https://alexgorbachov.co.il/wp-content/uploads/2024/01/28812-1.webp" 
                 alt="אלכס גורבצ'וב" 
-                className="relative z-10 w-full h-auto drop-shadow-[0_20px_50px_rgba(220,38,38,0.3)]"
+                className="relative z-10 w-full h-auto drop-shadow-[0_20px_50px_rgba(220,38,38,0.3)] rounded-2xl"
               />
             </div>
 
@@ -219,6 +219,19 @@ const YtBestSeller = () => {
                   <p>אם אתה יודע להביא לבעל העסק 200,000 ש"ח בחודש, הוא ישמח להעביר לך 20,000 ש"ח מתוכם.</p>
                   <p>למה? כי נשאר לו ביד סכום עתק שהוא לא היה רואה בלעדיך.</p>
                   <p className="font-bold text-black text-2xl md:text-3xl mt-6">וזה הכוח של להיות איש מכירות פרימיום.</p>
+                </div>
+
+                <div className="flex justify-center mt-12">
+                  <button 
+                    onClick={handleCTAClick}
+                    className="group relative w-full md:w-auto transition-all hover:scale-105 active:scale-95"
+                  >
+                    <div className="absolute -inset-1 bg-gradient-to-r from-red-600 to-yellow-600 rounded-2xl blur opacity-70 group-hover:opacity-100 animate-pulse-glow transition duration-1000"></div>
+                    <div className="relative px-8 py-5 md:px-10 md:py-6 bg-red-600 hover:bg-red-500 text-white text-lg md:text-2xl font-bold rounded-2xl transition-all flex items-center justify-center gap-4 shadow-[0_0_20px_rgba(220,38,38,0.3)]">
+                      <span>אני רוצה לשמוע עוד</span>
+                      <ArrowRight className="w-6 h-6 md:w-8 md:h-8 group-hover:translate-x-[-10px] transition-transform" />
+                    </div>
+                  </button>
                 </div>
               </div>
             </div>
@@ -324,6 +337,19 @@ const YtBestSeller = () => {
                   </li>
                 </ul>
               </div>
+
+              <div className="flex justify-center mt-12">
+                <button 
+                  onClick={handleCTAClick}
+                  className="group relative w-full md:w-auto transition-all hover:scale-105 active:scale-95"
+                >
+                  <div className="absolute -inset-1 bg-gradient-to-r from-red-600 to-yellow-600 rounded-2xl blur opacity-70 group-hover:opacity-100 animate-pulse-glow transition duration-1000"></div>
+                  <div className="relative px-8 py-5 md:px-10 md:py-6 bg-red-600 hover:bg-red-500 text-white text-lg md:text-2xl font-bold rounded-2xl transition-all flex items-center justify-center gap-4 shadow-[0_0_20px_rgba(220,38,38,0.3)]">
+                    <span>אני רוצה לשמוע עוד</span>
+                    <ArrowRight className="w-6 h-6 md:w-8 md:h-8 group-hover:translate-x-[-10px] transition-transform" />
+                  </div>
+                </button>
+              </div>
             </div>
           </ScrollReveal>
         </div>
@@ -353,6 +379,19 @@ const YtBestSeller = () => {
             </div>
             
             <p className="text-xl md:text-2xl text-center font-bold text-white max-w-5xl mx-auto leading-relaxed mt-16">יש לנו המון בוגרים שהגיעו כדי לעבוד במכירות, ואחרי שנפתח להם התיאבון הם הלכו ופתחו עסק משל עצמם והיום הם בעלי עסקים מצליחים. הבסט סלר נותן לכם כלים לכל החיים, לא משנה מה תחליט לעשות.</p>
+            
+            <div className="flex justify-center mt-12">
+              <button 
+                onClick={handleCTAClick}
+                className="group relative w-full md:w-auto transition-all hover:scale-105 active:scale-95"
+              >
+                <div className="absolute -inset-1 bg-gradient-to-r from-red-600 to-yellow-600 rounded-2xl blur opacity-70 group-hover:opacity-100 animate-pulse-glow transition duration-1000"></div>
+                <div className="relative px-8 py-5 md:px-10 md:py-6 bg-red-600 hover:bg-red-500 text-white text-lg md:text-2xl font-bold rounded-2xl transition-all flex items-center justify-center gap-4 shadow-[0_0_20px_rgba(220,38,38,0.3)]">
+                  <span>אני רוצה לשמוע עוד</span>
+                  <ArrowRight className="w-6 h-6 md:w-8 md:h-8 group-hover:translate-x-[-10px] transition-transform" />
+                </div>
+              </button>
+            </div>
           </ScrollReveal>
         </div>
       </section>
@@ -496,6 +535,19 @@ const YtBestSeller = () => {
               alt="המלצות בעלי עסקים" 
               className="relative w-full h-auto rounded-[2rem] shadow-xl border border-white/10" 
             />
+          </div>
+
+          <div className="flex justify-center mt-20">
+            <button 
+              onClick={handleCTAClick}
+              className="group relative w-full md:w-auto transition-all hover:scale-105 active:scale-95"
+            >
+              <div className="absolute -inset-1 bg-gradient-to-r from-red-600 to-yellow-600 rounded-2xl blur opacity-70 group-hover:opacity-100 animate-pulse-glow transition duration-1000"></div>
+              <div className="relative px-8 py-5 md:px-10 md:py-6 bg-red-600 hover:bg-red-500 text-white text-lg md:text-2xl font-bold rounded-2xl transition-all flex items-center justify-center gap-4 shadow-[0_0_20px_rgba(220,38,38,0.3)]">
+                <span>אני רוצה לשמוע עוד</span>
+                <ArrowRight className="w-6 h-6 md:w-8 md:h-8 group-hover:translate-x-[-10px] transition-transform" />
+              </div>
+            </button>
           </div>
         </div>
       </section>
