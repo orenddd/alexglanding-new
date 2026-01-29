@@ -271,78 +271,83 @@ const FreeLesson = () => {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-[#050505] text-white font-sans selection:bg-cyan-500/30" dir="rtl">
+      {/* Background Effects */}
+      <div className="fixed inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-cyan-500/10 rounded-full blur-[120px]" />
+        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-cyan-500/5 rounded-full blur-[120px]" />
+        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-[0.03]" />
+      </div>
+
       {/* Multi-Step Dialog */}
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-        <DialogContent className="sm:max-w-[600px] bg-gradient-to-br from-gray-900 to-black border-4 border-red-600 text-white p-0 overflow-hidden" dir="rtl">
+        <DialogContent className="sm:max-w-[600px] bg-[#0a0a0a] border border-white/10 text-white p-0 overflow-hidden rounded-[2rem]" dir="rtl">
           <div className="relative">
             {/* Progress Bar */}
-            <div className="h-2 bg-gray-800">
+            <div className="h-1.5 bg-white/5">
               <div 
-                className="h-full bg-gradient-to-r from-yellow-400 to-red-600 transition-all duration-500"
+                className="h-full bg-cyan-500 shadow-[0_0_10px_rgba(6,182,212,0.5)] transition-all duration-500"
                 style={{ width: `${(currentStep / 6) * 100}%` }}
               />
             </div>
 
-            <div className="p-8">
+            <div className="p-8 md:p-12">
               {/* Step 1: Name & Email */}
               {currentStep === 1 && (
-                <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-                  <h3 className="text-3xl font-black text-center text-red-600 mb-6">
-                    כמעט שם! 🎯
-                  </h3>
-                  <p className="text-xl text-center mb-8">
-                    תגיד לי איך קוראים לך ולאיזה מייל לשלוח את השיעור?
-                  </p>
+                <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+                  <div className="text-center space-y-2">
+                    <h3 className="text-3xl font-black text-white">
+                      כמעט שם! 🎯
+                    </h3>
+                    <p className="text-gray-400 text-lg">
+                      תגיד לי איך קוראים לך ולאיזה מייל לשלוח את השיעור?
+                    </p>
+                  </div>
                   
-                  <form onSubmit={handleStep1Submit} className="space-y-6">
-                    <div>
+                  <form onSubmit={handleStep1Submit} className="space-y-4">
+                    <div className="space-y-4">
                       <Input
                         type="text"
                         placeholder="השם שלך"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full text-xl p-6 bg-gray-800 border-2 border-red-600 text-white placeholder:text-gray-400 rounded-xl"
+                        className="w-full h-16 px-6 bg-white/5 border-white/10 text-white text-lg rounded-2xl focus:ring-cyan-500/50 focus:border-cyan-500 transition-all"
                         required
                         disabled={isSubmitting}
                       />
-                    </div>
-                    
-                    <div>
+                      
                       <Input
                         type="email"
                         placeholder="לאיזה מייל לשלוח את השיעור"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full text-xl p-6 bg-gray-800 border-2 border-red-600 text-white placeholder:text-gray-400 rounded-xl"
+                        className="w-full h-16 px-6 bg-white/5 border-white/10 text-white text-lg rounded-2xl focus:ring-cyan-500/50 focus:border-cyan-500 transition-all"
                         required
                         disabled={isSubmitting}
                       />
-                    </div>
-                    
-                    <div>
+                      
                       <Input
                         type="tel"
                         placeholder="מספר הטלפון שלך"
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full text-xl p-6 bg-gray-800 border-2 border-red-600 text-white placeholder:text-gray-400 rounded-xl"
+                        className="w-full h-16 px-6 bg-white/5 border-white/10 text-white text-lg rounded-2xl focus:ring-cyan-500/50 focus:border-cyan-500 transition-all"
                         required
                         disabled={isSubmitting}
                       />
                     </div>
                     
-                    <div className="flex items-start gap-3 bg-gray-800/50 p-4 rounded-xl border-2 border-red-600">
+                    <div className="flex items-start gap-3 p-4 rounded-2xl bg-white/5 border border-white/5">
                       <input
                         type="checkbox"
                         id="marketingConsent"
                         checked={formData.marketingConsent}
                         onChange={(e) => setFormData({ ...formData, marketingConsent: e.target.checked })}
-                        className="mt-1 w-5 h-5 text-red-600 border-red-600 rounded focus:ring-red-500"
+                        className="mt-1 w-5 h-5 rounded border-white/10 bg-white/5 text-cyan-500 focus:ring-cyan-500/50 transition-all"
                         required
                         disabled={isSubmitting}
                       />
-                      <label htmlFor="marketingConsent" className="text-base text-white leading-relaxed cursor-pointer">
+                      <label htmlFor="marketingConsent" className="text-sm text-gray-400 leading-relaxed cursor-pointer">
                         אני מאשר/ת קבלת תכנים שיווקיים ומידע על מוצרים ושירותים חדשים באמצעות דואר אלקטרוני וטלפון
                       </label>
                     </div>
@@ -350,9 +355,9 @@ const FreeLesson = () => {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full bg-gradient-to-r from-red-600 to-red-800 hover:from-red-500 hover:to-red-700 text-white py-5 rounded-xl text-2xl font-bold transition-all duration-300 shadow-xl disabled:opacity-50"
+                      className="w-full h-16 bg-white text-black hover:bg-cyan-400 font-black text-xl rounded-2xl transition-all duration-300 shadow-xl disabled:opacity-50"
                     >
-                      {isSubmitting ? "שולח..." : "המשך →"}
+                      {isSubmitting ? "שולח..." : "המשך ←"}
                     </button>
                   </form>
                 </div>
@@ -360,182 +365,123 @@ const FreeLesson = () => {
 
               {/* Step 2: Business Owner */}
               {currentStep === 2 && (
-                <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-                  <h3 className="text-3xl font-black text-center text-red-600 mb-6">
-                    מעולה! 👏
-                  </h3>
-                  <p className="text-2xl text-center mb-8 font-bold">
-                    האם אתה בעל עסק?
-                  </p>
+                <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+                  <div className="text-center space-y-2">
+                    <h3 className="text-3xl font-black text-white">מעולה! 👏</h3>
+                    <p className="text-gray-400 text-lg">האם אתה בעל עסק?</p>
+                  </div>
                   
-                  <div className="space-y-4">
-                    <button
-                      onClick={() => handleBusinessOwnerSelect("כן")}
-                      disabled={isSubmitting}
-                      className="w-full bg-gray-800 hover:bg-red-600 border-2 border-red-600 py-6 rounded-xl text-xl font-bold transition-all duration-300 transform hover:scale-105 disabled:opacity-50"
-                    >
-                      כן
-                    </button>
-                    
-                    <button
-                      onClick={() => handleBusinessOwnerSelect("לא")}
-                      disabled={isSubmitting}
-                      className="w-full bg-gray-800 hover:bg-red-600 border-2 border-red-600 py-6 rounded-xl text-xl font-bold transition-all duration-300 transform hover:scale-105 disabled:opacity-50"
-                    >
-                      לא
-                    </button>
+                  <div className="grid gap-4">
+                    {["כן", "לא"].map((option) => (
+                      <button
+                        key={option}
+                        onClick={() => handleBusinessOwnerSelect(option)}
+                        disabled={isSubmitting}
+                        className="w-full h-20 bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl text-xl font-bold transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50"
+                      >
+                        {option}
+                      </button>
+                    ))}
                   </div>
                 </div>
               )}
 
               {/* Step 3: Want to Improve */}
               {currentStep === 3 && (
-                <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-                  <h3 className="text-3xl font-black text-center text-red-600 mb-6">
-                    מצוין! 🚀
-                  </h3>
-                  <p className="text-2xl text-center mb-8 font-bold">
-                    האם היית רוצה לשפר את אחוזי הסגירה שלך?
-                  </p>
+                <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+                  <div className="text-center space-y-2">
+                    <h3 className="text-3xl font-black text-white">מצוין! 🚀</h3>
+                    <p className="text-gray-400 text-lg">האם היית רוצה לשפר את אחוזי הסגירה שלך?</p>
+                  </div>
                   
-                  <div className="space-y-4">
-                    <button
-                      onClick={() => handleImproveSelect("כן")}
-                      disabled={isSubmitting}
-                      className="w-full bg-gray-800 hover:bg-red-600 border-2 border-red-600 py-6 rounded-xl text-xl font-bold transition-all duration-300 transform hover:scale-105 disabled:opacity-50"
-                    >
-                      כן
-                    </button>
-                    
-                    <button
-                      onClick={() => handleImproveSelect("לא")}
-                      disabled={isSubmitting}
-                      className="w-full bg-gray-800 hover:bg-red-600 border-2 border-red-600 py-6 rounded-xl text-xl font-bold transition-all duration-300 transform hover:scale-105 disabled:opacity-50"
-                    >
-                      לא
-                    </button>
+                  <div className="grid gap-4">
+                    {["כן", "לא"].map((option) => (
+                      <button
+                        key={option}
+                        onClick={() => handleImproveSelect(option)}
+                        disabled={isSubmitting}
+                        className="w-full h-20 bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl text-xl font-bold transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50"
+                      >
+                        {option}
+                      </button>
+                    ))}
                   </div>
                 </div>
               )}
 
               {/* Step 4: Revenue */}
               {currentStep === 4 && (
-                <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-                  <h3 className="text-3xl font-black text-center text-red-600 mb-6">
-                    יופי! 🎯
-                  </h3>
-                  <p className="text-2xl text-center mb-8 font-bold">
-                    כמה כסף אתה מכניס היום בחודש מהעסק?
-                  </p>
+                <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+                  <div className="text-center space-y-2">
+                    <h3 className="text-3xl font-black text-white">יופי! 🎯</h3>
+                    <p className="text-gray-400 text-lg">כמה כסף אתה מכניס היום בחודש מהעסק?</p>
+                  </div>
                   
-                  <div className="space-y-4">
-                    <button
-                      onClick={() => handleRevenueSelect("עד 8000")}
-                      disabled={isSubmitting}
-                      className="w-full bg-gray-800 hover:bg-red-600 border-2 border-red-600 py-6 rounded-xl text-xl font-bold transition-all duration-300 transform hover:scale-105 disabled:opacity-50"
-                    >
-                      עד 8,000 ₪
-                    </button>
-                    
-                    <button
-                      onClick={() => handleRevenueSelect("8000-150000")}
-                      disabled={isSubmitting}
-                      className="w-full bg-gray-800 hover:bg-red-600 border-2 border-red-600 py-6 rounded-xl text-xl font-bold transition-all duration-300 transform hover:scale-105 disabled:opacity-50"
-                    >
-                      8,000 - 150,000 ₪
-                    </button>
-                    
-                    <button
-                      onClick={() => handleRevenueSelect("150000 ומעלה")}
-                      disabled={isSubmitting}
-                      className="w-full bg-gray-800 hover:bg-red-600 border-2 border-red-600 py-6 rounded-xl text-xl font-bold transition-all duration-300 transform hover:scale-105 disabled:opacity-50"
-                    >
-                      150,000 ₪ ומעלה
-                    </button>
+                  <div className="grid gap-4">
+                    {[
+                      { label: "עד 8,000 ₪", value: "עד 8000" },
+                      { label: "8,000 - 150,000 ₪", value: "8000-150000" },
+                      { label: "150,000 ₪ ומעלה", value: "150000 ומעלה" }
+                    ].map((option) => (
+                      <button
+                        key={option.value}
+                        onClick={() => handleRevenueSelect(option.value)}
+                        disabled={isSubmitting}
+                        className="w-full h-20 bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl text-xl font-bold transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50"
+                      >
+                        {option.label}
+                      </button>
+                    ))}
                   </div>
                 </div>
               )}
 
               {/* Step 5: Leads */}
               {currentStep === 5 && (
-                <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-                  <h3 className="text-3xl font-black text-center text-red-600 mb-6">
-                    מצוין! 🔥
-                  </h3>
-                  <p className="text-2xl text-center mb-8 font-bold">
-                    כמה לידים אתה מקבל בחודש?
-                  </p>
+                <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+                  <div className="text-center space-y-2">
+                    <h3 className="text-3xl font-black text-white">מצוין! 🔥</h3>
+                    <p className="text-gray-400 text-lg">כמה לידים אתה מקבל בחודש?</p>
+                  </div>
                   
-                  <div className="space-y-4">
-                    <button
-                      onClick={() => handleLeadsSelect("מתחת ל10")}
-                      disabled={isSubmitting}
-                      className="w-full bg-gray-800 hover:bg-red-600 border-2 border-red-600 py-6 rounded-xl text-xl font-bold transition-all duration-300 transform hover:scale-105 disabled:opacity-50"
-                    >
-                      מתחת ל-10
-                    </button>
-                    
-                    <button
-                      onClick={() => handleLeadsSelect("10-30")}
-                      disabled={isSubmitting}
-                      className="w-full bg-gray-800 hover:bg-red-600 border-2 border-red-600 py-6 rounded-xl text-xl font-bold transition-all duration-300 transform hover:scale-105 disabled:opacity-50"
-                    >
-                      10-30
-                    </button>
-                    
-                    <button
-                      onClick={() => handleLeadsSelect("30 ומעלה")}
-                      disabled={isSubmitting}
-                      className="w-full bg-gray-800 hover:bg-red-600 border-2 border-red-600 py-6 rounded-xl text-xl font-bold transition-all duration-300 transform hover:scale-105 disabled:opacity-50"
-                    >
-                      30 ומעלה
-                    </button>
+                  <div className="grid gap-4">
+                    {[
+                      { label: "מתחת ל-10", value: "מתחת ל10" },
+                      { label: "10-30", value: "10-30" },
+                      { label: "30 ומעלה", value: "30 ומעלה" }
+                    ].map((option) => (
+                      <button
+                        key={option.value}
+                        onClick={() => handleLeadsSelect(option.value)}
+                        disabled={isSubmitting}
+                        className="w-full h-20 bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl text-xl font-bold transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50"
+                      >
+                        {option.label}
+                      </button>
+                    ))}
                   </div>
                 </div>
               )}
 
               {/* Step 6: Closing Rate */}
               {currentStep === 6 && (
-                <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-                  <h3 className="text-3xl font-black text-center text-red-600 mb-6">
-                    שאלה אחרונה! 🎉
-                  </h3>
-                  <p className="text-2xl text-center mb-8 font-bold">
-                    מה אחוז הסגירה שלך היום?
-                  </p>
+                <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+                  <div className="text-center space-y-2">
+                    <h3 className="text-3xl font-black text-white">שאלה אחרונה! 🎉</h3>
+                    <p className="text-gray-400 text-lg">מה אחוז הסגירה שלך היום?</p>
+                  </div>
                   
-                  <div className="space-y-4">
-                    <button
-                      onClick={() => handleClosingRateSelect("עד 5%")}
-                      disabled={isSubmitting}
-                      className="w-full bg-gray-800 hover:bg-red-600 border-2 border-red-600 py-6 rounded-xl text-xl font-bold transition-all duration-300 transform hover:scale-105 disabled:opacity-50"
-                    >
-                      עד 5%
-                    </button>
-                    
-                    <button
-                      onClick={() => handleClosingRateSelect("5%-10%")}
-                      disabled={isSubmitting}
-                      className="w-full bg-gray-800 hover:bg-red-600 border-2 border-red-600 py-6 rounded-xl text-xl font-bold transition-all duration-300 transform hover:scale-105 disabled:opacity-50"
-                    >
-                      5%-10%
-                    </button>
-                    
-                    <button
-                      onClick={() => handleClosingRateSelect("10% ומעלה")}
-                      disabled={isSubmitting}
-                      className="w-full bg-gray-800 hover:bg-red-600 border-2 border-red-600 py-6 rounded-xl text-xl font-bold transition-all duration-300 transform hover:scale-105 disabled:opacity-50"
-                    >
-                      10% ומעלה
-                    </button>
-                    
-                    <button
-                      onClick={() => handleClosingRateSelect("לא יודע")}
-                      disabled={isSubmitting}
-                      className="w-full bg-gray-800 hover:bg-red-600 border-2 border-red-600 py-6 rounded-xl text-xl font-bold transition-all duration-300 transform hover:scale-105 disabled:opacity-50"
-                    >
-                      לא יודע
-                    </button>
+                  <div className="grid gap-4">
+                    {["עד 5%", "5%-10%", "10% ומעלה", "לא יודע"].map((option) => (
+                      <button
+                        key={option}
+                        onClick={() => handleClosingRateSelect(option)}
+                        disabled={isSubmitting}
+                        className="w-full h-16 bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl text-lg font-bold transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50"
+                      >
+                        {option}
+                      </button>
+                    ))}
                   </div>
                 </div>
               )}
@@ -544,137 +490,133 @@ const FreeLesson = () => {
         </DialogContent>
       </Dialog>
 
+      {/* Header / Logo */}
+      <header className="relative z-20 pt-12 pb-8 flex flex-col items-center">
+        <ScrollReveal delay={100}>
+          <div className="relative group">
+            <div className="absolute -inset-4 bg-cyan-500/20 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            <img 
+              src="/lovable-uploads/LOGO.webp" 
+              alt="Logo" 
+              className="h-12 md:h-16 relative z-10 brightness-110"
+            />
+          </div>
+          
+          <div className="mt-8 inline-flex items-center gap-2 px-6 py-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 backdrop-blur-md shadow-[0_0_15px_rgba(6,182,212,0.2)]">
+            <div className="w-2 h-2 rounded-full bg-cyan-500 animate-pulse" />
+            <span className="text-sm md:text-base font-black tracking-wider text-cyan-400 uppercase">100% בחינם</span>
+          </div>
+        </ScrollReveal>
+      </header>
+
       {/* Hero Section */}
-      <section 
-        className="relative py-16 px-4 overflow-hidden bg-white" 
-        dir="rtl"
-        style={{
-          backgroundImage: "url('/lovable-uploads/Untitled-design-47.webp')",
-          backgroundSize: 'cover',
-          backgroundPosition: 'center'
-        }}
-      >
-        <div className="container mx-auto max-w-7xl relative z-10">
-          <ScrollReveal delay={100}>
-            {/* Top Section - Centered Content */}
-            <div className="text-center mb-16">
-              {/* Objections */}
-              <div className="space-y-3 mb-12">
-                <p className="text-2xl md:text-4xl text-red-600 font-bold">❌ "יקר לי"</p>
-                <p className="text-2xl md:text-4xl text-red-600 font-bold">❌ "אני אדבר עם אשתי"</p>
-                <p className="text-2xl md:text-4xl text-red-600 font-bold">❌ "אני צריך לחשוב על זה"</p>
-                <p className="text-2xl md:text-4xl text-red-600 font-bold">❌ "תן לי שבוע אני אחזור אליך״</p>
+      <section className="relative z-10 pt-8 pb-20 px-4">
+        <div className="container mx-auto max-w-5xl">
+          <ScrollReveal delay={200}>
+            <div className="text-center space-y-8">
+              <div className="space-y-4">
+                <h1 className="text-4xl md:text-7xl font-black tracking-tight leading-[1.1]">
+                  <span className="block text-white">גלה איך סוף סוף להתמודד עם התנגדויות כמו</span>
+                  <span className="block mt-2 bg-gradient-to-l from-cyan-400 via-cyan-300 to-white bg-clip-text text-transparent">
+                    ״יקר לי״ ו״אני צריך לחשוב על זה״
+                  </span>
+                </h1>
               </div>
-              
-              <h2 className="text-3xl md:text-5xl font-black leading-tight text-black mb-12">
-                אם זה נשמע לך מוכר, <span className="text-red-600">תמשיך לקרוא.</span>
+
+              {/* Video Preview / CTA Container */}
+              <div className="relative max-w-4xl mx-auto mt-12 group">
+                <div className="absolute -inset-1 bg-gradient-to-r from-cyan-500/30 to-blue-500/30 rounded-[2rem] blur-2xl opacity-50 group-hover:opacity-75 transition duration-1000" />
+                
+                <div className="relative aspect-video rounded-[1.5rem] md:rounded-[2rem] overflow-hidden border border-white/10 bg-gray-900 shadow-2xl">
+                  {/* Placeholder Image with Play Button */}
+                  <div className="absolute inset-0">
+                    <img 
+                      src="/lovable-uploads/free_lesson_photo.png" 
+                      alt="Free Lesson Preview" 
+                      className="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                  </div>
+
+                  {/* Play Button Overlay */}
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <button 
+                      onClick={handleCTAClick}
+                      className="group/play relative flex items-center justify-center w-20 h-20 md:w-28 md:h-28"
+                    >
+                      <div className="absolute inset-0 bg-cyan-500 rounded-full blur-md opacity-40 group-hover/play:scale-125 transition-transform duration-500" />
+                      <div className="absolute inset-0 bg-gradient-to-br from-cyan-400 to-cyan-600 rounded-full shadow-xl group-hover/play:scale-110 transition-transform duration-500" />
+                      <div className="relative z-10 w-0 h-0 border-t-[12px] border-t-transparent border-r-[20px] border-r-white border-b-[12px] border-b-transparent mr-1" />
+                    </button>
+                  </div>
+
+                  {/* Objections Floating Badges (Replacing the list) */}
+                  <div className="absolute top-6 right-6 flex flex-col gap-3 pointer-events-none">
+                    {["❌ יקר לי", "❌ אדבר עם אשתי", "❌ צריך לחשוב"].map((text, i) => (
+                      <div 
+                        key={i}
+                        className="px-4 py-2 rounded-lg bg-black/60 backdrop-blur-md border border-white/10 text-white text-sm font-bold shadow-lg transform -rotate-2"
+                        style={{ animationDelay: `${i * 200}ms` }}
+                      >
+                        {text}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Quick Benefits */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto pt-8">
+                {[
+                  "זיהוי התנגדויות אמיתיות",
+                  "מענה נכון בלי לחץ",
+                  "סגירה בביטחון מלא"
+                ].map((benefit, i) => (
+                  <div key={i} className="flex items-center justify-center gap-3 px-6 py-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+                    <div className="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-500/20 flex items-center justify-center">
+                      <div className="w-2 h-2 rounded-full bg-cyan-500" />
+                    </div>
+                    <span className="text-sm md:text-base font-semibold text-gray-200">{benefit}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* Problem Section - Dark & Moody */}
+      <section className="relative z-10 py-24 px-4 bg-[#080808]">
+        <div className="container mx-auto max-w-4xl">
+          <ScrollReveal>
+            <div className="text-center space-y-12">
+              <h2 className="text-3xl md:text-5xl font-bold leading-tight">
+                כמה פעמים יצאת משיחה טובה שבה הלקוח התעניין,<br className="hidden md:block" />
+                ואז פתאום… <span className="text-cyan-500">משהו השתנה?</span>
               </h2>
 
-              <h3 className="text-2xl md:text-4xl leading-relaxed mb-4 text-black font-bold">
-                הכנתי לך שיעור מיוחד (במתנה!) בנושא התנגדויות מתוך קורס "הסולקים"
-              </h3>
-              
-              <p className="text-xl md:text-5xl font-bold text-yellow-600 mb-12">
-                הקורס המוביל בארץ שכבר עזר לאלפי בעלי עסקים למכור יותר
-              </p>
-
-              {/* 3 Benefit Boxes in a Row - Grid Layout */}
-              <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto mb-8">
-                {/* Benefit Box 1 */}
-                <div className="bg-gradient-to-br from-gray-800 to-gray-900 border-4 border-red-600 rounded-2xl p-6 shadow-2xl">
-                  <div className="flex flex-col items-center text-center gap-4">
-                    <div className="bg-green-600 rounded-2xl p-4 w-20 h-20 flex items-center justify-center">
-                      <span className="text-5xl text-white font-bold">✓</span>
-                    </div>
-                    <p className="text-base md:text-lg text-white leading-relaxed">
-                      איך לזהות מה באמת עומד מאחורי כל התנגדות,
-                    </p>
-                  </div>
-                </div>
-
-                {/* Benefit Box 2 */}
-                <div className="bg-gradient-to-br from-gray-800 to-gray-900 border-4 border-red-600 rounded-2xl p-6 shadow-2xl">
-                  <div className="flex flex-col items-center text-center gap-4">
-                    <div className="bg-green-600 rounded-2xl p-4 w-20 h-20 flex items-center justify-center">
-                      <span className="text-5xl text-white font-bold">✓</span>
-                    </div>
-                    <p className="text-base md:text-lg text-white leading-relaxed">
-                      איך לענות נכון בלי לשכנע או ללחוץ
-                    </p>
-                  </div>
-                </div>
-
-                {/* Benefit Box 3 */}
-                <div className="bg-gradient-to-br from-gray-800 to-gray-900 border-4 border-red-600 rounded-2xl p-6 shadow-2xl">
-                  <div className="flex flex-col items-center text-center gap-4">
-                    <div className="bg-green-600 rounded-2xl p-4 w-20 h-20 flex items-center justify-center">
-                      <span className="text-5xl text-white font-bold">✓</span>
-                    </div>
-                    <p className="text-base md:text-lg text-white leading-relaxed">
-                      ואיך להפוך את הרגע הכי בעייתי בשיחה לרגע שבו הלקוח מחליט לסגור.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Gold Card - Final Emphasis */}
-              <div className="max-w-6xl mx-auto mb-12">
-                <div className="bg-gradient-to-br from-yellow-400 via-yellow-500 to-yellow-600 border-4 border-yellow-700 rounded-3xl p-8 md:p-12 shadow-2xl">
-                  <p className="text-2xl md:text-3xl lg:text-4xl font-black text-black text-center leading-tight">
-                    כל זה - בלי להרגיש לוחץ, מכירתי או ״פישי״.
+              <div className="grid gap-8">
+                <div className="p-8 rounded-3xl bg-white/[0.02] border border-white/5 space-y-6">
+                  <p className="text-xl md:text-2xl text-gray-400 leading-relaxed">
+                    הטון שלו ירד, אתה הרגשת את זה, והמשפט הבא היה אחד מהקלאסיים:
+                    <br />
+                    <span className="text-white font-bold italic">"אני צריך לחשוב על זה"</span> או <span className="text-white font-bold italic">"תן לי לחזור אליך"</span>.
                   </p>
-                </div>
-              </div>
-
-              {/* CTA Container - Beautifully Designed */}
-              <div className="max-w-6xl mx-auto mb-8">
-                <div className="bg-gradient-to-br from-red-950 via-red-900 to-black border-4 border-red-600 rounded-3xl p-8 md:p-12 shadow-2xl relative overflow-hidden">
-                  {/* Decorative elements */}
-                  <div className="absolute top-0 right-0 w-64 h-64 bg-red-600/10 rounded-full blur-3xl"></div>
-                  <div className="absolute bottom-0 left-0 w-64 h-64 bg-yellow-600/10 rounded-full blur-3xl"></div>
                   
-                  <div className="relative z-10 grid md:grid-cols-2 gap-8 items-center">
-                    {/* Text and Button Section - Right Side */}
-                    <div className="order-1 md:order-2 space-y-8">
-                      <h3 className="text-2xl md:text-3xl lg:text-4xl font-black text-white text-center leading-tight">
-                        לקבלת גישה מיידית לשיעור (ללא עלות) לחצו על הכפתור הענק והבולט שלמטה
-                      </h3>
-                      
-                      {/* MEGA CTA Button */}
-                      <div className="relative group">
-                        {/* Button glow effect */}
-                        <div className="absolute -inset-1 bg-gradient-to-r from-yellow-400 via-red-500 to-pink-500 rounded-3xl blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-pulse"></div>
-                        
-                        <button
-                          onClick={handleCTAClick}
-                          className="relative w-full bg-gradient-to-r from-red-600 via-red-700 to-red-800 hover:from-red-500 hover:via-red-600 hover:to-red-700 text-white px-6 py-8 md:px-10 md:py-10 rounded-3xl text-xl md:text-3xl font-black transition-all duration-300 shadow-2xl border-4 border-yellow-400 hover:border-yellow-300 transform hover:scale-105 hover:-translate-y-1"
-                        >
-                          <span className="relative z-10 drop-shadow-lg whitespace-nowrap">
-                            🎯 שלח לי את השיעור 🎯
-                          </span>
-                          <div className="absolute inset-0 bg-gradient-to-t from-yellow-400/20 to-transparent rounded-3xl"></div>
-                        </button>
-                      </div>
-                      
-                      {/* Additional emphasis */}
-                      <div className="text-center">
-                        <p className="text-yellow-400 font-bold text-xl md:text-2xl animate-pulse">
-                          ⚡ גישה מיידית ⚡ 100% בחינם ⚡
-                        </p>
-                      </div>
-                    </div>
+                  <div className="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+                  
+                  <p className="text-xl md:text-2xl font-bold text-cyan-400">
+                    וברגע הזה, רוב בעלי העסקים יעשו בדיוק את אותה טעות.
+                  </p>
+                </div>
 
-                    {/* Image Section - Left Side (Smaller) */}
-                    <div className="order-2 md:order-1 flex justify-center">
-                      <div className="max-w-xs md:max-w-sm">
-                        <img 
-                          src="/lovable-uploads/free_lesson_photo.png" 
-                          alt="שיעור על טיפול בהתנגדויות" 
-                          className="w-full h-auto rounded-2xl shadow-2xl transform hover:scale-105 transition-transform duration-300"
-                        />
-                      </div>
-                    </div>
-                  </div>
+                <div className="space-y-6 text-lg md:text-xl text-gray-400">
+                  <p>
+                    הם יתחילו להסביר שוב את מה שכבר אמרו, להדגיש את הערך, להוריד קצת במחיר, או לנסות לשכנע שזה באמת כדאי.
+                  </p>
+                  <p className="text-white font-bold">
+                    והכי גרוע - לפעמים הם פשוט יוותרו על העסקה ויגידו ״תחזור אליי אם זה יהיה רלוונטי״
+                  </p>
                 </div>
               </div>
             </div>
@@ -682,586 +624,187 @@ const FreeLesson = () => {
         </div>
       </section>
 
-      {/* Section 2 - The Problem */}
-      <section className="py-16 px-4 bg-gradient-to-b from-gray-900 to-black" dir="rtl">
-        <div className="container mx-auto max-w-5xl">
-          <ScrollReveal delay={100}>
-            <h3 className="text-3xl md:text-5xl font-bold text-center mb-12 leading-tight">
-              כמה פעמים יצאת משיחה טובה שבה הלקוח התעניין, שאל שאלות,<br />
-              ואז פתאום… משהו השתנה?
-            </h3>
-          </ScrollReveal>
-
-          <ScrollReveal delay={200}>
-            <div className="space-y-8 text-2xl md:text-3xl leading-relaxed mb-12 text-center max-w-4xl mx-auto">
-              <p>
-                הטון שלו ירד, אתה הרגשת את זה,<br />
-                והמשפט הבא היה אחד מהקלאסיים:<br />
-                "אני צריך לחשוב על זה" או "תן לי לחזור אליך".
-              </p>
-              
-              <p className="font-bold text-red-600">
-                וברגע הזה, רוב בעלי העסקים יעשו בדיוק את אותה טעות.
-              </p>
-              
-              <p>
-                הם יתחילו להסביר שוב את מה שכבר אמרו,<br />
-                להדגיש את הערך, להוריד קצת במחיר,<br />
-                או לנסות לשכנע שזה באמת כדאי.
-              </p>
-              
-              <p className="font-bold text-red-600">
-                והכי גרוע - לפעמים הם פשוט יוותרו על העסקה<br />
-                ויגידו ״תחזור אליי אם זה יהיה רלוונטי״
-              </p>
-              
-              <p className="font-bold">
-                אבל האמת היא שכשהלקוח כבר בהתנגדות,<br />
-                כל מילה נוספת רק מרחיקה אותו.
-              </p>
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal delay={300}>
-            <div className="bg-gradient-to-br from-red-900/50 to-red-950/50 border-2 border-red-600 rounded-3xl p-8 md:p-12 mb-12 max-w-4xl mx-auto">
-              <p className="text-2xl md:text-3xl leading-relaxed mb-6 text-center">
-                עוד לפני שאתם רואים את השיעור אני רוצה שתזכרו את זה טוב טוב:<br />
-                הליד שלך לא צריך שתסביר לו שוב למה השירות שלך טוב,
-              </p>
-              
-              <h4 className="text-3xl md:text-5xl font-black text-red-600 text-center">
-                הוא צריך שתראה לו שאתה מבין את ההתנגדות שלו!
-              </h4>
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal delay={400}>
-            <div className="space-y-8 text-2xl md:text-3xl leading-relaxed text-center max-w-4xl mx-auto">
-              <p className="font-bold">
-                אבל ברגע האמת, אתה לא מצליח להעביר את זה.
-              </p>
-              
-              <p>
-                ואז מה קורה?<br />
-                הם הולכים למתחרה שלך.<br />
-                כי אין מה לעשות,<br />
-                לליד שלך יש בעיה והוא מחפש פתרון,<br />
-                אחרת הוא לא היה ליד, נכון?
-              </p>
-              
-              <p>
-                אז הוא ימצא את זה אצל המתחרה שלך..<br />
-                וזה לא כי המתחרה שלך יותר טוב ממך.
-              </p>
-              
-              <p className="font-bold text-red-600">
-                זה פשוט כי במקום ״לאכול״ את ההתנגדויות הפיקטיביות,<br />
-                הוא ידע לשאול את השאלות הנכונות, להבין את ההתנגדות האמיתית מהשורש<br />
-                ובסוף להפוך את השיחה הזאת לשיחה שנסגרת.
-              </p>
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal delay={500}>
-            <div className="bg-black/70 border-2 border-red-600 rounded-3xl p-8 md:p-12 mt-12 max-w-4xl mx-auto">
-              <h4 className="text-3xl md:text-4xl font-bold text-center mb-8 leading-tight">
-                עכשיו חשוב לי שתבין זה לא כי אתה ״לא טוב במכירות״<br />
-                וזה לא כי אתה לא כריזמטי מספיק.
-              </h4>
-              
-              <p className="text-2xl md:text-3xl text-center font-bold text-red-600">
-                זה פשוט כי אף אחד לא לימד אותך<br />
-                איך לדבר על ההתנגדות בצורה נכונה ואמיתית,<br />
-                במקום לנסות לשכנע או להסביר יותר מדי.
-              </p>
+      {/* Insight Section - High Contrast */}
+      <section className="relative z-10 py-20 px-4">
+        <div className="container mx-auto max-w-4xl">
+          <ScrollReveal>
+            <div className="relative p-1 rounded-[2.5rem] bg-gradient-to-br from-cyan-500/50 via-cyan-500/10 to-transparent">
+              <div className="bg-[#0a0a0a] rounded-[2.4rem] p-10 md:p-16 text-center space-y-8">
+                <p className="text-xl md:text-2xl text-gray-400">
+                  עוד לפני שאתם רואים את השיעור אני רוצה שתזכרו את זה טוב טוב:
+                  <br />
+                  הליד שלך לא צריך שתסביר לו שוב למה השירות שלך טוב,
+                </p>
+                
+                <h3 className="text-4xl md:text-6xl font-black bg-gradient-to-l from-cyan-400 to-cyan-200 bg-clip-text text-transparent">
+                  הוא צריך שתראה לו שאתה מבין את ההתנגדות שלו!
+                </h3>
+              </div>
             </div>
           </ScrollReveal>
         </div>
       </section>
 
-      {/* Section 3 - The Solution */}
-      <section className="py-16 px-4 bg-white" dir="rtl" style={{ backgroundImage: "url('/lovable-uploads/Untitled-design-47.webp')" }}>
-        <div className="container mx-auto max-w-5xl">
-          <ScrollReveal delay={100}>
-            <h3 className="text-3xl md:text-4xl font-black text-black text-center mb-8 leading-tight">
-              אחרי יותר מ־10,000 תלמידים,<br />
-              אלפי שיחות מכירה וליווי של בעלי עסקים מכל תחום,
-            </h3>
-          </ScrollReveal>
-
-          <ScrollReveal delay={200}>
-            <div className="bg-black/90 border-4 border-red-600 rounded-3xl p-8 md:p-12 mb-12">
-              <h4 className="text-2xl md:text-3xl font-bold text-white text-center mb-8">
-                פיתחתי שיטה שעוזרת להפוך כל התנגדות לרגע של סגירה,<br />
-                בלי לשכנע, בלי ללחוץ ובלי משחקים.
-              </h4>
-              
-              <p className="text-xl md:text-2xl text-white leading-relaxed mb-6">
-                וכדי להראות לך איך לעשות את זה בעצמך,<br />
-                החלטתי לשחרר [לגמרי בחינם]<br />
-                שיעור שלם על התנגדויות מתוך הקורס "הסולקים" שבסופו אתה תדע:
-              </p>
-              
-              <div className="border-t-2 border-red-600 pt-6 mt-6">
-                <p className="text-xl md:text-2xl text-red-400 font-bold text-center leading-relaxed">
-                  איך לזהות את ההתנגדות האמיתית<br />
-                  שמסתתרת מאחורי כל "יקר לי" או "אני צריך לחשוב על זה"<br />
-                  כדי שתפסיק לענות לסימפטום של הבעיה (״יקר לי״),<br />
-                  אלא לבעיה האמיתית שמונעת מהלקוח לסגור (״אני לא סומך עליך״)
-                </p>
-              </div>
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal delay={300}>
-            <div className="text-center">
-              <h3 className="text-3xl md:text-4xl font-black text-black mb-8">
-                לקבלת גישה מידיית לשיעור לחצו על הכפתור 👇
-              </h3>
-              
-              <button
-                onClick={handleCTAClick}
-                className="bg-gradient-to-r from-red-800 to-red-900 hover:from-red-700 hover:to-red-800 text-white px-8 py-6 md:px-16 md:py-8 rounded-2xl text-xl md:text-3xl font-bold transition-all duration-300 shadow-2xl border-2 border-red-700"
-              >
-                אלכס שלח לי את השיעור
-              </button>
-            </div>
-          </ScrollReveal>
-        </div>
+      {/* Solution Section - Modern & Clean */}
+      <section className="relative z-10 py-24 px-4 overflow-hidden">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-cyan-500/5 blur-[120px] rounded-full pointer-events-none" />
         
-      </section>
-
-      {/* Section 4 - What You'll Learn */}
-      <section className="py-16 px-4 bg-gradient-to-b from-black to-gray-900" dir="rtl">
         <div className="container mx-auto max-w-5xl">
-          <ScrollReveal delay={100}>
-            <h3 className="text-3xl md:text-4xl font-black text-center mb-12">
-              בשיעור אני הולך להראות לך בדיוק:
-            </h3>
-          </ScrollReveal>
-
-          <ScrollReveal delay={200}>
-            <div className="space-y-4 mb-12">
-              <div className="flex items-start gap-4 bg-gray-800/50 p-6 rounded-2xl border-2 border-red-600">
-                <span className="text-green-500 text-2xl flex-shrink-0">✅</span>
-                <p className="text-lg md:text-xl">איך להבין מה באמת עומד מאחורי כל התנגדות ולמה זה כמעט אף פעם לא על כסף.</p>
-              </div>
-              
-              <div className="flex items-start gap-4 bg-gray-800/50 p-6 rounded-2xl border-2 border-red-600">
-                <span className="text-green-500 text-2xl flex-shrink-0">✅</span>
-                <p className="text-lg md:text-xl">איך לזהות את הרגע שבו הלקוח מתחיל להתרחק ולעצור את זה בזמן.</p>
-              </div>
-              
-              <div className="flex items-start gap-4 bg-gray-800/50 p-6 rounded-2xl border-2 border-red-600">
-                <span className="text-green-500 text-2xl flex-shrink-0">✅</span>
-                <p className="text-lg md:text-xl">איך לענות בצורה שמורידה הגנות ומחזירה את השיחה למסלול.</p>
-              </div>
-              
-              <div className="flex items-start gap-4 bg-gray-800/50 p-6 rounded-2xl border-2 border-red-600">
-                <span className="text-green-500 text-2xl flex-shrink-0">✅</span>
-                <p className="text-lg md:text-xl">איך להפוך "יקר לי" ל־"יאללה, סוגרים" בלי לשכנע או ללחוץ.</p>
-              </div>
-              
-              <div className="flex items-start gap-4 bg-gray-800/50 p-6 rounded-2xl border-2 border-red-600">
-                <span className="text-green-500 text-2xl flex-shrink-0">✅</span>
-                <p className="text-lg md:text-xl">איך לשדר ביטחון גם כשהלקוח לא בטוח בעצמו.</p>
-              </div>
-              
-              <div className="flex items-start gap-4 bg-gray-800/50 p-6 rounded-2xl border-2 border-red-600">
-                <span className="text-green-500 text-2xl flex-shrink-0">✅</span>
-                <p className="text-lg md:text-xl">איך להשתמש בשאלות חכמות במקום בהסברים ארוכים.</p>
-              </div>
-              
-              <div className="flex items-start gap-4 bg-gray-800/50 p-6 rounded-2xl border-2 border-red-600">
-                <span className="text-green-500 text-2xl flex-shrink-0">✅</span>
-                <p className="text-lg md:text-xl">איך לגרום ללקוח להבין לבד למה הוא צריך אותך בלי שתגיד מילה על מחיר.</p>
-              </div>
-              
-              <div className="flex items-start gap-4 bg-gray-800/50 p-6 rounded-2xl border-2 border-red-600">
-                <span className="text-green-500 text-2xl flex-shrink-0">✅</span>
-                <p className="text-lg md:text-xl">איך להפוך כל התנגדות לרגע שבו אתה סוגר לא נתקע.</p>
-              </div>
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* Section 5 - Imagine Your Success */}
-      <section className="py-16 px-4 bg-gradient-to-b from-gray-900 to-red-950" dir="rtl">
-        <div className="container mx-auto max-w-5xl">
-          <ScrollReveal delay={100}>
-            <h4 className="text-3xl md:text-4xl font-bold text-center mb-12">
-              תדמיין איך זה נראה כשהכול משתנה.
-            </h4>
-          </ScrollReveal>
-
-          <ScrollReveal delay={200}>
-            <div className="space-y-6 text-xl md:text-2xl leading-relaxed mb-12">
-              <p>
-                כשאתה מתחיל שיחה עם ליד<br />
-                כשאתה לא מפחד לשמוע "יקר לי" או ״אני אחשוב על זה״<br />
-                כי אתה יודע בדיוק מה להגיד ואיך להפוך כל התנגדות להזדמנות לסגירה.
-              </p>
-              
-              <p className="font-bold text-red-400">
-                כשבמקום 5% סגירה אתה פתאום על 15% סגירה<br />
-                וההכנסות שלך מתחילות להכפיל את עצמן ולשלש בצורה יציבה.<br />
-                וכל זה בלי שאתה מעלה תקציבים או משקיע יותר על פרסום.
-              </p>
-              
-              <p>
-                כשאתה קם בבוקר עם שקט בראש<br />
-                כי אתה יודע שהכסף נכנס, שהעסק רץ
-              </p>
-              
-              <p className="font-bold">
-                ואולי יותר חשוב מהכל,<br />
-                שאתה יכול לבחור את הלקוחות שלך<br />
-                ולעבוד רק עם אנשים שבאמת מתאימים לך.<br />
-                לא עם כל אחד שמוכן לשלם.
-              </p>
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal delay={300}>
-            <div className="text-center">
-              <button
-                onClick={handleCTAClick}
-                className="bg-gradient-to-r from-red-800 to-red-900 hover:from-red-700 hover:to-red-800 text-white px-8 py-6 md:px-16 md:py-8 rounded-2xl text-xl md:text-3xl font-bold transition-all duration-300 shadow-2xl border-2 border-red-700"
-              >
-                אלכס שלח לי את השיעור עכשיו!
-              </button>
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* Section 6 - The Freedom */}
-      <section className="py-16 px-4 bg-black" dir="rtl">
-        <div className="container mx-auto max-w-5xl">
-          <ScrollReveal delay={100}>
-            <div className="text-center mb-12">
-              <h3 className="text-4xl md:text-6xl font-black mb-6 leading-tight">
-                אתה מבין?
-              </h3>
-              
-              <h4 className="text-3xl md:text-5xl font-bold mb-6 leading-tight text-red-600">
-                כשאתה מדבר בביטחון,
-              </h4>
-              
-              <h4 className="text-3xl md:text-5xl font-bold mb-6 leading-tight text-red-600">
-                מוביל את השיחה בדיוק לאן שאתה רוצה,
-              </h4>
-              
-              <h4 className="text-3xl md:text-5xl font-bold mb-12 leading-tight text-red-600">
-                ומרגיש חופשי לבחור את מי שאתה רוצה לעבוד איתו
-              </h4>
-              
-              <h3 className="text-4xl md:text-6xl font-black text-white mb-12">
-                אתה כבר לא תלוי באף אחד.
-              </h3>
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal delay={200}>
-            <div className="space-y-6 text-xl md:text-2xl leading-relaxed text-center mb-12">
-              <p>
-                זה לא רק לסגור יותר עסקאות.<br />
-                זה לדעת שהעסק שלך בידיים שלך<br />
-                ושום התנגדות לא תעצור אותך יותר.
-              </p>
-              
-              <p className="font-bold text-red-600">
-                צפה עכשיו בשיעור על טיפול בהתנגדויות 👇
-              </p>
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal delay={300}>
-            <div className="text-center">
-              <button
-                onClick={handleCTAClick}
-                className="bg-gradient-to-r from-red-800 to-red-900 hover:from-red-700 hover:to-red-800 text-white px-8 py-6 md:px-16 md:py-8 rounded-2xl text-xl md:text-3xl font-bold transition-all duration-300 shadow-2xl border-2 border-red-700"
-              >
-                קבל גישה לשיעור בחינם &gt;&gt;
-              </button>
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* Testimonials Section */}
-      <section className="py-20 px-4 bg-black" dir="rtl">
-        <div className="container mx-auto max-w-4xl">
-          {/* Video Interview with Alex */}
-          <ScrollReveal delay={100}>
-            <div className="bg-gray-900 rounded-3xl overflow-hidden shadow-2xl border-4 border-red-600 p-4 mb-12">
-              <div style={{ padding: "56.25% 0 0 0", position: "relative" }}>
-                <iframe
-                  src="https://player.vimeo.com/video/864397454?title=0&byline=0&portrait=0"
-                  style={{
-                    position: "absolute",
-                    top: 0,
-                    left: 0,
-                    width: "100%",
-                    height: "100%"
-                  }}
-                  frameBorder="0"
-                  allow="autoplay; fullscreen; picture-in-picture"
-                  allowFullScreen
-                ></iframe>
-              </div>
-            </div>
-          </ScrollReveal>
-
-          {/* Logo */}
-          <ScrollReveal delay={200}>
-            <div className="text-center mb-12">
-              <img 
-                src="https://lp.alexgorbachov.co.il/wp-content/uploads/2023/11/%D7%9C%D7%95%D7%92%D7%95-%D7%90%D7%95%D7%A7%D7%98%D7%95%D7%91%D7%A8-%D7%90%D7%95%D7%A8%D7%9A-small-.webp"
-                alt="לוגו אלכס גורבצ'וב"
-                className="h-32 md:h-40 mx-auto"
-              />
-            </div>
-          </ScrollReveal>
-
-          {/* Testimonial Video */}
-          <ScrollReveal delay={300}>
-            <div className="bg-gray-900 rounded-3xl overflow-hidden shadow-2xl border-4 border-red-600 p-4">
-              <div style={{ padding: "56.25% 0 0 0", position: "relative" }}>
-                <iframe
-                  src="https://player.vimeo.com/video/921965863?title=0&byline=0&portrait=0"
-                  style={{
-                    position: "absolute",
-                    top: 0,
-                    left: 0,
-                    width: "100%",
-                    height: "100%"
-                  }}
-                  frameBorder="0"
-                  allow="autoplay; fullscreen; picture-in-picture"
-                  allowFullScreen
-                ></iframe>
-              </div>
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* Section 7 - FAQ */}
-      <section className="py-16 px-4 bg-gradient-to-b from-gray-900 to-black" dir="rtl">
-        <div className="container mx-auto max-w-4xl">
-          <ScrollReveal delay={100}>
-            <h3 className="text-3xl md:text-4xl font-black text-center mb-12">
-              שאלות ותשובות
-            </h3>
-          </ScrollReveal>
-
-          <ScrollReveal delay={200}>
-            <Accordion type="single" collapsible className="space-y-4">
-              <AccordionItem value="item-1" className="bg-gray-800/50 border-2 border-red-600 rounded-xl px-6">
-                <AccordionTrigger className="text-xl md:text-2xl font-bold text-right hover:text-red-500">
-                  ❓ למי השיעור הזה מתאים?
-                </AccordionTrigger>
-                <AccordionContent className="text-lg md:text-xl text-gray-300 leading-relaxed">
-                  לכל בעל עסק שמקבל פניות או לידים אבל מרגיש שהשיחות נתקעות בשלב הסגירה.
-                  לא משנה אם אתה מוכר שירות, מוצר דיגיטלי או פגישות: אם יש לך לידים, יש לך התנגדויות.
-                </AccordionContent>
-              </AccordionItem>
-
-              <AccordionItem value="item-2" className="bg-gray-800/50 border-2 border-red-600 rounded-xl px-6">
-                <AccordionTrigger className="text-xl md:text-2xl font-bold text-right hover:text-red-500">
-                  ❓ אני לא איש מכירות, זה עדיין רלוונטי לי?
-                </AccordionTrigger>
-                <AccordionContent className="text-lg md:text-xl text-gray-300 leading-relaxed">
-                  חד משמעית כן.
-                  השיעור הזה לא מלמד למכור אלא איך לדבר עם אנשים בצורה שגורמת להם להבין בעצמם שהם צריכים אותך.
-                  זו תקשורת אנושית, לא טכניקת מכירה.
-                </AccordionContent>
-              </AccordionItem>
-
-              <AccordionItem value="item-3" className="bg-gray-800/50 border-2 border-red-600 rounded-xl px-6">
-                <AccordionTrigger className="text-xl md:text-2xl font-bold text-right hover:text-red-500">
-                  ❓ זה שיעור תיאורטי או משהו שאני יכול ליישם מיד?
-                </AccordionTrigger>
-                <AccordionContent className="text-lg md:text-xl text-gray-300 leading-relaxed">
-                  זה שיעור פרקטי לחלוטין.
-                  מהשנייה הראשונה אתה מקבל כלים, משפטים ודוגמאות אמיתיות משיחות אמיתיות,
-                  דברים שתוכל ליישם כבר בשיחה הבאה שלך.
-                </AccordionContent>
-              </AccordionItem>
-
-              <AccordionItem value="item-4" className="bg-gray-800/50 border-2 border-red-600 rounded-xl px-6">
-                <AccordionTrigger className="text-xl md:text-2xl font-bold text-right hover:text-red-500">
-                  ❓ כמה זמן השיעור?
-                </AccordionTrigger>
-                <AccordionContent className="text-lg md:text-xl text-gray-300 leading-relaxed">
-                  24 דקות בדיוק.
-                  מרוכז, ישיר ולעניין.
-                  בלי הקדמות, בלי סיפורים,
-                  רק כלים שיעזרו לך להבין את הראש של הלקוח ולסגור עסקאות בקלות.
-                </AccordionContent>
-              </AccordionItem>
-
-              <AccordionItem value="item-5" className="bg-gray-800/50 border-2 border-red-600 rounded-xl px-6">
-                <AccordionTrigger className="text-xl md:text-2xl font-bold text-right hover:text-red-500">
-                  ❓ ואם כבר סגרתי כמה עסקאות, מה אני אלמד חדש?
-                </AccordionTrigger>
-                <AccordionContent className="text-lg md:text-xl text-gray-300 leading-relaxed">
-                  רוב בעלי העסקים שסוגרים עסקאות עושים את זה על אינטואיציה.
-                  פה אתה תלמד את המערכת שמאחורי זה. להבין למה זה עובד ואיך לשחזר את זה עם כל לקוח.
-                </AccordionContent>
-              </AccordionItem>
-
-              <AccordionItem value="item-6" className="bg-gray-800/50 border-2 border-red-600 rounded-xl px-6">
-                <AccordionTrigger className="text-xl md:text-2xl font-bold text-right hover:text-red-500">
-                  ❓ אני לא אוהב ללחוץ על אנשים, זה לא מרגיש לי טבעי.
-                </AccordionTrigger>
-                <AccordionContent className="text-lg md:text-xl text-gray-300 leading-relaxed">
-                  מעולה. כי גם אני לא.
-                  בדיוק בשביל זה יצרתי את השיעור הזה.
-                  כדי שתראה שאפשר למכור נכון, בלי לחץ, בלי משחקים ובלי לאבד את עצמך בדרך.
-                </AccordionContent>
-              </AccordionItem>
-            </Accordion>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* Section 8 - Benefits Grid */}
-      <section className="py-16 px-4 bg-black" dir="rtl">
-        <div className="container mx-auto max-w-6xl">
-          <ScrollReveal delay={100}>
-            <div className="grid md:grid-cols-3 gap-6">
-              
-              {/* Benefit 1 */}
-              <div className="bg-gradient-to-br from-gray-800 to-gray-900 border-2 border-red-600 rounded-2xl p-8 shadow-xl">
-                <div className="text-center">
-                  <div className="text-4xl mb-4">✅</div>
-                  <h4 className="text-xl md:text-2xl font-bold mb-4 text-red-600">
-                    גישה מיידית לשיעור המלא
-                  </h4>
-                  <p className="text-lg text-gray-300 leading-relaxed">
-                    ברגע שאתה נרשם תקבל גישה ישירה לשיעור ותוכל להתחיל לצפות כבר עכשיו.
-                  </p>
-                </div>
-              </div>
-
-              {/* Benefit 2 */}
-              <div className="bg-gradient-to-br from-gray-800 to-gray-900 border-2 border-red-600 rounded-2xl p-8 shadow-xl">
-                <div className="text-center">
-                  <div className="text-4xl mb-4">✅</div>
-                  <h4 className="text-xl md:text-2xl font-bold mb-4 text-red-600">
-                    צפייה מכל מכשיר
-                  </h4>
-                  <p className="text-lg text-gray-300 leading-relaxed">
-                    מחשב, טלפון או טאבלט אתה נכנס מתי שנוח לך וממשיך מאיפה שהפסקת.
-                  </p>
-                </div>
-              </div>
-
-              {/* Benefit 3 */}
-              <div className="bg-gradient-to-br from-gray-800 to-gray-900 border-2 border-red-600 rounded-2xl p-8 shadow-xl">
-                <div className="text-center">
-                  <div className="text-4xl mb-4">✅</div>
-                  <h4 className="text-xl md:text-2xl font-bold mb-4 text-red-600">
-                    גישה חוזרת ללא הגבלת זמן
-                  </h4>
-                  <p className="text-lg text-gray-300 leading-relaxed">
-                    תוכל לחזור לשיעור שוב ושוב ולחדד כל חלק בקצב שלך.
-                  </p>
-                </div>
-              </div>
-
-              {/* Benefit 4 */}
-              <div className="bg-gradient-to-br from-gray-800 to-gray-900 border-2 border-red-600 rounded-2xl p-8 shadow-xl">
-                <div className="text-center">
-                  <div className="text-4xl mb-4">✅</div>
-                  <h4 className="text-xl md:text-2xl font-bold mb-4 text-red-600">
-                    דוגמאות אמיתיות משיחות מכירה אמיתיות
-                  </h4>
-                  <p className="text-lg text-gray-300 leading-relaxed">
-                    לא תיאוריה ולא משפטים של ספרים, אלא בדיוק מה שעובד בשטח עם לקוחות אמיתיים.
-                  </p>
-                </div>
-              </div>
-
-              {/* Benefit 5 */}
-              <div className="bg-gradient-to-br from-gray-800 to-gray-900 border-2 border-red-600 rounded-2xl p-8 shadow-xl">
-                <div className="text-center">
-                  <div className="text-4xl mb-4">✅</div>
-                  <h4 className="text-xl md:text-2xl font-bold mb-4 text-red-600">
-                    תובנות שילוו אותך לכל החיים
-                  </h4>
-                  <p className="text-lg text-gray-300 leading-relaxed">
-                    הבנה עמוקה של התנגדויות ותקשורת שתשנה את הדרך שבה אתה מדבר עם לקוחות, סוגר עסקאות ומוביל אנשים לפעולה.
-                  </p>
-                </div>
-              </div>
-
-              {/* Benefit 6 */}
-              <div className="bg-gradient-to-br from-gray-800 to-gray-900 border-2 border-red-600 rounded-2xl p-8 shadow-xl">
-                <div className="text-center">
-                  <div className="text-4xl mb-4">✅</div>
-                  <h4 className="text-xl md:text-2xl font-bold mb-4 text-red-600">
-                    גישה לשיטה שמבוססת על יותר מעשרת אלפים תלמידים
-                  </h4>
-                  <p className="text-lg text-gray-300 leading-relaxed">
-                    כל מה שתראה כאן נבדק, נוסה ועבד לבעלי עסקים בדיוק כמוך, כאלה שמקבלים לידים ורוצים לראות תוצאות אמיתיות.
-                  </p>
-                </div>
-              </div>
-
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* Section 9 - Personal Message */}
-      <section className="py-16 px-4 bg-gradient-to-b from-gray-900 to-black" dir="rtl">
-        <div className="container mx-auto max-w-5xl">
-          <ScrollReveal delay={100}>
-            <div className="bg-gradient-to-br from-red-900/50 to-red-950/50 border-4 border-red-600 rounded-3xl p-8 md:p-16 shadow-2xl">
-              <h3 className="text-3xl md:text-4xl font-black text-center mb-8 text-red-600">
-                מילה אישית ממני
-              </h3>
-              
-              <div className="space-y-6 text-xl md:text-2xl leading-relaxed">
-                <p>
-                  אם אתה כבר מקבל לידים לעסק שלך<br />
-                  ועדיין לא סוגר כמו שאתה יודע שאתה יכול<br />
-                  <span className="font-black text-red-400">השיעור הזה הוא לא המלצה, הוא חובה.</span>
-                </p>
-                
-                <p>
-                  זו לא שיחת השראה,<br />
-                  זו תכנית פעולה אמיתית שתרכז לך את כל מה שאתה צריך לדעת<br />
-                  כדי להפסיק להפסיד עסקאות ולשלוט בשיחות שלך.
-                </p>
-                
-                <p>
-                  אני רוצה שתראה בעצמך<br />
-                  שזה לא עניין של מזל או של אופי<br />
-                  זה עניין של שיטה, של הבנה ושל מיומנות<br />
-                  שכל אחד יכול ללמוד.
-                </p>
-              </div>
-              
-              <div className="mt-12 text-center">
-                <h2 className="text-4xl md:text-6xl font-black text-white mb-6 leading-tight">
-                  תשקיע 24 דקות מהיום שלך,
+          <ScrollReveal>
+            <div className="text-center space-y-16">
+              <div className="space-y-4">
+                <h2 className="text-3xl md:text-5xl font-bold">
+                  אחרי יותר מ־10,000 תלמידים,
+                  <br />
+                  <span className="text-gray-500">אלפי שיחות מכירה וליווי של בעלי עסקים.</span>
                 </h2>
-                <h2 className="text-3xl md:text-5xl font-black text-red-600 mb-12 leading-tight">
-                  ואני מבטיח לך שתרגיש את ההבדל כבר בשיחה הבאה.
-                </h2>
-                
-                <p className="text-xl md:text-2xl font-bold text-white mb-8">
-                  צפה עכשיו בשיעור על טיפול בהתנגדויות 👇
-                </p>
-                
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-8 text-right" dir="rtl">
+                <div className="p-8 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-md space-y-6">
+                  <div className="w-12 h-12 rounded-2xl bg-cyan-500/20 flex items-center justify-center text-cyan-400 text-2xl">✨</div>
+                  <h4 className="text-2xl font-bold text-white">השיטה שמשנה הכל</h4>
+                  <p className="text-gray-400 leading-relaxed">
+                    פיתחתי שיטה שעוזרת להפוך כל התנגדות לרגע של סגירה, בלי לשכנע, בלי ללחוץ ובלי משחקים.
+                  </p>
+                </div>
+
+                <div className="p-8 rounded-3xl bg-cyan-500 text-black space-y-6">
+                  <div className="w-12 h-12 rounded-2xl bg-black/10 flex items-center justify-center text-black text-2xl">🎯</div>
+                  <h4 className="text-2xl font-bold">מה תלמד בשיעור?</h4>
+                  <p className="font-medium leading-relaxed">
+                    איך לזהות את ההתנגדות האמיתית שמסתתרת מאחורי כל "יקר לי" או "אני צריך לחשוב על זה".
+                  </p>
+                </div>
+              </div>
+
+              <div className="pt-8">
                 <button
                   onClick={handleCTAClick}
-                  className="bg-gradient-to-r from-red-800 to-red-900 hover:from-red-700 hover:to-red-800 text-white px-8 py-6 md:px-16 md:py-8 rounded-2xl text-xl md:text-3xl font-bold transition-all duration-300 shadow-2xl border-2 border-red-700"
+                  className="group relative px-12 py-6 rounded-2xl bg-white text-black font-black text-xl md:text-2xl transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_0_40px_rgba(255,255,255,0.2)]"
+                >
+                  <span className="relative z-10">קבל גישה לשיעור בחינם</span>
+                  <div className="absolute inset-0 rounded-2xl bg-cyan-400 opacity-0 group-hover:opacity-100 blur-md transition-opacity duration-300" />
+                </button>
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* Checklist Section */}
+      <section className="relative z-10 py-24 px-4 bg-white/[0.02]">
+        <div className="container mx-auto max-w-4xl">
+          <ScrollReveal>
+            <div className="space-y-12">
+              <h3 className="text-3xl md:text-4xl font-bold text-center">בשיעור אני הולך להראות לך בדיוק:</h3>
+              
+              <div className="grid gap-4">
+                {[
+                  "איך להבין מה באמת עומד מאחורי כל התנגדות ולמה זה כמעט אף פעם לא על כסף.",
+                  "איך לזהות את הרגע שבו הלקוח מתחיל להתרחק ולעצור את זה בזמן.",
+                  "איך לענות בצורה שמורידה הגנות ומחזירה את השיחה למסלול.",
+                  "איך להפוך \"יקר לי\" ל־\"יאללה, סוגרים\" בלי לשכנע או ללחוץ.",
+                  "איך לשדר ביטחון גם כשהלקוח לא בטוח בעצמו.",
+                  "איך להשתמש בשאלות חכמות במקום בהסברים ארוכים.",
+                  "איך לגרום ללקוח להבין לבד למה הוא צריך אותך בלי שתגיד מילה על מחיר."
+                ].map((item, i) => (
+                  <div key={i} className="flex items-start gap-4 p-5 rounded-2xl bg-white/5 border border-white/5 hover:border-cyan-500/30 transition-colors group">
+                    <div className="mt-1 w-6 h-6 rounded-full bg-cyan-500/10 flex items-center justify-center text-cyan-500 group-hover:bg-cyan-500 group-hover:text-black transition-all">
+                      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
+                      </svg>
+                    </div>
+                    <p className="text-lg text-gray-300">{item}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* Testimonials - Clean Video Grid */}
+      <section className="relative z-10 py-24 px-4">
+        <div className="container mx-auto max-w-5xl">
+          <ScrollReveal>
+            <div className="space-y-12">
+              <div className="text-center space-y-4">
+                <h3 className="text-3xl md:text-5xl font-bold">הצטרף לאלפי תלמידים מצליחים</h3>
+                <p className="text-gray-500 text-lg">סיפורי הצלחה מהשטח</p>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-8">
+                <div className="aspect-video rounded-3xl overflow-hidden border border-white/10 bg-gray-900 shadow-2xl">
+                  <iframe
+                    src="https://player.vimeo.com/video/864397454?title=0&byline=0&portrait=0"
+                    className="w-full h-full"
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    allowFullScreen
+                  />
+                </div>
+                <div className="aspect-video rounded-3xl overflow-hidden border border-white/10 bg-gray-900 shadow-2xl">
+                  <iframe
+                    src="https://player.vimeo.com/video/921965863?title=0&byline=0&portrait=0"
+                    className="w-full h-full"
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    allowFullScreen
+                  />
+                </div>
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* FAQ Section - Modern Accordion */}
+      <section className="relative z-10 py-24 px-4 bg-white/[0.01]">
+        <div className="container mx-auto max-w-3xl">
+          <ScrollReveal>
+            <div className="space-y-12">
+              <h3 className="text-3xl md:text-4xl font-bold text-center">שאלות נפוצות</h3>
+              
+              <Accordion type="single" collapsible className="space-y-4">
+                {[
+                  { q: "למי השיעור הזה מתאים?", a: "לכל בעל עסק שמקבל פניות או לידים אבל מרגיש שהשיחות נתקעות בשלב הסגירה. לא משנה אם אתה מוכר שירות, מוצר דיגיטלי או פגישות: אם יש לך לידים, יש לך התנגדויות." },
+                  { q: "אני לא איש מכירות, זה עדיין רלוונטי לי?", a: "חד משמעית כן. השיעור הזה לא מלמד למכור אלא איך לדבר עם אנשים בצורה שגורמת להם להבין בעצמם שהם צריכים אותך. זו תקשורת אנושית, לא טכניקת מכירה." },
+                  { q: "זה שיעור תיאורטי או משהו שאני יכול ליישם מיד?", a: "זה שיעור פרקטי לחלוטין. מהשנייה הראשונה אתה מקבל כלים, משפטים ודוגמאות אמיתיות משיחות אמיתיות, דברים שתוכל ליישם כבר בשיחה הבאה שלך." },
+                  { q: "כמה זמן השיעור?", a: "24 דקות בדיוק. מרוכז, ישיר ולעניין. בלי הקדמות, בלי סיפורים, רק כלים שיעזרו לך להבין את הראש של הלקוח ולסגור עסקאות בקלות." }
+                ].map((item, i) => (
+                  <AccordionItem key={i} value={`item-${i}`} className="border border-white/5 bg-white/[0.02] rounded-2xl px-6 overflow-hidden">
+                    <AccordionTrigger className="text-lg md:text-xl font-bold text-right py-6 hover:text-cyan-400 transition-colors">
+                      {item.q}
+                    </AccordionTrigger>
+                    <AccordionContent className="text-gray-400 text-lg leading-relaxed pb-6">
+                      {item.a}
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* Final CTA - High Impact */}
+      <section className="relative z-10 py-32 px-4 overflow-hidden">
+        <div className="absolute inset-0 bg-cyan-500/10 blur-[150px] rounded-full" />
+        <div className="container mx-auto max-w-4xl text-center relative z-10">
+          <ScrollReveal>
+            <div className="space-y-12">
+              <h2 className="text-4xl md:text-7xl font-black leading-tight">
+                מוכן לשלוט ב
+                <span className="text-cyan-500">מכירות שלך?</span>
+              </h2>
+              
+              <p className="text-xl md:text-2xl text-gray-400 max-w-2xl mx-auto">
+                תשקיע 24 דקות מהיום שלך, ואני מבטיח לך שתרגיש את ההבדל כבר בשיחה הבאה.
+              </p>
+
+              <div className="pt-4">
+                <button
+                  onClick={handleCTAClick}
+                  className="group relative px-16 py-8 rounded-3xl bg-cyan-500 text-black font-black text-2xl md:text-3xl transition-all duration-500 hover:scale-110 hover:shadow-[0_0_50px_rgba(6,182,212,0.4)]"
                 >
                   אני רוצה לצפות בשיעור!
                 </button>
@@ -1270,6 +813,14 @@ const FreeLesson = () => {
           </ScrollReveal>
         </div>
       </section>
+
+      {/* Footer */}
+      <footer className="relative z-10 py-12 border-t border-white/5 text-center">
+        <div className="container mx-auto px-4 space-y-6">
+          <img src="/lovable-uploads/LOGO.webp" alt="Logo" className="h-8 mx-auto opacity-50" />
+          <p className="text-gray-600 text-sm">© 2026 אלכס גורבצ'וב. כל הזכויות שמורות.</p>
+        </div>
+      </footer>
 
     </div>
   );

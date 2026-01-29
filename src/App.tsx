@@ -25,6 +25,8 @@ import TypBestSeller from "./pages/TypBestSeller";
 import YtBestSeller from "./pages/YtBestSeller";
 import FBbestseller from "./pages/FBbestseller";
 import TypFBbestseller from "./pages/TypFBbestseller";
+import B2BOren from "./pages/B2BOren";
+import TypB2BOren from "./pages/TypB2BOren";
 import NotFound from "./pages/NotFound";
 
 const App = () => (
@@ -55,6 +57,8 @@ const App = () => (
         <Route path="/yt-best-seller" element={<YtBestSeller />} />
         <Route path="/FBbestseller" element={<FBbestseller />} />
         <Route path="/typ-fb-bestseller" element={<TypFBbestseller />} />
+        <Route path="/b2b-oren" element={<B2BOren />} />
+        <Route path="/typ-b2b-oren" element={<TypB2BOren />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
