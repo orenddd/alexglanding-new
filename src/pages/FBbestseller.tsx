@@ -61,7 +61,7 @@ const FBbestseller = () => {
             timestamp: new Date().toISOString(),
           }),
         });
-        window.location.href = "/best-seller";
+        window.location.href = "/typ-fb-bestseller";
       } catch (error) {
         console.error("Error sending to webhook:", error);
       }
