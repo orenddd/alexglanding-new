@@ -23,6 +23,7 @@ import BestSellerOTO from "./pages/BestSellerOTO";
 import BestSeller from "./pages/BestSeller";
 import TypBestSeller from "./pages/TypBestSeller";
 import YtBestSeller from "./pages/YtBestSeller";
+import FBbestseller from "./pages/FBbestseller";
 import NotFound from "./pages/NotFound";
 
 const App = () => (
@@ -51,6 +52,7 @@ const App = () => (
         <Route path="/best-seller-one-time-offer" element={<BestSellerOTO />} />
         <Route path="/best-seller" element={<TypBestSeller />} />
         <Route path="/yt-best-seller" element={<YtBestSeller />} />
+        <Route path="/FBbestseller" element={<FBbestseller />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
