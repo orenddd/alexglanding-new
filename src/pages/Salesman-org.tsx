@@ -279,6 +279,7 @@ const SalesmanOrg = () => {
     if (formData.name) advancedMatching.fn = formData.name;
     
     (window as any).fbq('init', '4998663680253063', advancedMatching);
+    (window as any).fbq('init', '1087089366841063', advancedMatching);
     (window as any).fbq('track', 'PageView');
   }, [formData.email, formData.phone, formData.name]);
 

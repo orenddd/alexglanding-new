@@ -22,6 +22,7 @@ const TypSalesman = () => {
     })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
 
     (window as any).fbq('init', '831459265935365');
+    (window as any).fbq('init', '1087089366841063');
     (window as any).fbq('track', 'PageView');
     (window as any).fbq('track', 'Lead'); // Track lead conversion
   }, []);

@@ -89,6 +89,11 @@ const FreeLesson = () => {
       ph: formData.phone,
       fn: formData.name
     });
+    (window as any).fbq('init', '1087089366841063', {
+      em: formData.email,   // Values will be hashed automatically by the pixel using SHA-256
+      ph: formData.phone,
+      fn: formData.name
+    });
     (window as any).fbq('track', 'PageView');
   }, [formData.email, formData.phone, formData.name]);
 
