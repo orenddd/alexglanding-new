@@ -28,6 +28,7 @@ import FBbestseller from "./pages/FBbestseller";
 import TypFBbestseller from "./pages/TypFBbestseller";
 import B2BOren from "./pages/B2BOren";
 import TypB2BOren from "./pages/TypB2BOren";
+import ObjectionsMastery from "./pages/ObjectionsMastery";
 import NotFound from "./pages/NotFound";
 
 const App = () => (
@@ -60,6 +61,7 @@ const App = () => (
         <Route path="/typ-fb-bestseller" element={<TypFBbestseller />} />
         <Route path="/b2b-oren" element={<B2BOren />} />
         <Route path="/typ-b2b-oren" element={<TypB2BOren />} />
+        <Route path="/objections-mastery" element={<ObjectionsMastery />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
