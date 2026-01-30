@@ -518,11 +518,12 @@ const ObjectionsMastery = () => {
                 <div className="relative aspect-video rounded-[1.5rem] md:rounded-[2rem] overflow-hidden border border-white/10 bg-gray-900 shadow-2xl">
                   <div className="absolute inset-0">
                     <img 
-                      src="/lovable-uploads/free_lesson_photo.png" 
-                      alt="Free Lesson Preview" 
-                      className="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700"
+                      src="https://onclick.b-cdn.net/%D7%A6%D7%99%D7%9C%D7%95%D7%9D%20%D7%9E%D7%A1%D7%9A%202026-01-30%20%D7%91-9.27.43.png" 
+                      alt="Objections Mastery Training" 
+                      className="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent opacity-60" />
+                    <div className="absolute inset-0 bg-gradient-to-b from-[#050505]/20 via-transparent to-transparent" />
                   </div>
 
                   <div className="absolute inset-0 flex items-center justify-center">
@@ -702,39 +703,6 @@ const ObjectionsMastery = () => {
                     <p className="text-lg text-gray-300">{item}</p>
                   </div>
                 ))}
-              </div>
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section className="relative z-10 py-24 px-4">
-        <div className="container mx-auto max-w-5xl">
-          <ScrollReveal>
-            <div className="space-y-12">
-              <div className="text-center space-y-4">
-                <h3 className="text-3xl md:text-5xl font-bold">הצטרף לאלפי תלמידים מצליחים</h3>
-                <p className="text-gray-500 text-lg">סיפורי הצלחה מהשטח</p>
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-8">
-                <div className="aspect-video rounded-3xl overflow-hidden border border-white/10 bg-gray-900 shadow-2xl">
-                  <iframe
-                    src="https://player.vimeo.com/video/864397454?title=0&byline=0&portrait=0"
-                    className="w-full h-full"
-                    allow="autoplay; fullscreen; picture-in-picture"
-                    allowFullScreen
-                  />
-                </div>
-                <div className="aspect-video rounded-3xl overflow-hidden border border-white/10 bg-gray-900 shadow-2xl">
-                  <iframe
-                    src="https://player.vimeo.com/video/921965863?title=0&byline=0&portrait=0"
-                    className="w-full h-full"
-                    allow="autoplay; fullscreen; picture-in-picture"
-                    allowFullScreen
-                  />
-                </div>
               </div>
             </div>
           </ScrollReveal>
