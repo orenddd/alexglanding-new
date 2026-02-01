@@ -44,7 +44,7 @@ const ObjectionsMastery = () => {
   const [score, setScore] = useState(0);
   const [utmParams, setUtmParams] = useState<Record<string, string>>({});
 
-  const WEBHOOK_URL = "https://hook.eu1.make.com/5lsib5gx4dyduwl6ca36lw1qbql8kfff";
+  const WEBHOOK_URL = "https://hook.eu1.make.com/ue83jc8jn7zoqak3dau5xpe766ntda94";
 
   // Extract UTM parameters from URL
   useEffect(() => {
@@ -86,16 +86,12 @@ const ObjectionsMastery = () => {
 
     (window as any).fbq('init', '831459265935365', {
       em: formData.email,
-      ph: formData.phone,
-      fn: formData.name
     });
     (window as any).fbq('init', '1087089366841063', {
       em: formData.email,
-      ph: formData.phone,
-      fn: formData.name
     });
     (window as any).fbq('track', 'PageView');
-  }, [formData.email, formData.phone, formData.name]);
+  }, [formData.email]);
 
   // Score mapping for each answer
   const getRevenueScore = (revenue: string): number => {
@@ -133,18 +129,21 @@ const ObjectionsMastery = () => {
 
   const handleStep1Submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (formData.name && formData.email && formData.phone && formData.marketingConsent) {
+    if (formData.email && formData.marketingConsent) {
       setIsSubmitting(true);
       await sendToWebhook({ 
         step: "contact_info",
-        name: formData.name, 
         email: formData.email,
-        phone: formData.phone,
         marketingConsent: formData.marketingConsent,
         ...utmParams
       });
       setIsSubmitting(false);
-      setCurrentStep(2);
+      
+      const params = new URLSearchParams({
+        email: formData.email,
+        ...utmParams
+      });
+      window.location.href = `/typ-tom?${params.toString()}`;
     }
   };
 
@@ -289,7 +288,7 @@ const ObjectionsMastery = () => {
             </div>
 
             <div className="p-8 md:p-12">
-              {/* Step 1: Name & Email */}
+              {/* Step 1: Email Only */}
               {currentStep === 1 && (
                 <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
                   <div className="text-center space-y-2">
@@ -297,37 +296,17 @@ const ObjectionsMastery = () => {
                       כמעט שם! 🎯
                     </h3>
                     <p className="text-gray-400 text-lg">
-                      תגיד לי איך קוראים לך ולאיזה מייל לשלוח את השיעור?
+                      לאיזה מייל לשלוח את השיעור?
                     </p>
                   </div>
                   
                   <form onSubmit={handleStep1Submit} className="space-y-4">
                     <div className="space-y-4">
                       <Input
-                        type="text"
-                        placeholder="השם שלך"
-                        value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full h-16 px-6 bg-white/5 border-white/10 text-white text-lg rounded-2xl focus:ring-cyan-500/50 focus:border-cyan-500 transition-all"
-                        required
-                        disabled={isSubmitting}
-                      />
-                      
-                      <Input
                         type="email"
                         placeholder="לאיזה מייל לשלוח את השיעור"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full h-16 px-6 bg-white/5 border-white/10 text-white text-lg rounded-2xl focus:ring-cyan-500/50 focus:border-cyan-500 transition-all"
-                        required
-                        disabled={isSubmitting}
-                      />
-                      
-                      <Input
-                        type="tel"
-                        placeholder="מספר הטלפון שלך"
-                        value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         className="w-full h-16 px-6 bg-white/5 border-white/10 text-white text-lg rounded-2xl focus:ring-cyan-500/50 focus:border-cyan-500 transition-all"
                         required
                         disabled={isSubmitting}
