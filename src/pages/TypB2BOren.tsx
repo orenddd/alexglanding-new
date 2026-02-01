@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import ScrollReveal from "@/components/ScrollReveal";
-import LazyBunnyVideo from "@/components/LazyBunnyVideo";
 import { Input } from "@/components/ui/input";
 import { Lock } from "lucide-react";
 
@@ -143,18 +142,14 @@ const TypB2BOren = () => {
               <div className="relative rounded-[2rem] overflow-hidden border border-white/10 shadow-[0_0_50px_rgba(255,0,0,0.15)] transition-all duration-500 group-hover:shadow-[0_0_70px_rgba(255,0,0,0.25)]">
                 <div className="absolute inset-0 border-2 border-red-500/30 rounded-[2rem] pointer-events-none z-20"></div>
                 
-                <div className="relative aspect-video">
-                  <LazyBunnyVideo 
-                    videoUrl="https://iframe.mediadelivery.net/embed/110515/70918731-50e5-4a6c-8517-578964977465"
-                    alt="Thank You Video"
+                <div style={{position: "relative", paddingTop: "56.25%"}}>
+                  <iframe 
+                    src="https://iframe.mediadelivery.net/embed/181041/017f1d82-48c5-4fb9-89bd-f489c31ee173?autoplay=true&loop=false&muted=false&preload=true&responsive=true" 
+                    loading="lazy" 
+                    style={{border: 0, position: "absolute", top: 0, height: "100%", width: "100%"}} 
+                    allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture;" 
+                    allowFullScreen
                   />
-                  
-                  {/* Custom Play Button Overlay (Optional, if LazyBunnyVideo allows) */}
-                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
-                    <div className="w-20 h-20 bg-red-600 rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(220,38,38,0.5)] transform transition-transform group-hover:scale-110">
-                      <div className="w-0 h-0 border-t-[12px] border-t-transparent border-r-[20px] border-r-white border-b-[12px] border-b-transparent mr-1"></div>
-                    </div>
-                  </div>
                 </div>
               </div>
             </div>
