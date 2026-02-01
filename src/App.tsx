@@ -30,6 +30,7 @@ import B2BOren from "./pages/B2BOren";
 import TypB2BOren from "./pages/TypB2BOren";
 import ObjectionsMastery from "./pages/ObjectionsMastery";
 import TypTom from "./pages/TypTom";
+import Test from "./pages/Test";
 import NotFound from "./pages/NotFound";
 
 const App = () => (
@@ -64,6 +65,7 @@ const App = () => (
         <Route path="/typ-b2b-oren" element={<TypB2BOren />} />
         <Route path="/objections-mastery" element={<ObjectionsMastery />} />
         <Route path="/typ-tom" element={<TypTom />} />
+        <Route path="/test" element={<Test />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
